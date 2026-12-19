@@ -2,195 +2,803 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تحفيظ سورة القصص</title>
-<meta name="theme-color" content="#1f7a9c">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#154b3e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<title>سورة القصص • الحفظ والتسميع والمتشابهات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Cairo:wght@500;700&amp;display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#f3f7f8;--pg:#e6f0f3;--ink:#16323b;--mut:#5b7780;--ac:#1f7a9c;--gd:#b8862b;--ln:#9cc3d1;--hid:#1f7a9c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1f;--pg:#162a31;--ink:#e3eef1;--mut:#8fb0ba;--ac:#5bb6d6;--gd:#e0aa4a;--ln:#2c4f5c;--hid:#5bb6d6}}
-:root[data-theme="dark"]{--bg:#0f1b1f;--pg:#162a31;--ink:#e3eef1;--mut:#8fb0ba;--ac:#5bb6d6;--gd:#e0aa4a;--ln:#2c4f5c;--hid:#5bb6d6}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
-main{max-width:640px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:4px 0 10px}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
-button{font:inherit;font-size:14px;border:1.5px solid var(--ln);background:var(--pg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
-button.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.chip{min-width:40px;flex:none;position:relative}
-.chip.due::after{content:"";position:absolute;top:3px;left:3px;width:8px;height:8px;border-radius:50%;background:var(--gd)}
-.page{background:var(--pg);border:3px double var(--ac);border-radius:6px;padding:16px 14px;font-family:"Amiri Quran",serif;font-size:25px;line-height:2.3;text-align:justify}
-.w{cursor:default}.w.h{color:transparent;border-bottom:2px solid var(--hid);cursor:pointer;user-select:none}
-.mk{color:var(--gd);font-size:.8em;margin:0 3px}
-.ic{font-size:44px;text-align:center;font-family:sans-serif}
-.box{background:var(--pg);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
-.box b{color:var(--ac)}
-.rv{display:flex;gap:8px;margin-top:10px}.rv button{flex:1}
-.nt{color:var(--mut);font-size:13px;margin-top:14px}
-.hz{display:block;font-family:Cairo,sans-serif;color:var(--gd);font-size:13px;font-weight:700;margin:8px 0 2px}
+:root{
+ --bg:#f5f5ee;--paper:#fffefa;--ink:#1e362f;--soft:#586c65;--green:#12604b;--deep:#154b3e;
+ --line:#d9e1d9;--wash:#e7f2ec;--gold:#906322;--tint:#fcf4dd;--edge:#e4d4ab;
+ --shade:0 5px 18px #123d3210;--q:"Amiri Quran","Noto Naskh Arabic","Traditional Arabic",serif;
+ color-scheme:light
+}
+:root[data-theme="dark"]{
+ --bg:#0d211d;--paper:#17332c;--ink:#edf6ef;--soft:#b3cbc1;--green:#92debb;--deep:#0a3028;
+ --line:#32534a;--wash:#22483d;--gold:#f2d38c;--tint:#3b3625;--edge:#6d5d39;
+ --shade:none;color-scheme:dark
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:500 16px/1.85 Cairo,"Noto Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,p{margin:0}
+h2,h3{font-size:18px;font-weight:700;line-height:1.65}
+a{color:var(--green);text-underline-offset:.22em}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:0}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;min-height:44px;line-height:1.65;font-size:15px;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #cc9539;outline-offset:3px}
+[hidden]{display:none!important}
+input,select{width:100%;padding:7px 12px}
+small,.muted,footer{color:var(--soft);font-size:14px}
+svg:not(.weave){width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.wrap{max-width:948px;width:calc(100% - 40px);margin:auto}
+header{position:relative;background:linear-gradient(112deg,#0d3e35,#195947);color:#fffdf4;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.weave{position:absolute;opacity:.2;height:100%;width:65%;left:0;top:0;mask-image:linear-gradient(to right,black,transparent);pointer-events:none}
+.banner,.brand,.tools,.split,nav .wrap,.actions,.quickrow,.subhead,.toolbar,.name,.lesson-title,.stack-head{display:flex;align-items:center}
+.banner,.split,.stack-head{justify-content:space-between;gap:10px}
+.banner{position:relative;min-height:108px;padding:16px 0}
+.brand{gap:18px}
+.seal{width:47px;height:47px;display:grid;place-items:center;position:relative;margin:0 7px;color:#f5d593}
+.seal:before,.seal:after{content:"";border:1.3px solid;position:absolute;inset:0;border-radius:6px}
+.seal:after{transform:rotate(45deg)}
+.seal svg{width:27px;height:27px}
+h1{font:700 34px/1.4 "Noto Naskh Arabic",serif}
+.brand small{color:#e1ebdc;font-size:13px}
+.brand small span,footer span{color:#d5b470;margin:0 6px;font-size:9px}
+.tools{gap:8px}
+.tools button{background:#0d3f35c4;border-color:#ffffff42;border-radius:24px;min-height:42px}
+.tools b{font-size:14px;color:#ffe0a1}
+#theme{padding:0;width:42px}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{gap:10px}
+nav button{flex:1;border:0;border-radius:0;color:var(--soft);min-height:57px;font-size:17px;position:relative}
+nav button.active{color:var(--green)}
+nav button.active:after{content:"";position:absolute;bottom:-1px;right:6%;left:6%;height:3px;background:currentColor;border-radius:4px}
+main.wrap{padding:21px 0}
+.toolbar{justify-content:space-between;gap:8px;margin-bottom:14px}
+.toolbar .pager{padding:6px 10px;color:var(--green)}
+.jump,.bare{background:transparent;border-color:transparent;color:var(--green)}
+.jump{font-size:18px;padding:0 6px;gap:9px}
+.jump svg:last-child{width:16px}
+.paper,.panel,.callout,.box{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shade)}
+.paper{position:relative;padding:20px clamp(16px,4vw,42px) 15px;border-color:var(--edge);text-align:center}
+.paper:before,.paper:after{content:"";position:absolute;pointer-events:none;width:28px;height:28px;opacity:.82}
+.paper:before{top:8px;right:8px;border-top:2px solid var(--edge);border-right:2px solid var(--edge);border-top-right-radius:12px}
+.paper:after{left:8px;bottom:8px;border-bottom:2px solid var(--edge);border-left:2px solid var(--edge);border-bottom-left-radius:12px}
+.quran,.quote{font:400 clamp(27px,3.35vw,32px)/2.15 var(--q);text-align:center;word-spacing:.05em;direction:rtl}
+.quran{padding:0 0 14px}
+.ayah-end{color:var(--gold);font-size:.73em;white-space:nowrap;padding-right:4px}
+.hizb{color:var(--gold);display:block;font:600 13px/2 Cairo,system-ui,sans-serif}
+.actions,.quickrow{flex-wrap:wrap;gap:8px}
+.actions{justify-content:center;position:relative;padding-top:13px}
+.actions:before{content:"";position:absolute;top:0;width:75%;height:1px;background:linear-gradient(90deg,transparent,var(--edge),transparent)}
+.actions button{padding:5px 14px;min-height:40px;color:var(--green);border-radius:24px}
+.action,.actions .action,button[aria-pressed="true"]:not(.step){background:var(--green);color:var(--paper);border-color:var(--green)}
+.actions svg{width:18px}
+#sound{margin:12px auto 0;max-width:520px;font-size:13px}
+audio{width:100%;height:40px}
+#sound .split{flex-wrap:wrap;justify-content:center}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start;margin:18px 0}
+.panel,.callout,.box{padding:19px 20px}
+.panel .split{align-items:flex-start}
+.subhead{gap:8px;color:var(--green);font-weight:700}
+.lesson-title{font-size:20px;font-weight:700;margin:6px 0 0}
+.steps{list-style:none;margin:8px 0 0;padding:0}
+.steps li{position:relative}
+.steps li+li{margin-top:4px}
+.steps li:not(:last-child):before{content:"";position:absolute;right:19px;top:38px;height:calc(100% - 24px);border-right:1px dashed var(--line)}
+.step{position:relative;text-align:right;display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;padding:8px 4px 8px 8px;line-height:1.95;font-size:16px;font-weight:500;background:none;border:1px solid transparent;width:100%}
+.step .num{display:grid;place-items:center;background:var(--wash);color:var(--green);flex:none;border-radius:50%;width:29px;height:29px;font:700 15px/1 Cairo,system-ui,sans-serif;margin-top:2px}
+.step[aria-pressed="true"]{background:var(--wash);border-color:var(--line)}
+.step[aria-pressed="true"] .num{background:var(--green);color:var(--paper)}
+.step .excerpt{display:block;margin-top:5px;color:var(--green);font:400 22px/2 var(--q)}
+.context{display:grid;gap:14px}
+.callout{background:var(--wash);border-color:transparent;box-shadow:none}
+.callout.key{background:var(--tint);border-color:var(--edge)}
+.key .subhead{color:var(--gold)}
+.callout p,.box p{margin-top:6px}
+.quote{display:inline;font-size:1.21em;line-height:2.1;color:var(--green);word-spacing:normal}
+.key .quote{color:var(--gold)}
+.compact{font-size:13px;min-height:36px;padding:5px 10px;white-space:nowrap;color:var(--green)}
+#rating .box{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:none}
+#rating .quickrow button{min-width:74px}
+#bottom .toolbar{margin:18px 0}
+footer{text-align:center;padding:16px 0;line-height:2}
+footer details{margin-bottom:22px;text-align:right}
+footer summary{text-align:center;color:var(--green);font-weight:bold}
+footer p{margin-top:10px}
+.box{box-shadow:none;margin:14px 0}
+#memory .box{margin-top:0}
+#memory .quickrow{margin-top:10px}
+.stretch>*{flex:1}
+details.help{background:var(--paper);border:1px solid var(--line);padding:10px 15px;border-radius:14px;margin:10px 0}
+.help summary{color:var(--green);font-weight:700}
+.help p,.help ol{margin:10px 0}
+.help ol{padding-inline-start:20px}
+.help li+li{margin-top:5px}
+button.hidden-word{font:inherit;min-height:1.25em;line-height:1.4;vertical-align:baseline;padding:0;background:var(--wash);border:0;border-radius:5px;color:transparent;user-select:none;border-bottom:2px solid var(--green);display:inline-block}
+mark{color:var(--ink);background:var(--tint);box-shadow:0 2px 0 var(--gold);border-radius:4px}
+.stack-head{margin-bottom:14px;flex-wrap:wrap}
+.stack-head .quickrow{gap:6px}
+.stack-head button{padding:7px 11px}
+.comparison .quran{font-size:26px;padding-bottom:5px;margin-top:4px;text-align:right}
+.comparison .split{flex-wrap:wrap}
+.comparison .paper{margin-bottom:12px;text-align:right}
+.comparison h3{color:var(--green);font-size:16px}
+.comparison .tag,.tag{font-size:13px;font-weight:700;color:var(--gold)}
+.comparison .navlink{border:0;background:transparent;padding:3px;color:var(--green);min-height:36px;font-size:14px}
+.follow{border-top:1px dashed var(--edge);margin-top:9px;padding:10px 0 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.comparison>.callout{margin:15px 0}
+dialog{background:var(--paper);border:1px solid var(--line);border-radius:22px;max-height:87vh;max-height:87dvh;width:min(94vw,610px);padding:0;color:var(--ink);box-shadow:0 16px 85px #071d1a40}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#061c19a6;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogHead{padding:14px 20px;border-bottom:1px solid var(--line)}
+.dialogHead button{width:42px;padding:0}
+#dialogBody{padding:15px 20px 22px;overflow:auto;overscroll-behavior:contain}
+#dialogBody .quickrow{margin:12px 0}
+#dialogBody select{margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.grid button{position:relative;padding:6px 2px}
+.grid .due:after{content:"";position:absolute;top:4px;left:4px;width:6px;height:6px;background:#dd9040;border-radius:50%}
+#choices{margin-top:10px}
+.choice{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:right;border:none;border-radius:0;border-bottom:1px solid var(--line);padding:11px 4px}
+.choice .meta{color:var(--green);font-size:14px;flex:none}
+.choice.current{background:var(--wash)}
+progress{width:100%;accent-color:var(--green)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;background:#13372f;color:white;box-shadow:var(--shade);border-radius:14px;padding:10px 18px;z-index:10}
+@media(hover:hover){button:not(:disabled):not([aria-pressed="true"]):not(.action):not(.hidden-word):hover{background:var(--wash);color:var(--green)}}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 26px)}
+ .layout{grid-template-columns:1fr;gap:12px;margin:12px 0}
+ .context{gap:12px}
+ .banner{min-height:88px;padding:12px 0}
+ h1{font-size:28px}
+ .brand{gap:12px}.seal{width:34px;height:34px;margin:0 4px}
+ .seal svg{width:22px;height:22px}
+ .brand small{font-size:11.5px}.tools{gap:5px}
+ .tools button{font-size:13px;min-height:39px;padding:5px 9px}
+ .tools .progress-btn span{display:none}
+ #theme{width:39px}
+ nav .wrap{gap:0}
+ nav button{font-size:15px;min-height:50px;padding:5px 3px;gap:5px}
+ nav svg{width:18px}
+ main.wrap{padding-top:11px}
+ .toolbar{margin-bottom:10px;gap:4px}
+ .toolbar .pager{border-radius:10px;padding:6px;gap:2px;font-size:14px}
+ .toolbar svg{width:17px}
+ .jump{font-size:16px;gap:5px;padding:0 3px}
+ .paper{padding:14px 13px 11px}
+ .quran{font-size:26px;line-height:2.15}
+ .actions{gap:5px}
+ .actions button{font-size:14px;padding:5px 10px;gap:4px}
+ .panel,.box,.callout{padding:14px}
+ .step{font-size:16px;gap:10px}
+ #rating .quickrow{flex:1 0 100%}
+ #rating .quickrow button{flex:1;min-width:0}
+ .panel .split{align-items:center}
+ h2,h3{font-size:17px}
+ .comparison .quran{font-size:23px}
+ .stack-head{gap:6px}
+ .stretch button{flex:1 0 38%;padding:6px}
+ #dialogBody,.dialogHead{padding:12px}
+ .choice .meta{max-width:42%;text-align:left}
+}
+@media(max-width:390px){
+ .wrap{width:calc(100% - 20px)}
+ .tools .progress-btn{padding:4px 8px}
+ nav button{font-size:14px}
+ .actions button{padding:5px 8px;font-size:13px}
+ .toolbar .pager{font-size:13px}
+ .brand small{font-size:11px}
+ .subhead{font-size:16px;gap:6px}
+ .jump{font-size:15px}
+}
+@media(max-width:350px){
+ .seal,.jump svg:first-child,nav button svg,.actions button:nth-child(3) svg{display:none}
+ .toolbar .pager{padding:5px}
+ .panel{padding:12px}
+}
 
-:root{--ac:#24765d;--gd:#a87b32;--pg:#fffdf6;--bg:#edf4ef;--ln:#b9d2c3} :root[data-theme="dark"]{--ac:#72c6a4;--pg:#172e28;--bg:#10231e;--ln:#42675a} main{max-width:760px} header{background:#174e40;color:#fff;padding:22px;border-radius:20px;margin-bottom:12px} header h1{font-size:28px} header small{color:#e9d5a5} button{min-height:44px} .page{border-radius:16px;line-height:2.5} .box{border:1px solid var(--ln);padding:14px} .ic{background:var(--pg);border-radius:16px;padding:12px} input,select{font:inherit;max-width:100%;padding:10px;border:1px solid var(--ln);border-radius:10px;background:var(--pg);color:var(--ink)} progress{width:100%;accent-color:var(--ac)} .nav button{flex:1} .hint{font-size:14px;color:var(--mut)} .w.h:focus{outline:2px solid var(--gd)}
 </style>
 </head>
 <body>
-<main>
-<header><small>Quran Smart Learning • الحفظ البصري</small><h1>سورة القصص</h1><div>٨٨ آية • رحلة الحفظ والاسترجاع</div></header>
-<div class="box" id="stats"></div><div class="row"><button onclick="theme()">☀ / ☾ المظهر</button><button onclick="review()">المراجعة المستحقة</button><button onclick="quiz()">اختبار عشوائي</button><button onclick="backup()">حفظ نسخة التقدم</button><button onclick="document.getElementById('restore').click()">استعادة التقدم</button><input hidden type="file" id="restore" accept=".json" onchange="restoreData(this)"></div>
-<div class="row"><input id="search" placeholder="ابحثي بكلمة أو رقم آية" oninput="searchVerses(this.value)"><select id="sections" onchange="go(+this.value)"><option value="0">١–١٣ • مولد موسى ونجاته</option><option value="13">١٤–٢١ • موسى في المدينة</option><option value="21">٢٢–٢٨ • مدين</option><option value="28">٢٩–٣٥ • الوحي والتكليف</option><option value="35">٣٦–٤٣ • فرعون وعاقبته</option><option value="43">٤٤–٦١ • الرسالة والهداية</option><option value="61">٦٢–٧٥ • مشاهد القيامة والتوحيد</option><option value="75">٧٦–٨٢ • قارون</option><option value="82">٨٣–٨٨ • ختام السورة</option></select></div><div id="results" class="row"></div>
-<div class="row" id="modes"></div>
-<div class="chips" id="chips"></div>
-<div class="row" id="lvs"></div>
-<div id="app"></div><div class="row nav"><button onclick="go(S.sel-1)">السابق</button><button onclick="go(S.sel+1)">التالي</button></div><div class="box"><b>تدريب التسميع الذاتي</b><div class="row"><button onclick="recite()">إخفاء الآية للتسميع</button><button onclick="S.lv=0;draw()">إظهار النص</button><button onclick="listen()">استماع للتلاوة</button><button onclick="stopAudio()">إيقاف</button></div><audio id="audio" controls preload="none" style="width:100%"></audio><p><a id="directAudio" href="https://everyayah.com/data/Alafasy_128kbps/028001.mp3" target="_blank" rel="noopener" onclick="this.href='https://everyayah.com/data/Alafasy_128kbps/028'+String(S.sel+1).padStart(3,'0')+'.mp3'">فتح تلاوة الآية مباشرة في المتصفح</a></p><div class="hint" id="audioStatus">التلاوة عبر الإنترنت؛ التسميع ذاتي دون تصحيح صوتي آلي.</div></div><div class="box" id="similar"></div>
-<p class="nt">هذه النسخة تضم الآيات ١ إلى ٨٨ (السورة كاملة). النص منقول من المصحف المرفق ويلزم مطابقته قبل الاعتماد. الصور والإشارات اقتراحات قابلة للتعديل.</p>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+  <pattern id="tile" width="72" height="72" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke="#edd8a1" stroke-width=".95"><path d="M36 0 47 9H63V25L72 36 63 47V63H47L36 72 25 63H9V47L0 36 9 25V9H25Z"/><path d="M36 10 44 28 62 36 44 44 36 62 28 44 10 36 28 28Z M9 9 28 15 44 15 63 9 57 28 57 44 63 63 44 57 28 57 9 63 15 44 15 28Z"/><path d="m36 25 11 11-11 11-11-11Z"/></g>
+  </pattern>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="rate" viewBox="0 0 24 24"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></symbol>
+  <symbol id="voice" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/><path d="M5 9h2m10 0h2M5 13h2m10 0h2"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 6h12m-12 6h12M3 18h12m4-12h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="sign" viewBox="0 0 24 24"><path d="M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7h-1c-3 0-4-1-6-4l-3-5c-1-2 1-3 2-2l2 2Z"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><path d="M10 13a6 6 0 1 1 3 3l-2 2H8v3H3v-4l7-7" transform="translate(0 0)"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+  <symbol id="view" viewBox="0 0 24 24"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ </defs>
+</svg>
+<header>
+ <svg aria-hidden="true" class="weave"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+ <div class="wrap banner">
+  <div class="brand"><div class="seal"><svg aria-hidden="true"><use href="#book"/></svg></div><div><h1>سورة القصص</h1><small>٨٨ آية <span>◆</span> رواية حفص عن عاصم</small></div></div>
+  <div class="tools">
+   <button type="button" data-act="progress" aria-label="تقدّمي والمراجعة" class="progress-btn"><svg aria-hidden="true"><use href="#rate"/></svg><span>تقدّمي</span><b id="count"></b></button>
+   <button type="button" data-act="theme" aria-label="تبديل المظهر" id="theme"></button>
+  </div>
+ </div>
+</header>
+<nav aria-label="أقسام التعلّم"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+ <div id="lessonbar"></div>
+ <div id="memory"></div>
+ <article id="versePanel" class="paper">
+  <div id="verse" class="quran"></div>
+  <div class="actions" id="quick"></div>
+  <div id="sound" hidden>
+   <audio id="audio" controls preload="none" aria-label="تلاوة مشاري العفاسي"></audio>
+   <div class="split"><span id="audioStatus" role="status"></span><a id="directAudio" target="_blank" rel="noopener">فتح التلاوة</a></div>
+  </div>
+ </article>
+ <div id="body"></div>
+ <div id="rating"></div>
+ <div id="bottom"></div>
+ <footer>
+  <details id="about"><summary>عن المشاهد ومراجعة النص</summary>
+   <p>المشاهد والإشارات والمفاتيح وسائل تعليمية لاسترجاع ترتيب الألفاظ. استحضري المعنى دون تمثيل الذات الإلهية أو تصوّر هيئة الأنبياء. تقسيم الخطوات للتذكّر، ولا يحدّد مواضع الوقف والابتداء.</p>
+   <p>رُوجعت كلمات السورة في هذا الإصدار بالمقابلة مع <a href="https://quranenc.com/ar/browse/arabic_moyassar/28" target="_blank" rel="noopener">موسوعة القرآن الكريم والتفسير الميسّر</a> ونصّ <a href="https://tanzil.net/#28:1" target="_blank" rel="noopener">تنزيل</a> مع مراعاة اختلاف علامات الرسم والضبط. <a id="source" target="_blank" rel="noopener">مراجعة الآية في المصحف</a>.</p>
+   <p>المقارنات مختارات من داخل سورة القصص. التسميع والتقييم ذاتيّان، ولا يوجد تسجيل للصوت أو تصحيح آلي. التلاوة عبر الإنترنت بصوت مشاري العفاسي من EveryAyah.</p>
+  </details>
+  <small>سورة القصص <span>◆</span> الحفظ والمراجعة</small>
+ </footer>
 </main>
+<dialog id="picker" aria-labelledby="dialogTitle">
+ <div class="dialogHead split"><h2 id="dialogTitle"></h2><button aria-label="إغلاق" data-act="close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<input hidden type="file" id="restore" accept="application/json,.json">
+<div role="status" id="toast" hidden></div>
+<noscript>فعّلي جافاسكربت في المتصفّح لعرض الدروس.</noscript>
+<!-- Each step ends at the indicated 1-based word, inclusive. Pause signs follow their word.
+     @a-b quotes words a through b of the lesson, @n.a-b quotes another verse. -->
+<script type="application/json" id="verses">
+[
+{"t":"طسٓمٓ","n":1,"title":"فاتحة السورة","steps":[[1,"ثبّتي رسم الحروف الثلاثة متّصلة في أول السورة، واستحضري أسماءها في التلاوة مرتّبة من اليمين."]],"sign":"عدّي على ثلاثة أصابع مع أسماء الحروف، إصبعًا لكل حرف.","key":"طاء، سين، ميم. ابدئي بالطاء، ومرّي بالسين، وثبّتي الميم في الطرف الأخير."},
+{"t":"تِلْكَ ءَايَٰتُ ٱلْكِتَٰبِ ٱلْمُبِينِ","n":2,"title":"الإشارة إلى الآيات","steps":[[1,"اتّبعي الإشارة إلى ما يُتلى."],[4,"تخيّلي صفحة الكتاب بين يديك، وعند ذكر آياته استحضري وصف الكتاب بالبيان."]],"sign":"أشيري إلى موضع بعيد ثم افتحي كفّيك كصفحتين.","key":"ابدئي باسم الإشارة، ثم الآيات فالكتاب، واختمي بوصفه @4."},
+{"t":"نَتْلُوا۟ عَلَيْكَ مِن نَّبَإِ مُوسَىٰ وَفِرْعَوْنَ بِٱلْحَقِّ لِقَوْمٍ يُؤْمِنُونَ","n":3,"title":"خبرٌ يُتلى بالحق","steps":[[2,"أنصتي إلى افتتاح الخبر بتلاوة موجّهة إلى النبي ﷺ."],[6,"يَرِد اسما موسى ثم فرعون في النبأ."],[9,"استحضري صدق الخبر، ثم القوم الذين ينتفعون به لإيمانهم."]],"sign":"مرّري إصبعك على سطر، وعدّي اسمين ثم ضعي يدك على قلبك.","key":"بعد الاسمين تذكّري كيف يُتلى الخبر @7 ولمن @8-9."},
+{"t":"إِنَّ فِرْعَوْنَ عَلَا فِى ٱلْأَرْضِ وَجَعَلَ أَهْلَهَا شِيَعًا يَسْتَضْعِفُ طَآئِفَةً مِّنْهُمْ يُذَبِّحُ أَبْنَآءَهُمْ وَيَسْتَحْىِۦ نِسَآءَهُمْ ۚ إِنَّهُۥ كَانَ مِنَ ٱلْمُفْسِدِينَ","n":4,"title":"أهلُ الأرض يصيرون فِرَقًا","steps":[[5,"تخيّلي أهل الأرض تحت سطوة فرعون المتعالي."],[8,"ينقسم الناس بتفريقه إلى شيع."],[11,"من بين الفِرَق حدّدي طائفة يستضعفها."],[15,"يذبّح أبناء تلك الطائفة ويُبقي نساءها على قيد الحياة."],[19,"اجمعي تلك الأفعال تحت وصف فرعون بالإفساد."]],"sign":"ارفعي كفّك، وفرّقي أصابعها، ثم أشيري إلى إصبع واحد منها.","key":"من العموم إلى الخصوص، أهل الأرض ثم طائفة ثم أبناؤها ونساؤها. اختمي بـ @16-19."},
+{"t":"وَنُرِيدُ أَن نَّمُنَّ عَلَى ٱلَّذِينَ ٱسْتُضْعِفُوا۟ فِى ٱلْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ ٱلْوَٰرِثِينَ","n":5,"title":"المستضعفون في المقدّمة","steps":[[8,"عودي إلى الطائفة المستضعفة في الأرض واستحضري إرادة الله أن يتفضّل عليها."],[10,"انتقلي بها إلى مقدّمة الناس، أئمّةً."],[12,"ثم تخيّلي ما صار إليهم من الميراث."]],"sign":"انقلي كفًّا من أسفل إلى الأمام، ثم افتحيها مرتين.","key":"يتكرّر فعل الجعل. في الأولى @9-10، وفي الثانية @11-12."},
+{"t":"وَنُمَكِّنَ لَهُمْ فِى ٱلْأَرْضِ وَنُرِىَ فِرْعَوْنَ وَهَٰمَٰنَ وَجُنُودَهُمَا مِنْهُم مَّا كَانُوا۟ يَحْذَرُونَ","n":6,"title":"التمكين وما حذِروه","steps":[[4,"ثبّتي في ذهنك المستضعفين وقد مُكّن لهم في الأرض."],[8,"قابليهم بفرعون فهامان فجنودهما، يريهم الله ما خشوه."],[12,"أعيدي النظر إلى المستضعفين، فمنهم يأتي ما كان أولئك يحذرونه."]],"sign":"ثبّتي راحة يدك، وعدّي ثلاث جهات بالأخرى، ثم عودي إلى الأولى.","key":"تتبّعي الضمائر من @2 إلى @8 ثم @9، واختمي بالحذر."},
+{"t":"وَأَوْحَيْنَآ إِلَىٰٓ أُمِّ مُوسَىٰٓ أَنْ أَرْضِعِيهِ ۖ فَإِذَا خِفْتِ عَلَيْهِ فَأَلْقِيهِ فِى ٱلْيَمِّ وَلَا تَخَافِى وَلَا تَحْزَنِىٓ ۖ إِنَّا رَآدُّوهُ إِلَيْكِ وَجَاعِلُوهُ مِنَ ٱلْمُرْسَلِينَ","n":7,"title":"من الرضاعة إلى وعد الردّ","steps":[[6,"ابدئي بما أوحاه الله إلى أمّ موسى أن تُرضع صغيرها."],[12,"عند الخوف عليه ينتقل المشهد من الرضاعة إلى الأمر بإلقائه في اليمّ."],[16,"تتبّعي طمأنتها بالنهي عن الخوف أوّلًا ثم عن الحزن."],[19,"استحضري أول الوعدَين، أن الله سيردّه إليها."],[22,"ويمتدّ الوعد إلى جعله من المرسلين."]],"sign":"قرّبي ذراعيك كالمهد، ومدّيهما نحو الماء، ثم عدّي بإصبعين الوعدَين.","key":"أمران بينهما شرط، فنهيان، فوعدان. اربطي @7-9 بـ @10-12 ثم الردّ بالرسالة."},
+{"t":"فَٱلْتَقَطَهُۥٓ ءَالُ فِرْعَوْنَ لِيَكُونَ لَهُمْ عَدُوًّا وَحَزَنًا ۗ إِنَّ فِرْعَوْنَ وَهَٰمَٰنَ وَجُنُودَهُمَا كَانُوا۟ خَٰطِـِٔينَ","n":8,"title":"التقاطٌ تنقلب عاقبته","steps":[[3,"آل فرعون هم الذين يلتقطون موسى."],[7,"تقدّمي بالزمن إلى عاقبة التقاطه، عداوة لهم وحزن عليهم."],[13,"عودي إلى فرعون وهامان وجنودهما معًا عند الحكم عليهم بالخطأ."]],"sign":"ارفعي كفّيك معًا كمن يلتقط، ثم اقلبيهما وعدّي اسمين وجنودَهما.","key":"بعد الالتقاط تأتي العاقبة @6-7، ثم يعود ترتيب الأسماء من الآية ٦ ويأتي وصفهم بالخطأ."},
+{"t":"وَقَالَتِ ٱمْرَأَتُ فِرْعَوْنَ قُرَّتُ عَيْنٍ لِّى وَلَكَ ۖ لَا تَقْتُلُوهُ عَسَىٰٓ أَن يَنفَعَنَآ أَوْ نَتَّخِذَهُۥ وَلَدًا وَهُمْ لَا يَشْعُرُونَ","n":9,"title":"قول امرأة فرعون","steps":[[7,"اسمعي امرأة فرعون تصف الصغير بأنه قرّة عين لها ولفرعون، وتبدأ بنفسها."],[9,"تتوجّه بالنهي عن قتله إلى الجماعة."],[15,"تتطلّع إلى احتمالين، أن ينفعهم أو أن يتّخذوه ولدًا."],[18,"ينتهي كلامها ويأتي التعقيب بأنهم لا يشعرون بما سيؤول إليه أمره."]],"sign":"قرّبي يدك من عينك، ثم ارفعي كفّك للنهي وافتحي إصبعين للاحتمالين.","key":"من اثنين @6-7 إلى جمع @8-9، ثم رجاء فيه @13، وختام @16-18."},
+{"t":"وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَٰرِغًا ۖ إِن كَادَتْ لَتُبْدِى بِهِۦ لَوْلَآ أَن رَّبَطْنَا عَلَىٰ قَلْبِهَا لِتَكُونَ مِنَ ٱلْمُؤْمِنِينَ","n":10,"title":"فؤادٌ فارغ وقلبٌ ثابت","steps":[[5,"استحضري فؤاد أمّ موسى وقد خلا من كلّ شاغل إلا أمره."],[9,"تكاد تكشف صلتها به."],[14,"قبل أن يخرج السرّ، تذكّري كيف ثبّت الله قلبها."],[17,"يأتي الثبات لتكون من المؤمنين بوعد الله."]],"sign":"افتحي يدك عند صدرك، وقرّبيها من فمك، ثم ثبّتيها على صدرك.","key":"الفؤاد في البداية والقلب بعد @10. اربطي خوف الإفصاح بالثبات ثم الإيمان."},
+{"t":"وَقَالَتْ لِأُخْتِهِۦ قُصِّيهِ ۖ فَبَصُرَتْ بِهِۦ عَن جُنُبٍ وَهُمْ لَا يَشْعُرُونَ","n":11,"title":"تتبّع من بُعد","steps":[[3,"توصي أمّ موسى أخته أن تتتبّع أثره."],[7,"تراه أخته عن بُعد من غير اقتراب."],[10,"تتبّعه بعينها والآخرون لا يشعرون بها."]],"sign":"ارسمي مسارًا قصيرًا بإصبعك وتابعيه بنظرة جانبية.","key":"الأمر @3 يعقبه فعل النظر @4-7. الخاتمة هي خاتمة الآية ٩."},
+{"t":"وَحَرَّمْنَا عَلَيْهِ ٱلْمَرَاضِعَ مِن قَبْلُ فَقَالَتْ هَلْ أَدُلُّكُمْ عَلَىٰٓ أَهْلِ بَيْتٍ يَكْفُلُونَهُۥ لَكُمْ وَهُمْ لَهُۥ نَٰصِحُونَ","h":"نصف الحزب ٣٩","n":12,"title":"الرضيع وعرض الكفالة","steps":[[5,"استحضري امتناع الرضيع عن قبول المراضع من قبل أن تعرض أخته الحلّ."],[11,"تسمعينها تسألهم إن كانوا يريدون أن تدلّهم على أهل بيت."],[13,"يتكفّل أهل البيت برعايته لهم."],[16,"ويتوجّه نُصحهم وعنايتهم إلى الصغير."]],"sign":"حرّكي كفّك بالنفي ثم اجمعي أطراف أصابعك كسقف بيت وضمّي كفّيك.","key":"انتبهي إلى ترتيب الضميرين @13 ثم @15، الكفالة لهم والنصح له."},
+{"t":"فَرَدَدْنَٰهُ إِلَىٰٓ أُمِّهِۦ كَىْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ وَلِتَعْلَمَ أَنَّ وَعْدَ ٱللَّهِ حَقٌّ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ","n":13,"title":"عودة الصغير إلى أمّه","steps":[[3,"أعيدي الصغير في ذهنك إلى أمّه."],[8,"تقرّ عينها برجوعه ويزول حزنها."],[13,"ترى تحقّق ما وعدها الله به فتعلم أن وعده حقّ."],[17,"يتّسع المشهد من علم الأمّ إلى أكثرهم الذين لا يعلمون."]],"sign":"ضمّي ذراعيك، وأشيري إلى عينك، ثم افتحي يدك نحو الجمع.","key":"استرجعي وعد الآية ٧. هنا الردّ ثم @4، وبعدها @9 في مقابل @16-17."},
+{"t":"وَلَمَّا بَلَغَ أَشُدَّهُۥ وَٱسْتَوَىٰٓ ءَاتَيْنَٰهُ حُكْمًا وَعِلْمًا ۚ وَكَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ","n":14,"title":"بلوغ الأشدّ","steps":[[4,"تتبّعي نموّ موسى حتى يبلغ أشدّه ويكتمل نضجه."],[7,"اجمعي في ذهنك ما آتاه الله من حُكم ثم علم."],[10,"ينتقل المعنى من عطاء موسى إلى جزاء المحسنين عمومًا."]],"sign":"ارفعي كفّك تدريجيًا ثم سوّيها، وافتحي إصبعين للعطيّتين.","key":"اثنان للنضج، واثنان للعطاء، ثم قاعدة الجزاء @8-10."},
+{"t":"وَدَخَلَ ٱلْمَدِينَةَ عَلَىٰ حِينِ غَفْلَةٍ مِّنْ أَهْلِهَا فَوَجَدَ فِيهَا رَجُلَيْنِ يَقْتَتِلَانِ هَٰذَا مِن شِيعَتِهِۦ وَهَٰذَا مِنْ عَدُوِّهِۦ ۖ فَٱسْتَغَٰثَهُ ٱلَّذِى مِن شِيعَتِهِۦ عَلَى ٱلَّذِى مِنْ عَدُوِّهِۦ فَوَكَزَهُۥ مُوسَىٰ فَقَضَىٰ عَلَيْهِ ۖ قَالَ هَٰذَا مِنْ عَمَلِ ٱلشَّيْطَٰنِ ۖ إِنَّهُۥ عَدُوٌّ مُّضِلٌّ مُّبِينٌ","n":15,"title":"رجلان في المدينة","steps":[[7,"ابدئي بدخول المدينة وأهلها في غفلة."],[11,"يقع النظر على رجلين يقتتلان."],[17,"ميّزي الرجل الذي من جماعة موسى أوّلًا ثم الذي من عدوّه."],[25,"عودي إلى الأوّل وهو يستغيث بموسى على الثاني، بالترتيب نفسه."],[29,"وكزة من موسى يتبعها موت الرجل."],[34,"استحضري قول موسى في نسبة هذا العمل إلى الشيطان."],[38,"تتتابع أوصاف الشيطان، عدوّ يضلّ وعداوته بيّنة."]],"sign":"قابلي بين سبّابتين، وأعيدي الإشارة إليهما بالترتيب، ثم اخفضيهما وعدّي ثلاث كلمات للختام.","key":"عند التعريف @12-14 ثم @15-17، وعند الاستغاثة @19-21 ثم @22-25. بعد الوكزة ثبّتي @28-29."},
+{"t":"قَالَ رَبِّ إِنِّى ظَلَمْتُ نَفْسِى فَٱغْفِرْ لِى فَغَفَرَ لَهُۥٓ ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ","n":16,"title":"من الاعتراف إلى المغفرة","steps":[[5,"استحضري موسى يناجي ربّه معترفًا بظلم نفسه."],[7,"يتبع الاعتراف طلب المغفرة لنفسه."],[9,"وتأتي المغفرة من الله عقب الطلب."],[13,"اختمي باستحضار اسمَي الله، الغفور ثم الرحيم."]],"sign":"ضعي يدك على صدرك، ثم افتحي كفّيك للدعاء وعدّي اسمين.","key":"بدّلي ضمير المتكلّم في الطلب @6-7 بضمير الغائب في الجواب @8-9."},
+{"t":"قَالَ رَبِّ بِمَآ أَنْعَمْتَ عَلَىَّ فَلَنْ أَكُونَ ظَهِيرًا لِّلْمُجْرِمِينَ","n":17,"title":"عهدٌ بعد النعمة","steps":[[5,"اسمعي موسى يذكر إنعام ربّه عليه بعد المغفرة."],[9,"استحضري موقفه من المجرمين، يعاهد ربّه ألّا يكون عونًا لهم."]],"sign":"ضعي راحة يدك على صدرك ثم أبعديها علامة الامتناع عن الإعانة.","key":"هنا موسى يتكلّم عن نفسه @6-9. في ٨٦ نهيٌ موجّه إلى النبي ﷺ."},
+{"t":"فَأَصْبَحَ فِى ٱلْمَدِينَةِ خَآئِفًا يَتَرَقَّبُ فَإِذَا ٱلَّذِى ٱسْتَنصَرَهُۥ بِٱلْأَمْسِ يَسْتَصْرِخُهُۥ ۚ قَالَ لَهُۥ مُوسَىٰٓ إِنَّكَ لَغَوِىٌّ مُّبِينٌ","n":18,"title":"المستغيث يعود في الصباح","steps":[[5,"الصباح في المدينة وموسى خائف يترقّب."],[10,"يفاجئه مَن طلب نصره بالأمس يستغيث به صارخًا من جديد."],[16,"يأتي ردّ موسى عليه بوصف غوايته البيّنة."]],"sign":"انظري يمنة ويسرة، وأشيري إلى الوراء للأمس ثم قرّبي يدك من أذنك.","key":"بالأمس @8، واليوم @10. اربطي تكرار الاستغاثة بردّ موسى @14-16."},
+{"t":"فَلَمَّآ أَنْ أَرَادَ أَن يَبْطِشَ بِٱلَّذِى هُوَ عَدُوٌّ لَّهُمَا قَالَ يَٰمُوسَىٰٓ أَتُرِيدُ أَن تَقْتُلَنِى كَمَا قَتَلْتَ نَفْسًۢا بِٱلْأَمْسِ ۖ إِن تُرِيدُ إِلَّآ أَن تَكُونَ جَبَّارًا فِى ٱلْأَرْضِ وَمَا تُرِيدُ أَن تَكُونَ مِنَ ٱلْمُصْلِحِينَ","n":19,"title":"سؤال يذكّر بالأمس","steps":[[9,"استحضري لحظة إرادة موسى البطش بمن كان عدوًّا لهما معًا."],[14,"يعلو صوتٌ ينادي موسى باسمه ويسأله، هل يريد قتله؟"],[18,"يعيد السؤال إلى الذاكرة مقتل نفس بالأمس."],[26,"يتبع السؤالَ اتهامٌ له بأنه لا يريد إلا التجبّر في الأرض."],[32,"ثم تُنفى عنه إرادة أن يكون من المصلحين في كلام المتحدّث."]],"sign":"ابدئي بمدّ كفّك وتوقّفي، ثم عدّي بإصبعك ثلاث مرّات عند تكرار الإرادة.","key":"ثلاث صيغ تضبط الحوار، سؤال @12، فحصر @19-21، فنفي @27-28."},
+{"t":"وَجَآءَ رَجُلٌ مِّنْ أَقْصَا ٱلْمَدِينَةِ يَسْعَىٰ قَالَ يَٰمُوسَىٰٓ إِنَّ ٱلْمَلَأَ يَأْتَمِرُونَ بِكَ لِيَقْتُلُوكَ فَٱخْرُجْ إِنِّى لَكَ مِنَ ٱلنَّٰصِحِينَ","n":20,"title":"قادم من أقصى المدينة","steps":[[6,"تتبّعي رجلًا يسعى من أبعد موضع في المدينة."],[13,"ينادي موسى ويحذّره من تشاور الملأ في قتله."],[14,"يطلب منه الخروج فورًا."],[18,"يؤكّد له أنه من الناصحين."]],"sign":"حرّكي إصبعين كخطوات سريعة من بعيد إليك، ثم أشيري إلى طريق الخروج.","key":"ذِكر الرجل يسبق المكان، وفعل السعي يأتي بعده. عند @13 انتقلي إلى @14 ثم تأكيد النصيحة."},
+{"t":"فَخَرَجَ مِنْهَا خَآئِفًا يَتَرَقَّبُ ۖ قَالَ رَبِّ نَجِّنِى مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ","n":21,"title":"خروج ودعاء بالنجاة","steps":[[4,"أتبعي نصيحة الرجل بصورة الخروج من المدينة في خوف وترقّب."],[10,"اسمعي دعاء موسى أن ينجيه ربّه من القوم الظالمين."]],"sign":"حرّكي إصبعين خارج كفّك، ثم ارفعي كفّيك للدعاء.","key":"اربطي @20.14 في الآية السابقة بـ @1 هنا. للدعاء @7 جواب في الآية ٢٥."},
+{"t":"وَلَمَّا تَوَجَّهَ تِلْقَآءَ مَدْيَنَ قَالَ عَسَىٰ رَبِّىٓ أَن يَهْدِيَنِى سَوَآءَ ٱلسَّبِيلِ","n":22,"title":"الطريق إلى مدين","steps":[[4,"تتبّعي اتجاه الرحلة نحو مدين."],[9,"مع التوجّه اسمعي رجاء موسى أن يهديه ربّه."],[11,"اجعلي نهاية المشهد استقامة الطريق الذي يرجو الهداية إليه."]],"sign":"ارسمي بكفّك مسارًا في اتجاه واحد ثم مدّي إصبعك مستقيمًا.","key":"قبل الوصول @2-4، وعند الوصول في ٢٣ @23.2-4. هنا يختم الدعاء بكلمتَي الطريق."},
+{"t":"وَلَمَّا وَرَدَ مَآءَ مَدْيَنَ وَجَدَ عَلَيْهِ أُمَّةً مِّنَ ٱلنَّاسِ يَسْقُونَ وَوَجَدَ مِن دُونِهِمُ ٱمْرَأَتَيْنِ تَذُودَانِ ۖ قَالَ مَا خَطْبُكُمَا ۖ قَالَتَا لَا نَسْقِى حَتَّىٰ يُصْدِرَ ٱلرِّعَآءُ ۖ وَأَبُونَا شَيْخٌ كَبِيرٌ","n":23,"title":"على ماء مدين","steps":[[4,"تصل الرحلة إلى ماء مدين."],[10,"عند الماء جماعة من الناس يسقون."],[15,"وبعيدًا عنهم امرأتان تمنعان ماشيتهما من التقدّم."],[18,"يسألهما موسى عن شأنهما."],[24,"تشرحان أنهما تنتظران انصراف الرعاء حتى تسقيا."],[27,"ثم تذكران أن أباهما شيخ كبير."]],"sign":"اجمعي أصابع يد للسقاة، وأبقي إصبعين من الأخرى بعيدًا حتى تنصرف المجموعة.","key":"مرّتان للعثور، @5-6 ثم @11-13. بعد السؤال يأتي الانتظار ثم خبر الأب."},
+{"t":"فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰٓ إِلَى ٱلظِّلِّ فَقَالَ رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍ فَقِيرٌ","n":24,"title":"من الماء إلى الظلّ","steps":[[2,"يعود النظر إلى الماء، فيسقي موسى للمرأتين."],[6,"ينتقل بعد السقي إلى الظلّ."],[15,"هناك يدعو ربّه، مستحضرًا افتقاره إلى كلّ خير ينزله إليه."]],"sign":"أميلي كفّك للسقي، ثم ظلّلي بها وارفعي كفّيك للدعاء.","key":"رتّبي الفاء فثمّ فالفاء، @1، @3-4، @7. أجّلي كلمة @15 إلى نهاية الدعاء."},
+{"t":"فَجَآءَتْهُ إِحْدَىٰهُمَا تَمْشِى عَلَى ٱسْتِحْيَآءٍ قَالَتْ إِنَّ أَبِى يَدْعُوكَ لِيَجْزِيَكَ أَجْرَ مَا سَقَيْتَ لَنَا ۚ فَلَمَّا جَآءَهُۥ وَقَصَّ عَلَيْهِ ٱلْقَصَصَ قَالَ لَا تَخَفْ ۖ نَجَوْتَ مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ","n":25,"title":"دعوة ثم طمأنينة","steps":[[5,"تتقدّم إحدى المرأتين على استحياء."],[9,"تبلّغ موسى دعوة أبيها."],[14,"سبب الدعوة أن يجزيه أجر السقي لهما."],[19,"ينتقل المشهد إلى مجيء موسى إلى أبيها وسرده القصص عليه."],[22,"يأتي جواب الأب بنفي الخوف."],[26,"ثم يخبره بنجاته من القوم الظالمين."]],"sign":"حرّكي إصبعًا نحو كفّك، وبدّلي الاتجاه للمجيء الثاني، ثم افتحي كفّك مطمئنة.","key":"هي @1 وهو @16. بعد القصص جواب دعاء ٢١، من @21.7 إلى @23."},
+{"t":"قَالَتْ إِحْدَىٰهُمَا يَٰٓأَبَتِ ٱسْتَـْٔجِرْهُ ۖ إِنَّ خَيْرَ مَنِ ٱسْتَـْٔجَرْتَ ٱلْقَوِىُّ ٱلْأَمِينُ","n":26,"title":"من يصلح للعمل؟","steps":[[4,"اسمعي إحدى المرأتين تنادي أباها وتقترح أن يستأجر موسى."],[8,"تنتقل من الطلب إلى تعليل اختيار الأجير."],[10,"ضعي القوّة أولًا وبجانبها الأمانة."]],"sign":"أشيري بإصبع واحد للاقتراح، ثم اثني ذراعك للقوّة وضعي يدك على صدرك للأمانة.","key":"من صيغة الطلب @4 إلى الفعل @8، ثم صفتان تبدأان بالقوّة."},
+{"t":"قَالَ إِنِّىٓ أُرِيدُ أَنْ أُنكِحَكَ إِحْدَى ٱبْنَتَىَّ هَٰتَيْنِ عَلَىٰٓ أَن تَأْجُرَنِى ثَمَٰنِىَ حِجَجٍ ۖ فَإِنْ أَتْمَمْتَ عَشْرًا فَمِنْ عِندِكَ ۖ وَمَآ أُرِيدُ أَنْ أَشُقَّ عَلَيْكَ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّٰلِحِينَ","n":27,"title":"عرض الزواج والأجلان","steps":[[8,"يعرض الأب على موسى الزواج بإحدى ابنتيه هاتين."],[13,"في مقابل أن يعمل عنده ثماني سنوات."],[18,"اجعلي السنتين المكمّلتين للعشر تفضّلًا من موسى باختياره."],[23,"استحضري تأكيد الأب أنه لا يريد المشقّة عليه."],[29,"يختم بوعد حسن المعاملة، مقرونًا بمشيئة الله وذكر الصالحين."]],"sign":"أظهري ثمانية أصابع، ثم أضيفي اثنين للإتمام وأرخي كفّيك لليسر.","key":"في أول العرض @2-3، وبعد الأجلين @19-20. ضعي @25-27 قبل الختام."},
+{"t":"قَالَ ذَٰلِكَ بَيْنِى وَبَيْنَكَ ۖ أَيَّمَا ٱلْأَجَلَيْنِ قَضَيْتُ فَلَا عُدْوَٰنَ عَلَىَّ ۖ وَٱللَّهُ عَلَىٰ مَا نَقُولُ وَكِيلٌ","n":28,"title":"الاتفاق بينهما","steps":[[4,"استحضري موسى يقبل ما اتّفق عليه مع الأب."],[10,"أمامه أجلان، أيّهما أتمّ فليس لأحد أن يطالبه بزيادة عليه."],[15,"ويختمان الاتفاق بأن الله وكيل على ما يقولان."]],"sign":"قابلي بين كفّيك، وارفعي إصبعين للأجلين ثم سوّي الكفّين.","key":"اربطي @3-4 بـ @5-6، ثم من المفرد @10 إلى الجمع @14 قبل @15."},
+{"t":"فَلَمَّا قَضَىٰ مُوسَى ٱلْأَجَلَ وَسَارَ بِأَهْلِهِۦٓ ءَانَسَ مِن جَانِبِ ٱلطُّورِ نَارًا ۖ قَالَ لِأَهْلِهِ ٱمْكُثُوٓا۟ إِنِّىٓ ءَانَسْتُ نَارًا لَّعَلِّىٓ ءَاتِيكُم مِّنْهَا بِخَبَرٍ أَوْ جَذْوَةٍ مِّنَ ٱلنَّارِ لَعَلَّكُمْ تَصْطَلُونَ","h":"ثلاثة أرباع الحزب ٣٩","n":29,"title":"النار من جانب الطور","steps":[[6,"انتهى الأجل، ومضى موسى بأهله."],[11,"من جانب الطور تبدو له نار."],[17,"يطلب من أهله المكث ويخبرهم بأنه رأى نارًا."],[21,"يرجو أن يعود إليهم منها بخبر."],[25,"أو بقطعة من النار فيها جمر."],[27,"تخيّلي أهله يستدفئون بها كما يرجو لهم."]],"sign":"أشيري إلى بعيد، وارفعي يدك للمكث، ثم عدّي احتمالين وقرّبي كفّيك للاستدفاء.","key":"في السرد @7، وفي كلامه @16. رجاؤه @18 يسبق الخبر أو الجذوة، ورجاؤه لهم @26 يسبق الدفء."},
+{"t":"فَلَمَّآ أَتَىٰهَا نُودِىَ مِن شَٰطِئِ ٱلْوَادِ ٱلْأَيْمَنِ فِى ٱلْبُقْعَةِ ٱلْمُبَٰرَكَةِ مِنَ ٱلشَّجَرَةِ أَن يَٰمُوسَىٰٓ إِنِّىٓ أَنَا ٱللَّهُ رَبُّ ٱلْعَٰلَمِينَ","n":30,"title":"موضع النداء","steps":[[3,"عند وصول موسى إلى النار يأتي النداء."],[7,"حدّدي شاطئ الوادي الأيمن."],[10,"يضيق مجال النظر إلى البقعة المباركة."],[12,"ثم إلى الشجرة التي جاء منها النداء."],[19,"استحضري ألفاظ النداء باسم موسى، ثم تعريف الله نفسه بأنه ربّ العالمين، دون تخيّل هيئة."]],"sign":"تتبّعي حافة كفّك، وحدّدي نقطة عليها، ثم قرّبي يدك من أذنك.","key":"رتّبي حروف المكان @4، @8، @11، ثم انتقلي إلى النداء @13-14."},
+{"t":"وَأَنْ أَلْقِ عَصَاكَ ۖ فَلَمَّا رَءَاهَا تَهْتَزُّ كَأَنَّهَا جَآنٌّ وَلَّىٰ مُدْبِرًا وَلَمْ يُعَقِّبْ ۚ يَٰمُوسَىٰٓ أَقْبِلْ وَلَا تَخَفْ ۖ إِنَّكَ مِنَ ٱلْءَامِنِينَ","n":31,"title":"العصا والإدبار ثم الإقبال","steps":[[3,"استحضري الأمر بإلقاء العصا."],[8,"يراها موسى تهتزّ كأنها حيّة سريعة الحركة."],[12,"يستدير مُدبرًا من غير أن يرجع."],[16,"ثم يأتي النداء باسمه، وأمر بالإقبال ونهي عن الخوف."],[19,"ويُطمأن بأنه من الآمنين."]],"sign":"افتحي كفّك كمن يترك عصًا، وحرّكي أصابعك، ثم أبعدي يدك وقرّبيها.","key":"ضعي @9-10 في مقابل @14. بعد @15-16 تأتي بشارة الأمن."},
+{"t":"ٱسْلُكْ يَدَكَ فِى جَيْبِكَ تَخْرُجْ بَيْضَآءَ مِنْ غَيْرِ سُوٓءٍ وَٱضْمُمْ إِلَيْكَ جَنَاحَكَ مِنَ ٱلرَّهْبِ ۖ فَذَٰنِكَ بُرْهَٰنَانِ مِن رَّبِّكَ إِلَىٰ فِرْعَوْنَ وَمَلَإِي۟هِۦٓ ۚ إِنَّهُمْ كَانُوا۟ قَوْمًا فَٰسِقِينَ","n":32,"title":"اليد والبرهانان","steps":[[4,"تتبّعي الأمر بإدخال اليد في فتحة الثوب عند الصدر."],[9,"تخرج بيضاء من غير مرض."],[14,"ثم يأتي الأمر بضمّ الجناح إلى النفس من الخوف."],[18,"اجمعي في ذهنك العصا واليد برهانين من ربّه."],[21,"وجهتهما إلى فرعون وملئه."],[25,"ويختم المشهد بوصف القوم بالفسق."]],"sign":"قرّبي يدك من أعلى صدرك وافتحيها، ثم ضمّي ذراعك وارفعي إصبعين.","key":"لليد @1 ثم @5، وللخوف @10. لفظ التثنية @15-16 يجمع برهانَي العصا واليد."},
+{"t":"قَالَ رَبِّ إِنِّى قَتَلْتُ مِنْهُمْ نَفْسًا فَأَخَافُ أَن يَقْتُلُونِ","n":33,"title":"الخوف من القتل","steps":[[6,"في مناجاة موسى لربّه يعود إلى خبر النفس التي قتلها منهم."],[9,"ومن ذكر القتل ينتقل إلى خوفه أن يقتلوه."]],"sign":"أشيري إلى الخلف، ثم ضعي كفّك على صدرك عند الخوف.","key":"تعود مادّة القتل من الماضي @4 إلى ما يخشاه @9. ابدئي الخوف بالفاء @7."},
+{"t":"وَأَخِى هَٰرُونُ هُوَ أَفْصَحُ مِنِّى لِسَانًا فَأَرْسِلْهُ مَعِىَ رِدْءًا يُصَدِّقُنِىٓ ۖ إِنِّىٓ أَخَافُ أَن يُكَذِّبُونِ","n":34,"title":"طلب المؤازرة بهارون","steps":[[6,"استحضري ذكر موسى لأخيه هارون وفضله عليه في فصاحة اللسان."],[10,"يطلب إرساله معه عونًا يصدّقه."],[14,"ويذكر خوفه من تكذيبهم له."]],"sign":"قرّبي إصبعك من شفتيك، ثم ضمّي إصبعين متجاورين.","key":"قابلي @10 بـ @14. هنا يبدأ الخوف بـ @11-12، وفي ٣٣ بالفاء."},
+{"t":"قَالَ سَنَشُدُّ عَضُدَكَ بِأَخِيكَ وَنَجْعَلُ لَكُمَا سُلْطَٰنًا فَلَا يَصِلُونَ إِلَيْكُمَا ۚ بِـَٔايَٰتِنَآ أَنتُمَا وَمَنِ ٱتَّبَعَكُمَا ٱلْغَٰلِبُونَ","n":35,"title":"قوّة الأخوين","steps":[[4,"استحضري وعد موسى بأن يقوى عضده بأخيه."],[7,"والوعد لهما معًا بسلطان وحجّة."],[10,"فلا يبلغ فرعون وقومه منهما ما يريدون من أذى."],[15,"بآيات الله يتّسع مشهد الغلبة من الأخوين إلى مَن اتّبعهما."]],"sign":"أمسكي عضدك برفق، وارفعي إصبعين ثم افتحي بقيّة أصابعك للأتباع.","key":"من المفرد @3 إلى المثنّى @6 و@10. تذكّري الأتباع قبل جمع @15."},
+{"t":"فَلَمَّا جَآءَهُم مُّوسَىٰ بِـَٔايَٰتِنَا بَيِّنَٰتٍ قَالُوا۟ مَا هَٰذَآ إِلَّا سِحْرٌ مُّفْتَرًى وَمَا سَمِعْنَا بِهَٰذَا فِىٓ ءَابَآئِنَا ٱلْأَوَّلِينَ","n":36,"title":"البيّنات وردّ القوم","steps":[[5,"يأتي موسى القوم بآيات الله واضحةً بيّنة."],[11,"يقابلونها باتهامها بأنها سحر مختلق."],[17,"ثم يدّعون أنهم لم يسمعوا بهذا في آبائهم الأوّلين."]],"sign":"افتحي كفّك لظهور الآيات، واثني إصبعين لحجّتيهم، وأشيري إلى أذنك عند الثانية.","key":"بعد البيّنات قولان، @7-9 ثم @12-14. اختمي بذكر الآباء."},
+{"t":"وَقَالَ مُوسَىٰ رَبِّىٓ أَعْلَمُ بِمَن جَآءَ بِٱلْهُدَىٰ مِنْ عِندِهِۦ وَمَن تَكُونُ لَهُۥ عَٰقِبَةُ ٱلدَّارِ ۖ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّٰلِمُونَ","n":37,"title":"الهدى وعاقبة الدار","steps":[[4,"تتبّعي ردّ موسى إذ يَرُدّ العلم إلى ربّه."],[9,"أوّل ما يذكره هو مَن جاء بالهدى من عند الله."],[14,"ثم مَن تكون له العاقبة الحسنة في الدار الآخرة."],[18,"وينتهي الجواب بنفي فلاح الظالمين."]],"sign":"مدّي إصبعًا لبداية الطريق وآخر لنهايته، ثم اقلبي راحة يدك للنفي.","key":"احفظي الباء في @5، وبعد الهدى @8-9. قارني بـ @85.11-13 في الآية ٨٥."},
+{"t":"وَقَالَ فِرْعَوْنُ يَٰٓأَيُّهَا ٱلْمَلَأُ مَا عَلِمْتُ لَكُم مِّنْ إِلَٰهٍ غَيْرِى فَأَوْقِدْ لِى يَٰهَٰمَٰنُ عَلَى ٱلطِّينِ فَٱجْعَل لِّى صَرْحًا لَّعَلِّىٓ أَطَّلِعُ إِلَىٰٓ إِلَٰهِ مُوسَىٰ وَإِنِّى لَأَظُنُّهُۥ مِنَ ٱلْكَٰذِبِينَ","n":38,"title":"فرعون يأمر بإيقاد الطين","steps":[[4,"ينتقل الكلام إلى فرعون يخاطب الملأ."],[10,"استحضري ادّعاءه الباطل أنه لا يعلم لهم إلهًا غيره."],[15,"يلتفت خطابه إلى هامان ويأمره بإيقاد النار على الطين."],[18,"ثم يطلب أن يجعل له صرحًا عاليًا."],[23,"يزعم أنّه يريد الاطّلاع إلى إله موسى."],[27,"ويختم باتهام موسى بالكذب."]],"sign":"افتحي يدك للجمع ثم أشيري إلى واحد، وارفعي كفّيك بالتناوب كطبقات البناء.","key":"خطاب الملأ ثم هامان. اربطي طلبيه @11-12 و@16-17، ثم غرضه @19 فظنّه @24-25."},
+{"t":"وَٱسْتَكْبَرَ هُوَ وَجُنُودُهُۥ فِى ٱلْأَرْضِ بِغَيْرِ ٱلْحَقِّ وَظَنُّوٓا۟ أَنَّهُمْ إِلَيْنَا لَا يُرْجَعُونَ","n":39,"title":"استكبار وإنكار الرجوع","steps":[[7,"تخيّلي فرعون ومعه جنوده يستكبرون في الأرض بغير حقّ."],[12,"وانتقلي من فعلهم الظاهر إلى ظنّهم أنهم لن يُرجَعوا إلى الله."]],"sign":"ارفعي كفًّا ومعها أصابع الأخرى، ثم ارسمي قوس رجوع وأشيري بالنفي.","key":"يبدأ الفعل مفردًا @1، ثم يأتي الجمع @8. ثبّتي @10 قبل نفي الرجوع."},
+{"t":"فَأَخَذْنَٰهُ وَجُنُودَهُۥ فَنَبَذْنَٰهُمْ فِى ٱلْيَمِّ ۖ فَٱنظُرْ كَيْفَ كَانَ عَٰقِبَةُ ٱلظَّٰلِمِينَ","n":40,"title":"مصير الجنود في اليمّ","steps":[[2,"استحضري أَخْذ الله فرعون وجنوده معًا."],[5,"ثم طرحهم جميعًا في اليمّ."],[10,"ابتعدي بنظرك إلى عاقبة الظالمين لتعتبري بها."]],"sign":"اجمعي أصابعك ثم ابسطيها إلى أسفل، وأشيري إلى عينيك للاعتبار.","key":"ثلاث فاءات متتابعة في أوائل المقاطع، @1 ثم @3 ثم @6."},
+{"t":"وَجَعَلْنَٰهُمْ أَئِمَّةً يَدْعُونَ إِلَى ٱلنَّارِ ۖ وَيَوْمَ ٱلْقِيَٰمَةِ لَا يُنصَرُونَ","n":41,"title":"قادةٌ يدعون إلى النار","steps":[[2,"في مقدّمة القوم قادة يُتَّبعون."],[5,"تتبّعي الوجهة التي يدعون إليها، وهي النار."],[9,"انتقلي إلى يوم القيامة حين لا يجدون نصرًا."]],"sign":"قدّمي إصبعًا وأتبعيه بالبقيّة، ثم افتحي كفّيك خاليتين.","key":"بعد @2 حدّدي جهة الدعوة. وبعد @6-7 يأتي نفي النصر في كلمتين."},
+{"t":"وَأَتْبَعْنَٰهُمْ فِى هَٰذِهِ ٱلدُّنْيَا لَعْنَةً ۖ وَيَوْمَ ٱلْقِيَٰمَةِ هُم مِّنَ ٱلْمَقْبُوحِينَ","n":42,"title":"اللعنة في الدنيا وعاقبتهم","steps":[[5,"تصوّري اللعنة تلحقهم في هذه الدنيا أينما مضوا."],[10,"ويأتي يوم القيامة، فإذا هم من المقبوحين."]],"sign":"اتبعي كفًّا بالأخرى، ثم افصلي بينهما لتمييز الزمنين.","key":"في الدنيا تؤخَّر @5 بعد ذكر الزمن، وفي القيامة يأتي الضمير @8 قبل @9-10."},
+{"t":"وَلَقَدْ ءَاتَيْنَا مُوسَى ٱلْكِتَٰبَ مِنۢ بَعْدِ مَآ أَهْلَكْنَا ٱلْقُرُونَ ٱلْأُولَىٰ بَصَآئِرَ لِلنَّاسِ وَهُدًى وَرَحْمَةً لَّعَلَّهُمْ يَتَذَكَّرُونَ","n":43,"title":"الكتاب بعد القرون الأولى","steps":[[4,"ابدئي بموسى وقد آتاه الله الكتاب."],[10,"عودي إلى ما سبق ذلك من إهلاك القرون الأولى."],[12,"تأمّلي كيف يُبصِر الناس بالكتاب ما ينفعهم."],[14,"أضيفي إلى البصائر الهدى ثم الرحمة."],[16,"اختمي بالغاية، أن يتذكّروا."]],"sign":"افتحي كفّيك ككتاب وأشيري خلفك للقرون، ثم عدّي ثلاثًا.","key":"بعد الزمن ثلاث عطايا، @11-12 و@13 و@14، تليها خاتمة التذكّر."},
+{"t":"وَمَا كُنتَ بِجَانِبِ ٱلْغَرْبِىِّ إِذْ قَضَيْنَآ إِلَىٰ مُوسَى ٱلْأَمْرَ وَمَا كُنتَ مِنَ ٱلشَّٰهِدِينَ","n":44,"title":"الجانب الغربي","steps":[[4,"حدّدي الجانب الغربي، وتذكّري نفي حضور النبيّ ﷺ هناك."],[9,"استحضري الزمن حين قضى الله إلى موسى الأمر."],[13,"يعود النفي في آخر الآية، فلم يكن النبيّ ﷺ من الشاهدين."]],"sign":"أشيري إلى جانب واحد، وحرّكي كفّك نفيًا مرّتين في البداية والنهاية.","key":"تُفتح الآية بـ @1-2 وتعود @10-11. اربطي الغربي بالقضاء ثم الشاهدين."},
+{"t":"وَلَٰكِنَّآ أَنشَأْنَا قُرُونًا فَتَطَاوَلَ عَلَيْهِمُ ٱلْعُمُرُ ۚ وَمَا كُنتَ ثَاوِيًا فِىٓ أَهْلِ مَدْيَنَ تَتْلُوا۟ عَلَيْهِمْ ءَايَٰتِنَا وَلَٰكِنَّا كُنَّا مُرْسِلِينَ","n":45,"title":"أجيال متعاقبة وأهل مدين","steps":[[3,"تصوّري قرونًا من الناس ينشئها الله، جيلًا بعد جيل."],[6,"يطول عليهم الزمن."],[12,"انتقلي إلى مدين وتذكّري نفي إقامة النبيّ ﷺ بين أهلها."],[15,"ونفي أن يكون مقيمًا يتلو عليهم الآيات."],[18,"ثم يأتي إثبات الإرسال من الله."]],"sign":"مرّري يدًا بعد أخرى للأجيال، ومدّي المسافة بينهما، ثم أشيري بالنفي عند مدين.","key":"بين @1 و@16 يقع نفي الإقامة. بعد الأولى إنشاء القرون، وبعد الثانية @17-18."},
+{"t":"وَمَا كُنتَ بِجَانِبِ ٱلطُّورِ إِذْ نَادَيْنَا وَلَٰكِن رَّحْمَةً مِّن رَّبِّكَ لِتُنذِرَ قَوْمًا مَّآ أَتَىٰهُم مِّن نَّذِيرٍ مِّن قَبْلِكَ لَعَلَّهُمْ يَتَذَكَّرُونَ","n":46,"title":"جانب الطور والإنذار","steps":[[6,"عودي إلى جانب الطور وقت النداء مع نفي حضور النبيّ ﷺ هناك."],[10,"اربطي غيابه عن ذلك الموضع برحمة ربّه في إبلاغه الخبر."],[12,"من الرحمة أن يُنذر قومًا."],[18,"استحضري طول حاجتهم إلى الإنذار، فلم يأتهم نذير من قبله."],[20,"وتنتهي الآية برجاء تذكّرهم."]],"sign":"قرّبي يدك من أذنك عند النداء، ثم افتحي كفّك باتجاه القوم.","key":"الطور مع @5-6، ثم الرحمة فالإنذار. اجمعي @11 و@16 قبل خاتمة التذكّر."},
+{"t":"وَلَوْلَآ أَن تُصِيبَهُم مُّصِيبَةٌۢ بِمَا قَدَّمَتْ أَيْدِيهِمْ فَيَقُولُوا۟ رَبَّنَا لَوْلَآ أَرْسَلْتَ إِلَيْنَا رَسُولًا فَنَتَّبِعَ ءَايَٰتِكَ وَنَكُونَ مِنَ ٱلْمُؤْمِنِينَ","n":47,"title":"العذر الذي قد يحتجّون به","steps":[[7,"تصوّري على سبيل الفرض مصيبة تصيبهم بسبب ما قدّمت أيديهم."],[13,"اسمعي ما قد يحتجّون به حينئذٍ، يسألون ربّهم هلّا أرسل إليهم رسولًا."],[15,"يذكرون اتّباع آياته."],[18,"ثم أن يكونوا من المؤمنين."]],"sign":"انظري إلى كفّيك، وافتحيهما للسؤال، ثم عدّي ما قالوا إنهم سيفعلونه.","key":"الأولى @1 مع المصيبة، والثانية @10 في طلب الرسول. بعد الرسول اتّباعٌ ثم إيمان."},
+{"t":"فَلَمَّا جَآءَهُمُ ٱلْحَقُّ مِنْ عِندِنَا قَالُوا۟ لَوْلَآ أُوتِىَ مِثْلَ مَآ أُوتِىَ مُوسَىٰٓ ۚ أَوَلَمْ يَكْفُرُوا۟ بِمَآ أُوتِىَ مُوسَىٰ مِن قَبْلُ ۖ قَالُوا۟ سِحْرَانِ تَظَٰهَرَا وَقَالُوٓا۟ إِنَّا بِكُلٍّ كَٰفِرُونَ","n":48,"title":"مجيء الحقّ وتبدّل الاحتجاج","steps":[[5,"الآن يأتيهم الحقّ من عند الله."],[12,"يعترضون ويطلبون مثل ما أُعطي موسى."],[19,"يعود السؤال إلى كفرهم من قبل بما أُعطي موسى."],[22,"وانتبهي لقولهم الباطل عن سحرين تعاونا."],[26,"ثم يعلنون الكفر بكلٍّ منهما."]],"sign":"حرّكي إصبعًا إلى الأمام للمجيء، ثم للخلف لما سبق، وارفعي إصبعين عند التثنية.","key":"ثلاث مرّات للفعل @8، مرتان منهما قبل اسم موسى. في الختام @20 ثم @23."},
+{"t":"قُلْ فَأْتُوا۟ بِكِتَٰبٍ مِّنْ عِندِ ٱللَّهِ هُوَ أَهْدَىٰ مِنْهُمَآ أَتَّبِعْهُ إِن كُنتُمْ صَٰدِقِينَ","n":49,"title":"المطالبة بكتاب أهدى","steps":[[6,"استحضري التحدّي بأن يأتوا بكتاب من عند الله."],[9,"شرط الكتاب أن يكون أهدى من الكتابين."],[10,"حينئذ يتّبعه الرسول ﷺ."],[13,"ينتهي التحدّي باشتراط صدقهم."]],"sign":"مدّي كفّيك كمن يطلب كتابًا، وأشيري بإصبعين ثم اتبعي إحداهما بالأخرى.","key":"بعد طلب الكتاب ثبّتي التثنية @9، ثم المفرد @10، ثم جمع المخاطَبين @11-13."},
+{"t":"فَإِن لَّمْ يَسْتَجِيبُوا۟ لَكَ فَٱعْلَمْ أَنَّمَا يَتَّبِعُونَ أَهْوَآءَهُمْ ۚ وَمَنْ أَضَلُّ مِمَّنِ ٱتَّبَعَ هَوَىٰهُ بِغَيْرِ هُدًى مِّنَ ٱللَّهِ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّٰلِمِينَ","n":50,"title":"بين الهوى والهدى","steps":[[4,"انتظري جواب التحدّي السابق، وافترضي أنهم لم يستجيبوا."],[8,"يتبيّن عندئذٍ اتّباعهم أهواءهم."],[13,"ثم ينقل السؤال النظر من الجماعة إلى فرد يتبع هواه، فمَن أضلّ منه؟"],[17,"يمضي بغير هدى من الله."],[23,"وتنتهي الآية بنفي الهداية عن القوم الظالمين."]],"sign":"اجمعي أصابعك ثم اتركي إصبعًا منفردًا، وحرّكيه بعيدًا عن خطّ مستقيم.","key":"من جمع @8 إلى مفرد @13، ومن @15 إلى @20-21."},
+{"t":"وَلَقَدْ وَصَّلْنَا لَهُمُ ٱلْقَوْلَ لَعَلَّهُمْ يَتَذَكَّرُونَ","h":"الحزب ٤٠","n":51,"title":"اتّصال القول","steps":[[4,"استحضري القول يصل بعضه ببعض ويُبيَّن لهم متتابعًا."],[6,"استحضري رجاء أن يتذكّروا ما سمعوا ويتّعظوا به."]],"sign":"صِلي طرفَي سبّابتيك ثم أشيري إلى موضع التذكّر.","key":"بعد الفعل المشدّد @2 يأتي @3 قبل @4. هي أقصر الآيات الثلاث المنتهية بـ @5-6."},
+{"t":"ٱلَّذِينَ ءَاتَيْنَٰهُمُ ٱلْكِتَٰبَ مِن قَبْلِهِۦ هُم بِهِۦ يُؤْمِنُونَ","n":52,"title":"الكتاب السابق والإيمان","steps":[[5,"تخيّلي قومًا أُوتوا الكتاب من قبل نزول القرآن."],[8,"ركّزي عليهم الآن وهم يؤمنون بالقرآن."]],"sign":"افتحي كفّيك، وأشيري إلى ما سبق، ثم ضعي كفّك على صدرك.","key":"بعد @4-5 قدّمي @6 ثم @7 ثم فعل الإيمان."},
+{"t":"وَإِذَا يُتْلَىٰ عَلَيْهِمْ قَالُوٓا۟ ءَامَنَّا بِهِۦٓ إِنَّهُ ٱلْحَقُّ مِن رَّبِّنَآ إِنَّا كُنَّا مِن قَبْلِهِۦ مُسْلِمِينَ","n":53,"title":"ماذا قالوا عند التلاوة؟","steps":[[3,"استحضري القرآن يُتلى على هؤلاء المؤمنين."],[6,"يجيبون بالإيمان به."],[10,"ويقرّون بأنه الحقّ من ربّهم."],[15,"ثم يعودون إلى ما كانوا عليه من الإسلام قبل نزوله."]],"sign":"ضعي يدك قرب أذنك، ثم عند قلبك، ثم أشيري وراءك.","key":"ثلاث بدايات لقولهم، @5 ثم @7 ثم @11. عبارة @13-14 تسبق وصفهم بالإسلام."},
+{"t":"أُو۟لَٰٓئِكَ يُؤْتَوْنَ أَجْرَهُم مَّرَّتَيْنِ بِمَا صَبَرُوا۟ وَيَدْرَءُونَ بِٱلْحَسَنَةِ ٱلسَّيِّئَةَ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ","n":54,"title":"أجران وصبر وإحسان","steps":[[4,"تصوّري الأجر يُعطى لهم مرّتين."],[6,"اربطي مضاعفته بصبرهم."],[9,"انظري كيف يدفعون الإساءة بالإحسان."],[12,"ثم كيف يُخرجون ممّا رزقهم الله وينفقون."]],"sign":"ارفعي إصبعين، وثبّتي كفّك للصبر، وادفعي بها برفق ثم ابسطيها للعطاء.","key":"بعد @4 يأتي سبب الأجر، ثم الدفع فالإنفاق. في التلاوة تسبق @8 كلمة @9."},
+{"t":"وَإِذَا سَمِعُوا۟ ٱللَّغْوَ أَعْرَضُوا۟ عَنْهُ وَقَالُوا۟ لَنَآ أَعْمَٰلُنَا وَلَكُمْ أَعْمَٰلُكُمْ سَلَٰمٌ عَلَيْكُمْ لَا نَبْتَغِى ٱلْجَٰهِلِينَ","n":55,"title":"حين يسمعون اللغو","steps":[[5,"يتناهى إليهم لغو فيعرضون عنه."],[10,"يبيّنون اختصاص كلّ فريق بعمله، ويبدؤون بأنفسهم."],[12,"ثم يسلّمون على مخاطبيهم."],[15,"ويختمون بالإعراض عن طريق الجاهلين."]],"sign":"قرّبي يدك من أذنك، ثم أديري كفّك، وأشيري إليك ثم إلى الجهة المقابلة.","key":"بعد السماع إعراض، ثم قول يبدأ بـ @7-8 يليه @9-10. بعد السلام يأتي @13-15."},
+{"t":"إِنَّكَ لَا تَهْدِى مَنْ أَحْبَبْتَ وَلَٰكِنَّ ٱللَّهَ يَهْدِى مَن يَشَآءُ ۚ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ","n":56,"title":"المحبّة وهداية التوفيق","steps":[[5,"استحضري حرص النبيّ ﷺ على هداية من يحبّ، وأنّ توفيقهم للإيمان ليس بيده."],[10,"انتقلي إلى إثبات أن الله يهدي من يشاء."],[13,"واختمي بعلمه التامّ بالمهتدين."]],"sign":"ضعي يدك على قلبك عند المحبّة، ثم حرّكيها بالنفي وافتحيها عند الاستدراك.","key":"قارني @4-5 بـ @9-10، ثم يأتي @11-13. تتبّعي صيغ الهداية الثلاث."},
+{"t":"وَقَالُوٓا۟ إِن نَّتَّبِعِ ٱلْهُدَىٰ مَعَكَ نُتَخَطَّفْ مِنْ أَرْضِنَآ ۚ أَوَلَمْ نُمَكِّن لَّهُمْ حَرَمًا ءَامِنًا يُجْبَىٰٓ إِلَيْهِ ثَمَرَٰتُ كُلِّ شَىْءٍ رِّزْقًا مِّن لَّدُنَّا وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ","n":57,"title":"خوفٌ من التخطّف وحَرَم آمن","steps":[[8,"اسمعي قولهم إنّ اتّباع الهدى مع الرسول ﷺ سيعرّضهم لأن يُنتزَعوا من أرضهم."],[13,"قابلي هذا الخوف بسؤال يذكّرهم بالحرم الذي مكّن الله لهم فيه الأمن."],[18,"تخيّلي الثمرات من كلّ صنف تجتمع فيه."],[21,"استحضري مصدر الرزق، فهو من عند الله."],[25,"ثم يعود الكلام إلى أكثرهم الذين لا يعلمون."]],"sign":"اسحبي كفّك بسرعة، ثم أحِيطي بها موضعًا واجمعي أصابعك نحوه للوارد من الثمرات.","key":"أرض يخافون فقدها ثم حرم آمن. بعد الثمرات تذكّري @19-21 قبل خاتمة الآية ١٣."},
+{"t":"وَكَمْ أَهْلَكْنَا مِن قَرْيَةٍۭ بَطِرَتْ مَعِيشَتَهَا ۖ فَتِلْكَ مَسَٰكِنُهُمْ لَمْ تُسْكَن مِّنۢ بَعْدِهِمْ إِلَّا قَلِيلًا ۖ وَكُنَّا نَحْنُ ٱلْوَٰرِثِينَ","n":58,"title":"مساكن لم تُسكن إلا قليلًا","steps":[[6,"تصوّري قرى كثيرة بطر أهلها معيشتهم فأهلكهم الله."],[8,"وجّهي النظر إلى مساكنهم من بعدهم."],[14,"يقلّ السكن فيها بعدهم، وأبقي في الصورة ما يدلّ على الاستثناء."],[17,"انتقلي من المساكن إلى ختام الآية، فالله هو الوارث."]],"sign":"ارسمي حدود بيوت بكفّك، ثم قرّبي إصبعين للدلالة على القلّة.","key":"احذري إسقاط @13-14 بعد نفي السكن، ثم ثبّتي ضمير @16 قبل @17."},
+{"t":"وَمَا كَانَ رَبُّكَ مُهْلِكَ ٱلْقُرَىٰ حَتَّىٰ يَبْعَثَ فِىٓ أُمِّهَا رَسُولًا يَتْلُوا۟ عَلَيْهِمْ ءَايَٰتِنَا ۚ وَمَا كُنَّا مُهْلِكِى ٱلْقُرَىٰٓ إِلَّا وَأَهْلُهَا ظَٰلِمُونَ","n":59,"title":"الرسول في أمّ القرى","steps":[[5,"استحضري قرى متجاورة وتأمّلي نفي إهلاكها قبل إقامة الحجّة."],[10,"حدّدي أمّها، حيث يُبعث رسول."],[13,"يتلو على أهلها آيات الله."],[17,"ثم يعود نفي إهلاك القرى بصيغة أخرى."],[20,"انتبهي إلى الاستثناء المتعلّق بظلم أهلها."]],"sign":"ارسمي دائرة من نقاط وأشيري إلى وسطها، ثم افتحي كفّيك للتلاوة.","key":"في النفي الأوّل @2-4 ثم @6، وفي الثاني @15-16 ثم @18. اضبطي المفرد والجمع."},
+{"t":"وَمَآ أُوتِيتُم مِّن شَىْءٍ فَمَتَٰعُ ٱلْحَيَوٰةِ ٱلدُّنْيَا وَزِينَتُهَا ۚ وَمَا عِندَ ٱللَّهِ خَيْرٌ وَأَبْقَىٰٓ ۚ أَفَلَا تَعْقِلُونَ","n":60,"title":"المتاع والزينة وما يبقى","steps":[[4,"استحضري ما بين يدي الإنسان من كلّ ما أُعطي."],[8,"اجمعيه تحت متاع الحياة الدنيا وزينتها."],[13,"قابليه بما عند الله في فضله وبقائه."],[15,"ثم توقّفي عند السؤال الداعي إلى التعقّل."]],"sign":"ابسطي كفًّا للمتاع وأخرى لما يبقى، ثم أشيري إلى رأسك.","key":"بدايتان بـ«وما»، الأولى مع @2 والثانية مع @10-11. صفتان @12-13، ثم سؤال العقل."},
+{"t":"أَفَمَن وَعَدْنَٰهُ وَعْدًا حَسَنًا فَهُوَ لَٰقِيهِ كَمَن مَّتَّعْنَٰهُ مَتَٰعَ ٱلْحَيَوٰةِ ٱلدُّنْيَا ثُمَّ هُوَ يَوْمَ ٱلْقِيَٰمَةِ مِنَ ٱلْمُحْضَرِينَ","n":61,"title":"مَن يلقى الوعد ومَن يُحضر","steps":[[6,"تأمّلي أوّل طرف في السؤال، شخصًا وعده الله وعدًا حسنًا فهو ملاقيه."],[11,"وفي الطرف الآخر مَن مُتّع بمتاع الحياة الدنيا."],[17,"انتقلي به إلى يوم القيامة، حيث يكون من المُحضَرين."]],"sign":"ارفعي كفًّا للوعد وكفًّا للمتاع، ثم حرّكي الثانية إلى الأمام للإحضار.","key":"ابدئي بـ @1، وعند المقارنة @7. الأوّل @5-6، والثاني @12-13 ثم زمن الإحضار."},
+{"t":"وَيَوْمَ يُنَادِيهِمْ فَيَقُولُ أَيْنَ شُرَكَآءِىَ ٱلَّذِينَ كُنتُمْ تَزْعُمُونَ","n":62,"title":"النداء الأوّل عن الشركاء","steps":[[3,"استحضري المشركين يوم يناديهم الله فيأتي السؤال."],[5,"يتعلّق السؤال بمكان الشركاء المزعومين."],[8,"استكملي السؤال بذكر زعم المشركين أن لله شركاء."]],"sign":"قرّبي يدك من أذنك للنداء، ثم افتحي كفّك للسؤال وارفعي إصبعًا للموضع الأوّل.","key":"الآية كلّها مطابقة للآية ٧٤. هنا يجيء بعدها قول الذين حقّ عليهم القول @63.1-5."},
+{"t":"قَالَ ٱلَّذِينَ حَقَّ عَلَيْهِمُ ٱلْقَوْلُ رَبَّنَا هَٰٓؤُلَآءِ ٱلَّذِينَ أَغْوَيْنَآ أَغْوَيْنَٰهُمْ كَمَا غَوَيْنَا ۖ تَبَرَّأْنَآ إِلَيْكَ ۖ مَا كَانُوٓا۟ إِيَّانَا يَعْبُدُونَ","n":63,"title":"جواب الذين حقّ عليهم القول","steps":[[5,"يتقدّم في ذهنك مَن وجب عليهم العذاب للكلام."],[9,"يخاطبون ربّهم ويعيّنون مَن أغوَوا."],[12,"يُقرّون بأنهم أضلّوهم كما ضلّوا هم."],[14,"ثم يتبرّؤون منهم إلى الله."],[18,"ويقولون إنّ أولئك لم يكونوا يعبدونهم."]],"sign":"أشيري إلى جهة ثم إلى جهة أخرى، وافصلي بين كفّيك عند التبرّؤ.","key":"احفظي تتابع الأفعال @9 ثم @10 ثم @12. بعد التبرّؤ انتبهي إلى تقديم @17 على @18."},
+{"t":"وَقِيلَ ٱدْعُوا۟ شُرَكَآءَكُمْ فَدَعَوْهُمْ فَلَمْ يَسْتَجِيبُوا۟ لَهُمْ وَرَأَوُا۟ ٱلْعَذَابَ ۚ لَوْ أَنَّهُمْ كَانُوا۟ يَهْتَدُونَ","n":64,"title":"دعاءٌ بلا استجابة","steps":[[3,"يُطلب منهم أن يدعوا من زعموهم شركاء."],[7,"فيدعونهم وينتظرون، ولا تأتيهم استجابة."],[9,"ويعاينون العذاب."],[13,"عودي بفكرك إلى حالهم لو كانوا على هدى."]],"sign":"مدّي يدك ثم انتظري لحظة، وقرّبيها من عينيك عند الرؤية.","key":"أمر @2، ففعل @4، فنفي الجواب @5-7. بعد العذاب تبدأ الخاتمة بـ @10."},
+{"t":"وَيَوْمَ يُنَادِيهِمْ فَيَقُولُ مَاذَآ أَجَبْتُمُ ٱلْمُرْسَلِينَ","n":65,"title":"النداء عن جواب المرسلين","steps":[[3,"يعود مطلع النداء نفسه في يوم القيامة."],[6,"هذه المرّة يدور السؤال حول جوابهم للمرسلين."]],"sign":"قرّبي يدك من أذنك، ثم أشيري إلى موضع الإجابة عند الفم.","key":"بين نداءَي ٦٢ و٧٤ استبدلي سؤال المكان بسؤال الجواب، @4-6."},
+{"t":"فَعَمِيَتْ عَلَيْهِمُ ٱلْأَنۢبَآءُ يَوْمَئِذٍ فَهُمْ لَا يَتَسَآءَلُونَ","n":66,"title":"حين تخفى الحجج","steps":[[4,"بعد سؤالهم عن جواب الرسل، استحضري حيرتهم حين تخفى عليهم وجوه الجواب يومئذٍ."],[7,"تخيّلي حيرتهم فلا يسأل بعضهم بعضًا."]],"sign":"اقبضي كفًّا برفق، ثم أوقفي حركة إصبعين متقابلين.","key":"ابدئي بفاء @1، واجعلي @4 بين خفاء الأنباء وفاء @5."},
+{"t":"فَأَمَّا مَن تَابَ وَءَامَنَ وَعَمِلَ صَٰلِحًا فَعَسَىٰٓ أَن يَكُونَ مِنَ ٱلْمُفْلِحِينَ","n":67,"title":"باب التوبة والفلاح","steps":[[3,"انتقلي من حال الحائرين إلى مَن تاب."],[6,"أضيفي إلى التوبة الإيمان فالعمل الصالح."],[11,"تتبّعي أثر هذه الأعمال حتى رجاء الفلاح."]],"sign":"ارفعي ثلاثة أصابع واحدًا واحدًا ثم افتحي كفّك للرجاء.","key":"بعد @1-2 رتّبي الأفعال الثلاثة. وصلي @6 بـ @7 قبل ذكر الفلاح."},
+{"t":"وَرَبُّكَ يَخْلُقُ مَا يَشَآءُ وَيَخْتَارُ ۗ مَا كَانَ لَهُمُ ٱلْخِيَرَةُ ۚ سُبْحَٰنَ ٱللَّهِ وَتَعَٰلَىٰ عَمَّا يُشْرِكُونَ","n":68,"title":"الخلق والاختيار","steps":[[5,"اجعلي أمامك لفظَي الخلق والاختيار، وكلاهما لله بمشيئته."],[9,"يقابلهما نفي أن تكون الخِيرة لهم."],[14,"تتبّعي ختام التنزيه والتعالي عمّا يشركون."]],"sign":"عدّي بإصبعين الخلق والاختيار، ثم حرّكي كفّك بالنفي.","key":"بعد الفعل @5 يأتي نفي الخِيرة عنهم @6-9، ثم تنزيه الله عن شركهم."},
+{"t":"وَرَبُّكَ يَعْلَمُ مَا تُكِنُّ صُدُورُهُمْ وَمَا يُعْلِنُونَ","n":69,"title":"ما في الصدور وما يُعلَن","steps":[[2,"اربطي مطلعها بعلم ربّك."],[5,"تصوّري أمرًا يُخفيه الإنسان في صدره."],[7,"ثم أمرًا يُظهره للناس، والله يعلم كليهما."]],"sign":"ضعي كفّك على صدرك ثم افتحيها إلى الخارج.","key":"بعد @1 يأتي العلم هنا، والخلق في الآية ٦٨. بعد العلم يأتي الخفيّ قبل المُعلَن."},
+{"t":"وَهُوَ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ لَهُ ٱلْحَمْدُ فِى ٱلْأُولَىٰ وَٱلْءَاخِرَةِ ۖ وَلَهُ ٱلْحُكْمُ وَإِلَيْهِ تُرْجَعُونَ","n":70,"title":"التوحيد والحمد والحكم","steps":[[6,"استحضري أولًا إثبات الألوهية لله وحده."],[11,"امتدّي بالحمد من الحياة الأولى إلى الآخرة."],[13,"ثم انتقلي إلى اختصاصه بالحكم."],[15,"واختمي برجوع الخلق إليه."]],"sign":"مرّري يدك بين نقطتين للأولى والآخرة، ثم ارسمي قوس الرجوع.","key":"بعد @7-8 تأتي الواو في @12-13. اربطي الحمد بالحكم، واحفظي الرجوع بعدهما."},
+{"t":"قُلْ أَرَءَيْتُمْ إِن جَعَلَ ٱللَّهُ عَلَيْكُمُ ٱلَّيْلَ سَرْمَدًا إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ مَنْ إِلَٰهٌ غَيْرُ ٱللَّهِ يَأْتِيكُم بِضِيَآءٍ ۖ أَفَلَا تَسْمَعُونَ","n":71,"title":"لو دام الليل","steps":[[6,"استمعي إلى السؤال وافترضي ما سيأتي في الشرط."],[11,"تخيّلي الليل ممتدًّا دون انقطاع إلى يوم القيامة."],[17,"مَن غير الله يستطيع أن يأتيكم بضياء يقطع هذه الظلمة؟"],[19,"ثبّتي خاتمة السؤال المتعلّقة بالسمع."]],"sign":"ظلّلي كفًّا بالأخرى، وافتحيهما للضياء ثم أشيري إلى أذنك.","key":"ليل، فطلب ضياء، فسمع. بعد @17 تأتي @18-19 مباشرة."},
+{"t":"قُلْ أَرَءَيْتُمْ إِن جَعَلَ ٱللَّهُ عَلَيْكُمُ ٱلنَّهَارَ سَرْمَدًا إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ مَنْ إِلَٰهٌ غَيْرُ ٱللَّهِ يَأْتِيكُم بِلَيْلٍ تَسْكُنُونَ فِيهِ ۖ أَفَلَا تُبْصِرُونَ","n":72,"title":"لو دام النهار","steps":[[6,"استعيدي مطلع السؤال والشرط من الآية السابقة."],[11,"هذه المرّة يمتدّ النهار إلى يوم القيامة بلا انقطاع."],[19,"مَن غير الله يأتيكم بليل تجدون فيه السكون؟"],[21,"اخرجي من المشهد بسؤال الإبصار."]],"sign":"ابسطي يديك للنهار، واجمعيهما للسكون ثم أشيري قرب عينيك.","key":"نهار، فطلب ليلٍ للسكون، فبصر. تذكّري @18-19 قبل @20-21."},
+{"t":"وَمِن رَّحْمَتِهِۦ جَعَلَ لَكُمُ ٱلَّيْلَ وَٱلنَّهَارَ لِتَسْكُنُوا۟ فِيهِ وَلِتَبْتَغُوا۟ مِن فَضْلِهِۦ وَلَعَلَّكُمْ تَشْكُرُونَ","n":73,"title":"تعاقب الليل والنهار","steps":[[6,"بعد فرض دوام كلٍّ منهما، استحضري الرحمة في جعل الليل والنهار معًا."],[8,"في الليل يهدأ الساكنون."],[11,"وفي النهار يسعون في طلب فضل الله."],[13,"واختمي برجاء شكر هذه النعمة."]],"sign":"ضمّي كفّيك للراحة، ثم حرّكيهما للسعي وضعيهما على صدرك للشكر.","key":"بعد الليل والنهار لامان، @7 و@9، ثم @12-13."},
+{"t":"وَيَوْمَ يُنَادِيهِمْ فَيَقُولُ أَيْنَ شُرَكَآءِىَ ٱلَّذِينَ كُنتُمْ تَزْعُمُونَ","n":74,"title":"عودة السؤال عن الشركاء","steps":[[3,"بعد ذكر الشكر عودي إلى مشهد يوم النداء."],[5,"يعود السؤال نفسه عن مكان الشركاء."],[8,"وتعود صفة هؤلاء الشركاء بأنهم ممّن زعمهم المشركون."]],"sign":"افتحي كفّك للسؤال، ثم ارفعي إصبعين لتذكّر الموضع الثاني لهذا النصّ.","key":"هذه آية ٦٢ بلفظها. هنا يجيء بعدها الشاهد @75.1-5، ثم طلب البرهان."},
+{"t":"وَنَزَعْنَا مِن كُلِّ أُمَّةٍ شَهِيدًا فَقُلْنَا هَاتُوا۟ بُرْهَٰنَكُمْ فَعَلِمُوٓا۟ أَنَّ ٱلْحَقَّ لِلَّهِ وَضَلَّ عَنْهُم مَّا كَانُوا۟ يَفْتَرُونَ","n":75,"title":"شاهد من كلّ أمّة","steps":[[5,"تخيّلي الأمم، ومن كلّ أمّة يُخرَج شاهد."],[8,"ثم يوجَّه إليهم طلب إحضار برهانهم."],[12,"يتبيّن لهم أن الحقّ لله."],[17,"ويغيب عنهم ما كانوا يختلقونه."]],"sign":"ارفعي إصبعًا من بين أصابعك، ومدّي راحة يدك لطلب البرهان ثم أفرغيها.","key":"شاهد ثم برهان. بعد @6 فاء أخرى في @9، ثم الواو في @13 عند زوال الافتراء."},
+{"t":"إِنَّ قَٰرُونَ كَانَ مِن قَوْمِ مُوسَىٰ فَبَغَىٰ عَلَيْهِمْ ۖ وَءَاتَيْنَٰهُ مِنَ ٱلْكُنُوزِ مَآ إِنَّ مَفَاتِحَهُۥ لَتَنُوٓأُ بِٱلْعُصْبَةِ أُو۟لِى ٱلْقُوَّةِ إِذْ قَالَ لَهُۥ قَوْمُهُۥ لَا تَفْرَحْ ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْفَرِحِينَ","h":"ربع الحزب ٤٠","n":76,"title":"مفاتيح تثقل على الأقوياء","steps":[[6,"ابدئي بموضع قارون بين قوم موسى، فهو منهم."],[8,"ثم استحضري بغيه عليهم."],[11,"تتّسع الصورة لما آتاه الله من الكنوز."],[18,"تخيّلي جماعة من أولي القوّة يثقل عليهم حمل مفاتيحها وحدها."],[24,"يتحوّل الانتباه إلى قومه ينصحونه ألّا يفرح فرح بَطَر."],[29,"ويعلّلون النهي بأن الله لا يحبّ الفرحين هذا الفرح."]],"sign":"اثني كفّيك كأنّك تحملين ثقلًا، ثم ارفعي إحداهما عند النهي.","key":"من @5-6 إلى @22. تذكّري ثقل المفاتيح على الجماعة، والنهي @23-24 يُذكِّرك بآخر كلمة."},
+{"t":"وَٱبْتَغِ فِيمَآ ءَاتَىٰكَ ٱللَّهُ ٱلدَّارَ ٱلْءَاخِرَةَ ۖ وَلَا تَنسَ نَصِيبَكَ مِنَ ٱلدُّنْيَا ۖ وَأَحْسِن كَمَآ أَحْسَنَ ٱللَّهُ إِلَيْكَ ۖ وَلَا تَبْغِ ٱلْفَسَادَ فِى ٱلْأَرْضِ ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْمُفْسِدِينَ","n":77,"title":"أربع وصايا لقارون","steps":[[6,"وجّهي النظر إلى ما وهبه الله له، وإلى طلب الدار الآخرة به."],[11,"أضيفي نصيبه من الدنيا من غير أن ينساه."],[16,"ثم صِلي إحسانه إلى غيره بإحسان الله إليه."],[21,"وانتقلي إلى النهي عن طلب الفساد في الأرض."],[26,"ويأتي ختام الوصايا بأن الله لا يحبّ المفسدين."]],"sign":"عدّي أربعة أصابع بالتتابع، وافتحي الكفّ مع الأمر وأوقفيها مع النهي.","key":"أمر ثم نهي ثم أمر ثم نهي، @1، @7-8، @12، @17-18. اختمي بالوصف الموافق للفساد."},
+{"t":"قَالَ إِنَّمَآ أُوتِيتُهُۥ عَلَىٰ عِلْمٍ عِندِىٓ ۚ أَوَلَمْ يَعْلَمْ أَنَّ ٱللَّهَ قَدْ أَهْلَكَ مِن قَبْلِهِۦ مِنَ ٱلْقُرُونِ مَنْ هُوَ أَشَدُّ مِنْهُ قُوَّةً وَأَكْثَرُ جَمْعًا ۚ وَلَا يُسْـَٔلُ عَن ذُنُوبِهِمُ ٱلْمُجْرِمُونَ","n":78,"title":"العلم الذي ادّعاه قارون","steps":[[6,"اسمعي قارون ينسب ما أُعطيه إلى علم عنده."],[16,"يعيدك السؤال إلى قرون قبله أهلكها الله، فكيف غاب عنه خبرها؟"],[23,"كان فيهم من يفوقه قوّة ويزيد عليه جمعًا."],[28,"ثم انتقلي إلى ختام الآية، فلا يُسأل المجرمون عن ذنوبهم سؤالَ استعلام."]],"sign":"أشيري إلى رأسك، ثم إلى الخلف، وعدّي إصبعين للقوّة والجمع.","key":"قابلي دعواه @5-6 بالسؤال @7-8. قدّمي القوّة على الجمع، وأخّري @28 إلى آخر الآية."},
+{"t":"فَخَرَجَ عَلَىٰ قَوْمِهِۦ فِى زِينَتِهِۦ ۖ قَالَ ٱلَّذِينَ يُرِيدُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا يَٰلَيْتَ لَنَا مِثْلَ مَآ أُوتِىَ قَٰرُونُ إِنَّهُۥ لَذُو حَظٍّ عَظِيمٍ","n":79,"title":"الزينة في أعين طالبي الدنيا","steps":[[5,"يخرج قارون على قومه بزينته."],[10,"ميّزي من بين الناظرين الذين يريدون الحياة الدنيا."],[16,"يتمنّون أن يكون لهم مثل ما أُعطي قارون."],[20,"ويعدّونه صاحب حظّ عظيم."]],"sign":"افتحي كفّيك أمامك للزينة، ثم قرّبيهما نحوك عند التمنّي.","key":"الخروج فالقول فالتمنّي. بعد اسم @16 يأتي حكمهم عليه @17-20."},
+{"t":"وَقَالَ ٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ وَيْلَكُمْ ثَوَابُ ٱللَّهِ خَيْرٌ لِّمَنْ ءَامَنَ وَعَمِلَ صَٰلِحًا وَلَا يُلَقَّىٰهَآ إِلَّا ٱلصَّٰبِرُونَ","n":80,"title":"جواب أهل العلم","steps":[[5,"يتحدّث الآن الذين أُوتوا العلم وينبّهون المتمنّين."],[8,"يصرفون نظرهم من زينة قارون إلى ما هو خير، ثواب الله."],[12,"ويربطون الثواب بالإيمان والعمل الصالح."],[16,"اختمي بمن يُوفَّق لتلقّي هذه الكلمة، وهم الصابرون."]],"sign":"حوّلي وجه كفّك من جهة لأخرى، وارفعي إصبعين للإيمان والعمل ثم ثبّتي يدك.","key":"مع أهل العلم تبدأ الآية بالواو @1. بعد @5 يأتي الثواب، وبعد العمل الصالح يأتي حصرٌ ينتهي بـ @16."},
+{"t":"فَخَسَفْنَا بِهِۦ وَبِدَارِهِ ٱلْأَرْضَ فَمَا كَانَ لَهُۥ مِن فِئَةٍ يَنصُرُونَهُۥ مِن دُونِ ٱللَّهِ وَمَا كَانَ مِنَ ٱلْمُنتَصِرِينَ","n":81,"title":"الخسف بقارون وداره","steps":[[4,"استحضري الأرض وقد خسف الله بقارون وبداره معًا."],[13,"ابحثي في المشهد عن جماعة تنصره من دون الله، فلا يجدها."],[17,"ثم انتقلي إلى عجزه عن الانتصار لنفسه."]],"sign":"اخفضي كفّيك معًا، ثم انفي بيدك مرّتين، مرّة للجماعة ومرّة للفرد.","key":"بعد الخسف @5-7 لنفي الفئة، ثم @14-15 لنفي انتصاره بنفسه."},
+{"t":"وَأَصْبَحَ ٱلَّذِينَ تَمَنَّوْا۟ مَكَانَهُۥ بِٱلْأَمْسِ يَقُولُونَ وَيْكَأَنَّ ٱللَّهَ يَبْسُطُ ٱلرِّزْقَ لِمَن يَشَآءُ مِنْ عِبَادِهِۦ وَيَقْدِرُ ۖ لَوْلَآ أَن مَّنَّ ٱللَّهُ عَلَيْنَا لَخَسَفَ بِنَا ۖ وَيْكَأَنَّهُۥ لَا يُفْلِحُ ٱلْكَٰفِرُونَ","n":82,"title":"صباح ما بعد التمنّي","steps":[[6,"عودي صباحًا إلى الذين تمنّوا بالأمس مكان قارون، واسمعي تبدّل كلامهم."],[15,"أدركوا أنّ الله يوسّع الرزق لمن يشاء من عباده ويضيّقه."],[22,"يستحضرون منّة الله عليهم، ولولاها لخُسف بهم."],[26,"ويختمون بإدراك أن الكافرين لا يفلحون."]],"sign":"أشيري خلفك للأمس، وابسطي كفّك ثم قرّبي أصابعها، ثم ضعيها على صدرك.","key":"الأولى @7 يليها لفظ الجلالة @8، والثانية @23 تتّصل بها هاء. بينهما @16-22."},
+{"t":"تِلْكَ ٱلدَّارُ ٱلْءَاخِرَةُ نَجْعَلُهَا لِلَّذِينَ لَا يُرِيدُونَ عُلُوًّا فِى ٱلْأَرْضِ وَلَا فَسَادًا ۚ وَٱلْعَٰقِبَةُ لِلْمُتَّقِينَ","n":83,"title":"لمن الدار الآخرة؟","steps":[[3,"ابدئي بالإشارة إلى الدار الآخرة."],[7,"استحضري الذين يجعل الله لهم هذه الدار، وانتبهي إلى ما تنفيه الآية عن إرادتهم."],[12,"لا يريدون الترفّع في الأرض ولا الفساد فيها."],[14,"تتّضح العاقبة في النهاية، فهي للمتّقين."]],"sign":"أشيري إلى بعيد، واخفضي كفّك بتواضع، ثم عدّي أمرين منفيّين.","key":"بعد @6-7 قدّمي @8 وأتبعيه بـ @9-10، ثم @11-12. اربطي العاقبة بالتقوى."},
+{"t":"مَن جَآءَ بِٱلْحَسَنَةِ فَلَهُۥ خَيْرٌ مِّنْهَا ۖ وَمَن جَآءَ بِٱلسَّيِّئَةِ فَلَا يُجْزَى ٱلَّذِينَ عَمِلُوا۟ ٱلسَّيِّـَٔاتِ إِلَّا مَا كَانُوا۟ يَعْمَلُونَ","n":84,"title":"جزاء الحسنة والسيّئة","steps":[[3,"تصوّري مَن يأتي بالحسنة."],[6,"له جزاء خير منها."],[9,"ثم مَن يأتي بالسيّئة."],[14,"يتّسع اللفظ من سيّئة واحدة إلى الذين عملوا السيّئات."],[18,"فلا يكون جزاؤهم إلا ما كانوا يعملون."]],"sign":"افتحي كفًّا وزيديها اتّساعًا للحسنة، ثم حاذي بين كفّيك لجزاء السيّئة.","key":"للأولى جواب قصير @4-6. في الثانية انتقلي من المفرد @9 إلى الجمع @14 قبل الاستثناء."},
+{"t":"إِنَّ ٱلَّذِى فَرَضَ عَلَيْكَ ٱلْقُرْءَانَ لَرَآدُّكَ إِلَىٰ مَعَادٍ ۚ قُل رَّبِّىٓ أَعْلَمُ مَن جَآءَ بِٱلْهُدَىٰ وَمَنْ هُوَ فِى ضَلَٰلٍ مُّبِينٍ","n":85,"title":"فرض القرآن والوعد بالردّ","steps":[[5,"استحضري الخطاب للنبيّ ﷺ وأنّ الله فرض عليه القرآن."],[8,"يتلو ذلك وعد الله له بالردّ إلى معاد."],[14,"ثم يُؤمر أن يردّ علم مَن جاء بالهدى إلى ربّه."],[19,"ويقابل صاحبَ الهدى مَن هو في ضلال بيّن."]],"sign":"ارسمي قوس عودة، ثم فرّقي إصبعين بين الهدى والضلال.","key":"بعد المعاد @9. هنا @11-14 بلا باء قبل «مَن»، وتلي الهدى مباشرةً @15-16."},
+{"t":"وَمَا كُنتَ تَرْجُوٓا۟ أَن يُلْقَىٰٓ إِلَيْكَ ٱلْكِتَٰبُ إِلَّا رَحْمَةً مِّن رَّبِّكَ ۖ فَلَا تَكُونَنَّ ظَهِيرًا لِّلْكَٰفِرِينَ","n":86,"title":"الكتاب رحمة من ربّك","steps":[[7,"استحضري أن النبيّ ﷺ لم يكن يتوقّع أن يُلقى إليه الكتاب."],[11,"ثم استحضري نزوله رحمة من ربّه."],[15,"يتبع الرحمة نهيه عن أن يكون عونًا للكافرين."]],"sign":"افتحي كفّيك لاستقبال الكتاب، ثم ارفعي إحداهما للنهي عن الإعانة.","key":"بعد @8-11 فاء النهي @12، ثم @13-15. قارنيها بعهد موسى في ١٧."},
+{"t":"وَلَا يَصُدُّنَّكَ عَنْ ءَايَٰتِ ٱللَّهِ بَعْدَ إِذْ أُنزِلَتْ إِلَيْكَ ۖ وَٱدْعُ إِلَىٰ رَبِّكَ ۖ وَلَا تَكُونَنَّ مِنَ ٱلْمُشْرِكِينَ","n":87,"title":"بين نهيين دعوة","steps":[[5,"تصوّري محاولة صدّ الرسول ﷺ عن آيات الله، واستحضري النهي عن السماح لهم بذلك."],[9,"حدّدي الزمن، بعد إنزال الآيات إليه."],[12,"يجيء وسط الآية الأمر بالدعوة إلى ربّه."],[16,"ثم نهيه أن يكون من المشركين."]],"sign":"ارفعي يدك لردّ عائق، ومدّيها للدعوة، ثم أعيدي علامة النهي.","key":"افتحي دال @6. بين @1-2 و@13-14 أمرٌ واحد @10-12، ثم ابدئي الآية التالية بنهي."},
+{"t":"وَلَا تَدْعُ مَعَ ٱللَّهِ إِلَٰهًا ءَاخَرَ ۘ لَآ إِلَٰهَ إِلَّا هُوَ ۚ كُلُّ شَىْءٍ هَالِكٌ إِلَّا وَجْهَهُۥ ۚ لَهُ ٱلْحُكْمُ وَإِلَيْهِ تُرْجَعُونَ","n":88,"title":"خاتمة التوحيد والرجوع","steps":[[6,"استحضري النهي عن دعاء إله آخر مع الله."],[10,"ثبّتي كلمة التوحيد بعد النهي."],[15,"تأمّلي فناء كلّ شيء، واقرئي الاستثناء كما ورد من غير تخيّل هيئة."],[17,"ثم تذكّري أن الحكم لله وحده."],[19,"تنتهي السورة برجوع الخلق إليه."]],"sign":"ارفعي إصبعًا للتوحيد، واطوي أصابع يدك الأخرى للفناء، ثم ارسمي قوس العودة.","key":"استثناءان، @9-10 ثم @14-15. ابدئي @16-17 بلا واو، ثم اختمي بـ @18-19."}
+]
+</script>
+<!-- Rows: [verse number, [first, last], [single word], ...]. Never retype a verse for a comparison. -->
+<script type="application/json" id="comparisons">
+[
+{"kind":"same","title":"السؤال عن الشركاء وما بعده","rows":[[62,[1,8]],[74,[1,8]]],"note":"النصّ واحد في الموضعين. اربطي ٦٢ بجواب الذين أَغوَوا غيرهم في ٦٣، و٧٤ بالشاهد وطلب البرهان في ٧٥."},
+{"kind":"opening","title":"ثلاثة نداءات وسؤالان","rows":[[62,[4,8]],[65,[4,6]],[74,[4,8]]],"note":"بعد @62.1-3 يأتي سؤال المكان عن الشركاء في الأوّل والأخير. في الوسط وحده @65.4-6، ثم تخفى عليهم الأنباء."},
+{"kind":"parallel","title":"الليل والنهار","rows":[[71,[7],[17],[19]],[72,[7],[17,19],[21]]],"note":"مع الليل يأتي الضياء ثم السمع. مع النهار يأتي الليل ويزيد @72.18-19 ثم البصر. ثبّتي أذنك للأولى وعينك للثانية."},
+{"kind":"phrase","title":"الحمد والحكم والرجوع","rows":[[70,[7,8],[12]],[88,[14,15],[16]]],"note":"تتكرّر كلمة التوحيد وتتطابق الكلمات الثلاث الأخيرة. في ٧٠ سبق الحمد، فاعطفي الحكم بالواو @70.12-13، وفي ٨٨ بعد الاستثناء ابدئي بـ @88.16-17."},
+{"kind":"phrase","title":"مَن جاء بالهدى","rows":[[37,[5],[8,9],[10,14]],[85,[12],[15,19]]],"note":"في جواب موسى الباء في @37.5، ثم @37.8-9 قبل عاقبة الدار. بعد الوعد بالمعاد تأتي @85.12 بلا باء ثم يقابل الهدى ضلالٌ مبين."},
+{"kind":"phrase","title":"الظهير للمجرمين أو للكافرين","rows":[[17,[6,7],[9]],[86,[12,13],[15]]],"note":"عهد موسى بصيغة المتكلّم @17.6-7 مع المجرمين، ونهي النبيّ ﷺ بصيغة الخطاب @86.12-13 مع الكافرين."},
+{"kind":"inside","title":"موضعا التعجّب في الآية ٨٢","rows":[[82,[7,8],[23,24]]],"note":"الأولى @82.7 قبل اسم الله والحديث عن الرزق. الثانية @82.23 بهاء في آخرها، قبل نفي فلاح الكافرين."},
+{"kind":"ending","title":"مَن لا يشعرون؟","rows":[[9,[10,15]],[11,[4,7]]],"note":"الخاتمة @9.16-18 واحدة. تسبقها في ٩ رغبة امرأة فرعون، وفي ١١ مراقبة أخت موسى من بعيد."},
+{"kind":"ending","title":"وعدٌ حقّ ورزقٌ من الله","rows":[[13,[9,13]],[57,[19,21]]],"note":"بعد عودة موسى يسبق الخاتمةَ علمُ أُمّه بصدق الوعد، وفي الحرم تسبقها عبارة الرزق. الخاتمة المشتركة @13.14-17."},
+{"kind":"ending","title":"ثلاث خواتيم للتذكّر","rows":[[43,[11,14]],[46,[13,18]],[51,[2,4]]],"note":"قبل @43.15-16 رتّبي ما يميّز كلّ موضع، صفات الكتاب ثم القوم الذين لم يأتهم نذير ثم وصل القول."},
+{"kind":"phrase","title":"فرعون وهامان وجنودهما","rows":[[6,[5],[9,12]],[8,[8],[12,13]]],"note":"قبل الأسماء @6.5 عند التمكين و@8.8 بعد الالتقاط. في الأولى الحذر، وفي الثانية وصفهم بالخطأ."},
+{"kind":"phrase","title":"مِن الخوف إلى قرّة العين","rows":[[7,[13,16],[17,19]],[13,[1,3],[4,8]]],"note":"في ٧ وعدٌ للأمّ بصيغة الخطاب، وفي ١٣ تحقّق الوعد بصيغة الغائب. اجمعي @7.15-16 مع @13.7-8."},
+{"kind":"phrase","title":"توجّه إلى مدين ثم ورد ماءها","rows":[[22,[2,3],[5,7]],[23,[2,3],[5,7]]],"note":"التوجّه قبل الورود. في الطريق يرجو الهداية، وعند الماء يجد أمّة من الناس."},
+{"kind":"phrase","title":"خائفًا يترقّب","rows":[[18,[1,3],[6,10]],[21,[1,2],[5,7]]],"note":"في ١٨ الصباح في المدينة وبعد الخوف استغاثة. في ٢١ الخروج منها وبعد الخوف دعاء."},
+{"kind":"phrase","title":"النجاة من القوم الظالمين","rows":[[21,[5,7]],[25,[20,23]]],"note":"تتّحد الكلمات الثلاث الأخيرة. موسى يسأل النجاة في ٢١، والأب يبشّره بها في ٢٥. اربطي @21.7 بـ @25.23."},
+{"kind":"phrase","title":"دعاء موسى في أربعة مواضع","rows":[[16,[3,5]],[17,[3,5]],[24,[7],[9,12]],[33,[3,6]]],"note":"الاعتراف بظلم النفس، فذكر النعمة، فالافتقار إلى الخير، فذكر النفس التي قتلها. في ٢٤ فقط من هذه المواضع تدخل الفاء على فعل القول في وسط الآية."},
+{"kind":"parallel","title":"القتل والتكذيب","rows":[[33,[7,9]],[34,[11,14]]],"note":"بعد ذكر النفس يبدأ الخوف بالفاء وينتهي بالقتل. وبعد ذكر فصاحة هارون يبدأ بـ @34.11-12 وينتهي بالتكذيب."},
+{"kind":"phrase","title":"إحدى المرأتين","rows":[[25,[1,5]],[26,[1,4]]],"note":"في ٢٥ مجيء على استحياء ودعوة من الأب. في ٢٦ قولٌ للأب واقتراح الاستئجار."},
+{"kind":"parallel","title":"جوابان بعد يوم القيامة","rows":[[41,[3,5],[8,9]],[42,[2,5],[8,10]]],"note":"الدعوة إلى النار يتبعها نفي النصر. واللعنة في الدنيا يتبعها @42.8-10. انتبهي إلى ضمير الجمع في الثانية."},
+{"kind":"opening","title":"الغربيّ والطور","rows":[[44,[4],[6,9],[10,13]],[46,[4],[6],[7,10]]],"note":"بعد @44.1-3 يأتي الغربيّ مع قضاء الأمر، والطور مع النداء. في الغربيّ يتكرّر النفي، وفي الطور تأتي الرحمة."},
+{"kind":"phrase","title":"نفي الحضور والإقامة والتوقّع","rows":[[44,[3,4],[12,13]],[45,[9,12]],[46,[3,4]],[86,[3,7]]],"note":"بعد @44.1-2 تذكّري الغربيّ ثم الشاهدين في ٤٤، والإقامة في مدين في ٤٥، والطور في ٤٦، وتوقّع نزول الكتاب في ٨٦."},
+{"kind":"phrase","title":"رحمة من ربّك","rows":[[46,[7],[11,12]],[86,[8],[12,15]]],"note":"في ٤٦ قبل الرحمة @46.7 وبعدها الإنذار. في ٨٦ قبلها @86.8 وبعدها النهي عن مظاهرة الكافرين."},
+{"kind":"phrase","title":"ما أُوتي موسى وما أُوتي قارون","rows":[[48,[7,8],[12]],[79,[11,12],[16]]],"note":"تذكّري مَن المتكلّم عند @48.9-11. في ٤٨ اعتراضٌ يذكر موسى، وفي ٧٩ تمنٍّ يذكر قارون."},
+{"kind":"phrase","title":"من قبله في الخبر وفي القول","rows":[[52,[4,5],[6,8]],[53,[11,12],[13,14],[15]]],"note":"في ٥٢ يأتي بعد @52.4-5 إخبارٌ عن إيمانهم. في ٥٣ تأتي العبارة في كلامهم ويليها وصف واحد @53.15."},
+{"kind":"opening","title":"إذا تُلي القرآن وإذا سمعوا اللغو","rows":[[53,[2,4],[5,6]],[55,[2,5],[6,8]]],"note":"بعد @53.1، التلاوة يليها @53.4 بلا واو، وسماع اللغو يليه إعراض ثم @55.6 بالواو."},
+{"kind":"phrase","title":"متاع الحياة الدنيا","rows":[[60,[5],[8]],[61,[8,9],[12,13]]],"note":"في ٦٠ فاء قبل المتاع وزينة بعد الدنيا. في ٦١ يسبق المتاعَ فعلٌ من مادّته ثم يأتي الإحضار يوم القيامة."},
+{"kind":"opening","title":"الخلق والعلم","rows":[[68,[2,5]],[69,[2,5]]],"note":"بعد @68.1 في ٦٨ الخلق والاختيار، وفي ٦٩ العلم بما يخفونه وما يُعلنونه."},
+{"kind":"ending","title":"الفَرَح والفساد","rows":[[76,[23,24],[29]],[77,[17,21],[26]]],"note":"طابقي آخر كلمة مع النهي الذي قبلها. النهي عن الفرح بطرًا مع @76.29، وعن الفساد مع @77.26."},
+{"kind":"ending","title":"نفي الفلاح","rows":[[37,[15],[18]],[82,[23],[26]]],"note":"في ردّ موسى @37.15 ثم نفي فلاح الظالمين. بعد الخسف @82.23 ثم نفي فلاح الكافرين."},
+{"kind":"phrase","title":"خروج موسى وخروج قارون","rows":[[21,[2,4]],[79,[2,5]]],"note":"الفعل الأوّل واحد. بعده @21.2 والخوف عند خروج موسى، و@79.2-3 والزينة عند خروج قارون."},
+{"kind":"parallel","title":"النهي في ختام السورة","rows":[[86,[12,15]],[87,[13,16]],[88,[1,6]]],"note":"الفاء في @86.12-13 مع الظهير، والواو في @87.13-14 مع المشركين. ثم يتبدّل الفعل إلى @88.1-2 مع النهي عن دعاء إله آخر."},
+{"kind":"meaning","title":"علوّ فرعون والدار الآخرة","rows":[[4,[3,5],[16,19]],[83,[6,12],[13,14]]],"note":"الرابط في المعنى. فرعون علا وأفسد، وأهل الدار الآخرة لا يريدون علوًّا ولا فسادًا. تذكّري الفعل في ٤ والاسم في ٨٣."},
+{"kind":"phrase","title":"إمامتان مختلفتان","rows":[[5,[9],[11,12]],[41,[1],[3,5]]],"note":"للمستضعفين @5.9-10 ثم الوراثة. وفي خبر فرعون وجنوده @41.1-2 بالفعل الماضي ثم الدعوة إلى النار."},
+{"kind":"phrase","title":"اليمّ مع موسى ومع فرعون","rows":[[7,[10],[13,16]],[40,[3],[6,10]]],"note":"قبل ذكر اليمّ أمر للأمّ بإلقاء رضيعها في ٧، ثم طمأنة. وفي ٤٠ نبذُ فرعون وجنوده ثم أمر بالاعتبار."},
+{"kind":"phrase","title":"لا تخف في مدين وعند العصا","rows":[[25,[20],[23,26]],[31,[13,15],[17,19]]],"note":"في مدين @25.21-22 بلا واو ثم النجاة. بعد إلقاء العصا يأتي الأمر بالإقبال ثم @31.15-16 بالواو، وبعدها الأمان."},
+{"kind":"ending","title":"المؤمنين في موضعين","rows":[[10,[15]],[47,[16]]],"note":"قبل @10.16-17، في خبر أمّ موسى @10.15 بالمفرد بعد تثبيت القلب، وفي احتجاج القوم @47.16 بالجمع بعد اتّباع الآيات."},
+{"kind":"phrase","title":"الحسنة والسيّئة","rows":[[54,[7],[9]],[84,[1,2],[7,9]]],"note":"في ٥٤ دفعُ السيّئة بالحسنة، فتدخل الباء على الحسنة وحدها. في ٨٤ جزاء العمل، فالباء مع الحسنة ومع السيّئة."},
+{"kind":"phrase","title":"الإيمان والعمل الصالح","rows":[[67,[2,4],[7,8]],[80,[9,10],[13,14]]],"note":"بعد التوبة يأتي الإيمان بالواو @67.4 ثم العمل فرجاء الفلاح. وفي قول أهل العلم @80.9-10 بلا واو قبل الإيمان، وبعد العمل ذكر الصابرين."},
+{"kind":"phrase","title":"مَن لا يستجيب؟","rows":[[50,[1,4],[5,6]],[64,[4,7],[8,9]]],"note":"في ٥٠ شرط موجّه إلى الرسول ﷺ فيه @50.4، وفي ٦٤ خبر عن الشركاء فيه @64.7 ثم رؤية العذاب."},
+{"kind":"parallel","title":"الحكم على فرعون والنهي عن الفساد","rows":[[4,[16,18]],[77,[22,25]]],"note":"تنتهيان بالكلمة نفسها @4.19. في ٤ يسبقها وصف فرعون، وفي ٧٧ يسبقها بيان أن الله لا يحبّ المفسدين."}
+]
+</script>
 <script>
-const V=[
-{t:"طسٓمٓ",i:"🗝️",m:"ثلاثة مفاتيح على باب السورة",g:"ارفعي ثلاثة أصابع"},
-{t:"تِلْكَ ءَايَٰتُ ٱلْكِتَٰبِ ٱلْمُبِينِ",i:"📖",m:"كتاب مفتوح يشع نورا",g:"افتحي كفيك كأنهما كتاب"},
-{t:"نَتْلُوا۟ عَلَيْكَ مِن نَّبَإِ مُوسَىٰ وَفِرْعَوْنَ بِٱلْحَقِّ لِقَوْمٍ يُؤْمِنُونَ",i:"📜",m:"قصة تتلى بالحق على قوم يؤمنون",g:"أشيري إلى الأمام كمن يقص"},
-{t:"إِنَّ فِرْعَوْنَ عَلَا فِى ٱلْأَرْضِ وَجَعَلَ أَهْلَهَا شِيَعًا يَسْتَضْعِفُ طَآئِفَةً مِّنْهُمْ يُذَبِّحُ أَبْنَآءَهُمْ وَيَسْتَحْىِۦ نِسَآءَهُمْ ۚ إِنَّهُۥ كَانَ مِنَ ٱلْمُفْسِدِينَ",i:"👑",m:"فرعون على عرش عال وشعبه فرق متفرقة",g:"ارفعي يدك فوق رأسك ثم فرقي أصابعك",d:"ثلاثة أفعال: علا، جعل، يستضعف"},
-{t:"وَنُرِيدُ أَن نَّمُنَّ عَلَى ٱلَّذِينَ ٱسْتُضْعِفُوا۟ فِى ٱلْأَرْضِ وَنَجْعَلَهُمْ أَئِمَّةً وَنَجْعَلَهُمُ ٱلْوَٰرِثِينَ",i:"🌱",m:"الضعفاء يرتفعون من الأرض إلى القيادة",g:"ارفعي كفا من الأرض إلى الأعلى",d:"إرادة المنة، ثم الإمامة، ثم الوراثة"},
-{t:"وَنُمَكِّنَ لَهُمْ فِى ٱلْأَرْضِ وَنُرِىَ فِرْعَوْنَ وَهَٰمَٰنَ وَجُنُودَهُمَا مِنْهُم مَّا كَانُوا۟ يَحْذَرُونَ",i:"🏰",m:"قلعة تمكين للضعفاء وفرعون يرتجف",g:"ثبتي قدميك ثم اقبضي يدك"},
-{t:"وَأَوْحَيْنَآ إِلَىٰٓ أُمِّ مُوسَىٰٓ أَنْ أَرْضِعِيهِ ۖ فَإِذَا خِفْتِ عَلَيْهِ فَأَلْقِيهِ فِى ٱلْيَمِّ وَلَا تَخَافِى وَلَا تَحْزَنِىٓ ۖ إِنَّا رَآدُّوهُ إِلَيْكِ وَجَاعِلُوهُ مِنَ ٱلْمُرْسَلِينَ",i:"🧺",m:"صندوق صغير يطفو على الماء",g:"أرجحي ذراعيك كالمهد ثم ابسطيهما كموج",d:"أمران ونهيان وبشارتان"},
-{t:"فَٱلْتَقَطَهُۥٓ ءَالُ فِرْعَوْنَ لِيَكُونَ لَهُمْ عَدُوًّا وَحَزَنًا ۗ إِنَّ فِرْعَوْنَ وَهَٰمَٰنَ وَجُنُودَهُمَا كَانُوا۟ خَٰطِـِٔينَ",i:"⚖️",m:"يلتقطونه لحبه فيكون عدوا لهم",g:"ارفعي يدا ثم اقلبيها",d:"لام العاقبة: النتيجة غير المقصودة"},
-{t:"وَقَالَتِ ٱمْرَأَتُ فِرْعَوْنَ قُرَّتُ عَيْنٍ لِّى وَلَكَ ۖ لَا تَقْتُلُوهُ عَسَىٰٓ أَن يَنفَعَنَآ أَوْ نَتَّخِذَهُۥ وَلَدًا وَهُمْ لَا يَشْعُرُونَ",i:"💎",m:"امرأة تحتضن جوهرة وتمنع السيف",g:"ضمي يديك إلى صدرك"},
-{t:"وَأَصْبَحَ فُؤَادُ أُمِّ مُوسَىٰ فَٰرِغًا ۖ إِن كَادَتْ لَتُبْدِى بِهِۦ لَوْلَآ أَن رَّبَطْنَا عَلَىٰ قَلْبِهَا لِتَكُونَ مِنَ ٱلْمُؤْمِنِينَ",i:"❤️",m:"قلب فارغ يربط عليه بحبل",g:"ضعي يدك على القلب واشدديها"},
-{t:"وَقَالَتْ لِأُخْتِهِۦ قُصِّيهِ ۖ فَبَصُرَتْ بِهِۦ عَن جُنُبٍ وَهُمْ لَا يَشْعُرُونَ",i:"👧",m:"فتاة تتبع الأثر من بعيد",g:"انظري بعينيك إلى الجانب"},
-{h:"نصف الحزب ٣٩",t:"وَحَرَّمْنَا عَلَيْهِ ٱلْمَرَاضِعَ مِن قَبْلُ فَقَالَتْ هَلْ أَدُلُّكُمْ عَلَىٰٓ أَهْلِ بَيْتٍ يَكْفُلُونَهُۥ لَكُمْ وَهُمْ لَهُۥ نَٰصِحُونَ",i:"🍼",m:"رضيع يرفض كل المراضع",g:"حركي رأسك يمينا ويسارا"},
-{t:"فَرَدَدْنَٰهُ إِلَىٰٓ أُمِّهِۦ كَىْ تَقَرَّ عَيْنُهَا وَلَا تَحْزَنَ وَلِتَعْلَمَ أَنَّ وَعْدَ ٱللَّهِ حَقٌّ وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ",i:"🤱",m:"الطفل يعود إلى حضن أمه",g:"افتحي ذراعيك ثم ضميهما"},
-{t:"وَلَمَّا بَلَغَ أَشُدَّهُۥ وَٱسْتَوَىٰٓ ءَاتَيْنَٰهُ حُكْمًا وَعِلْمًا ۚ وَكَذَٰلِكَ نَجْزِى ٱلْمُحْسِنِينَ",i:"🎓",m:"شاب قوي يحمل كتابا وميزانا",g:"قفي منتصبة ثم ارفعي كفا"},
-{t:"وَدَخَلَ ٱلْمَدِينَةَ عَلَىٰ حِينِ غَفْلَةٍ مِّنْ أَهْلِهَا فَوَجَدَ فِيهَا رَجُلَيْنِ يَقْتَتِلَانِ هَٰذَا مِن شِيعَتِهِۦ وَهَٰذَا مِنْ عَدُوِّهِۦ ۖ فَٱسْتَغَٰثَهُ ٱلَّذِى مِن شِيعَتِهِۦ عَلَى ٱلَّذِى مِنْ عَدُوِّهِۦ فَوَكَزَهُۥ مُوسَىٰ فَقَضَىٰ عَلَيْهِ ۖ قَالَ هَٰذَا مِنْ عَمَلِ ٱلشَّيْطَٰنِ ۖ إِنَّهُۥ عَدُوٌّ مُّضِلٌّ مُّبِينٌ",i:"🏙️",m:"مدينة نائمة في الظهيرة ورجلان يتعاركان",g:"اضربي كفا بكف ثم توقفي"},
-{t:"قَالَ رَبِّ إِنِّى ظَلَمْتُ نَفْسِى فَٱغْفِرْ لِى فَغَفَرَ لَهُۥٓ ۚ إِنَّهُۥ هُوَ ٱلْغَفُورُ ٱلرَّحِيمُ",i:"🤲",m:"يدان مرفوعتان بالدعاء",g:"ارفعي كفيك للدعاء"},
-{t:"قَالَ رَبِّ بِمَآ أَنْعَمْتَ عَلَىَّ فَلَنْ أَكُونَ ظَهِيرًا لِّلْمُجْرِمِينَ",i:"🛡️",m:"عهد على النعمة: لن أكون سندا للمجرمين",g:"ضعي يدك على صدرك كالعهد"},
-{t:"فَأَصْبَحَ فِى ٱلْمَدِينَةِ خَآئِفًا يَتَرَقَّبُ فَإِذَا ٱلَّذِى ٱسْتَنصَرَهُۥ بِٱلْأَمْسِ يَسْتَصْرِخُهُۥ ۚ قَالَ لَهُۥ مُوسَىٰٓ إِنَّكَ لَغَوِىٌّ مُّبِينٌ",i:"👀",m:"عينان تراقبان الطرقات وصوت استغاثة",g:"التفتي حولك بحذر"},
-{t:"فَلَمَّآ أَنْ أَرَادَ أَن يَبْطِشَ بِٱلَّذِى هُوَ عَدُوٌّ لَّهُمَا قَالَ يَٰمُوسَىٰٓ أَتُرِيدُ أَن تَقْتُلَنِى كَمَا قَتَلْتَ نَفْسًۢا بِٱلْأَمْسِ ۖ إِن تُرِيدُ إِلَّآ أَن تَكُونَ جَبَّارًا فِى ٱلْأَرْضِ وَمَا تُرِيدُ أَن تَكُونَ مِنَ ٱلْمُصْلِحِينَ",i:"✋",m:"يد تمتد للبطش ثم تتوقف",g:"مدي يدك ثم اسحبيها"},
-{t:"وَجَآءَ رَجُلٌ مِّنْ أَقْصَا ٱلْمَدِينَةِ يَسْعَىٰ قَالَ يَٰمُوسَىٰٓ إِنَّ ٱلْمَلَأَ يَأْتَمِرُونَ بِكَ لِيَقْتُلُوكَ فَٱخْرُجْ إِنِّى لَكَ مِنَ ٱلنَّٰصِحِينَ",i:"🏃",m:"رجل يركض من آخر المدينة بخبر عاجل",g:"حركي ذراعيك كالجري"},
-{t:"فَخَرَجَ مِنْهَا خَآئِفًا يَتَرَقَّبُ ۖ قَالَ رَبِّ نَجِّنِى مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",i:"🚪",m:"باب المدينة خلفه ودعاء أمامه",g:"أشيري للخلف ثم ارفعي كفيك"},
-{t:"وَلَمَّا تَوَجَّهَ تِلْقَآءَ مَدْيَنَ قَالَ عَسَىٰ رَبِّىٓ أَن يَهْدِيَنِى سَوَآءَ ٱلسَّبِيلِ",i:"🧭",m:"بوصلة وطريق مستقيم نحو مدين",g:"ارسمي خطا مستقيما بيدك"},
-{t:"وَلَمَّا وَرَدَ مَآءَ مَدْيَنَ وَجَدَ عَلَيْهِ أُمَّةً مِّنَ ٱلنَّاسِ يَسْقُونَ وَوَجَدَ مِن دُونِهِمُ ٱمْرَأَتَيْنِ تَذُودَانِ ۖ قَالَ مَا خَطْبُكُمَا ۖ قَالَتَا لَا نَسْقِى حَتَّىٰ يُصْدِرَ ٱلرِّعَآءُ ۖ وَأَبُونَا شَيْخٌ كَبِيرٌ",i:"🐑",m:"بئر وزحام رعاة وامرأتان واقفتان جانبا",g:"ارفعي إصبعين ثم ابتعدي خطوة"},
-{t:"فَسَقَىٰ لَهُمَا ثُمَّ تَوَلَّىٰٓ إِلَى ٱلظِّلِّ فَقَالَ رَبِّ إِنِّى لِمَآ أَنزَلْتَ إِلَىَّ مِنْ خَيْرٍ فَقِيرٌ",i:"🌳",m:"ظل شجرة ودعاء الفقير",g:"اجلسي ثم ارفعي كفيك"},
-{t:"فَجَآءَتْهُ إِحْدَىٰهُمَا تَمْشِى عَلَى ٱسْتِحْيَآءٍ قَالَتْ إِنَّ أَبِى يَدْعُوكَ لِيَجْزِيَكَ أَجْرَ مَا سَقَيْتَ لَنَا ۚ فَلَمَّا جَآءَهُۥ وَقَصَّ عَلَيْهِ ٱلْقَصَصَ قَالَ لَا تَخَفْ ۖ نَجَوْتَ مِنَ ٱلْقَوْمِ ٱلظَّٰلِمِينَ",i:"🚶‍♀️",m:"فتاة تمشي بحياء ودعوة من أبيها",g:"امشي خطوتين بهدوء"},
-{t:"قَالَتْ إِحْدَىٰهُمَا يَٰٓأَبَتِ ٱسْتَـْٔجِرْهُ ۖ إِنَّ خَيْرَ مَنِ ٱسْتَـْٔجَرْتَ ٱلْقَوِىُّ ٱلْأَمِينُ",i:"💪",m:"ميزان فيه كفتان: القوة والأمانة",g:"ارفعي يدين كالميزان",d:"صفتان للأجير: القوي الأمين"},
-{t:"قَالَ إِنِّىٓ أُرِيدُ أَنْ أُنكِحَكَ إِحْدَى ٱبْنَتَىَّ هَٰتَيْنِ عَلَىٰٓ أَن تَأْجُرَنِى ثَمَٰنِىَ حِجَجٍ ۖ فَإِنْ أَتْمَمْتَ عَشْرًا فَمِنْ عِندِكَ ۖ وَمَآ أُرِيدُ أَنْ أَشُقَّ عَلَيْكَ ۖ سَتَجِدُنِىٓ إِن شَآءَ ٱللَّهُ مِنَ ٱلصَّٰلِحِينَ",i:"🤝",m:"عقد بين رجلين: ثماني سنوات وإتمام عشر",g:"صافحي يدك ثم افتحي ثمانية أصابع"},
-{t:"قَالَ ذَٰلِكَ بَيْنِى وَبَيْنَكَ ۖ أَيَّمَا ٱلْأَجَلَيْنِ قَضَيْتُ فَلَا عُدْوَٰنَ عَلَىَّ ۖ وَٱللَّهُ عَلَىٰ مَا نَقُولُ وَكِيلٌ",i:"📝",m:"اتفاق مكتوب والله وكيل عليه",g:"ارفعي سبابتك للأعلى"},
-{h:"ثلاثة أرباع الحزب ٣٩",t:"فَلَمَّا قَضَىٰ مُوسَى ٱلْأَجَلَ وَسَارَ بِأَهْلِهِۦٓ ءَانَسَ مِن جَانِبِ ٱلطُّورِ نَارًا ۖ قَالَ لِأَهْلِهِ ٱمْكُثُوٓا۟ إِنِّىٓ ءَانَسْتُ نَارًا لَّعَلِّىٓ ءَاتِيكُم مِّنْهَا بِخَبَرٍ أَوْ جَذْوَةٍ مِّنَ ٱلنَّارِ لَعَلَّكُمْ تَصْطَلُونَ",i:"🔥",m:"نار صغيرة من بعيد في ظلام الطور",g:"قرّبي كفيك كمن يستدفئ"},
-{t:"فَلَمَّآ أَتَىٰهَا نُودِىَ مِن شَٰطِئِ ٱلْوَادِ ٱلْأَيْمَنِ فِى ٱلْبُقْعَةِ ٱلْمُبَٰرَكَةِ مِنَ ٱلشَّجَرَةِ أَن يَٰمُوسَىٰٓ إِنِّىٓ أَنَا ٱللَّهُ رَبُّ ٱلْعَٰلَمِينَ",i:"🌳",m:"شجرة في بقعة مباركة ونداء من الجانب الأيمن",g:"ضعي يدك خلف أذنك كمن يسمع نداء"},
-{t:"وَأَنْ أَلْقِ عَصَاكَ ۖ فَلَمَّا رَءَاهَا تَهْتَزُّ كَأَنَّهَا جَآنٌّ وَلَّىٰ مُدْبِرًا وَلَمْ يُعَقِّبْ ۚ يَٰمُوسَىٰٓ أَقْبِلْ وَلَا تَخَفْ ۖ إِنَّكَ مِنَ ٱلْءَامِنِينَ",i:"🐍",m:"عصا تتحول إلى حية تهتز",g:"أرخي يدك للأسفل ثم تراجعي خطوة",d:"المعجزة الأولى: العصا"},
-{t:"ٱسْلُكْ يَدَكَ فِى جَيْبِكَ تَخْرُجْ بَيْضَآءَ مِنْ غَيْرِ سُوٓءٍ وَٱضْمُمْ إِلَيْكَ جَنَاحَكَ مِنَ ٱلرَّهْبِ ۖ فَذَٰنِكَ بُرْهَٰنَانِ مِن رَّبِّكَ إِلَىٰ فِرْعَوْنَ وَمَلَإِيهِۦٓ ۚ إِنَّهُمْ كَانُوا۟ قَوْمًا فَٰسِقِينَ",i:"✨",m:"يد بيضاء تلمع من الجيب",g:"أدخلي يدك في جيبك ثم أخرجيها مفتوحة",d:"المعجزة الثانية: اليد، وهما برهانان"},
-{t:"قَالَ رَبِّ إِنِّى قَتَلْتُ مِنْهُمْ نَفْسًا فَأَخَافُ أَن يَقْتُلُونِ",i:"😰",m:"رجل يخشى بطش القوم",g:"ضعي يدك على رقبتك بحذر"},
-{t:"وَأَخِى هَٰرُونُ هُوَ أَفْصَحُ مِنِّى لِسَانًا فَأَرْسِلْهُ مَعِىَ رِدْءًا يُصَدِّقُنِىٓ ۖ إِنِّىٓ أَخَافُ أَن يُكَذِّبُونِ",i:"🗣️",m:"أخ فصيح اللسان يقف إلى جانبه",g:"أشيري إلى لسانك ثم إلى جانبك"},
-{t:"قَالَ سَنَشُدُّ عَضُدَكَ بِأَخِيكَ وَنَجْعَلُ لَكُمَا سُلْطَٰنًا فَلَا يَصِلُونَ إِلَيْكُمَا ۚ بِـَٔايَٰتِنَآ أَنتُمَا وَمَنِ ٱتَّبَعَكُمَا ٱلْغَٰلِبُونَ",i:"🤝",m:"ذراع تشتد بذراع أخيه",g:"اشبكي ذراعيك بقوة"},
-{t:"فَلَمَّا جَآءَهُم مُّوسَىٰ بِـَٔايَٰتِنَا بَيِّنَٰتٍ قَالُوا۟ مَا هَٰذَآ إِلَّا سِحْرٌ مُّفْتَرًى وَمَا سَمِعْنَا بِهَٰذَا فِىٓ ءَابَآئِنَا ٱلْأَوَّلِينَ",i:"🙅",m:"قوم يهزون رؤوسهم رافضين",g:"حركي رأسك رفضا"},
-{t:"وَقَالَ مُوسَىٰ رَبِّىٓ أَعْلَمُ بِمَن جَآءَ بِٱلْهُدَىٰ مِنْ عِندِهِۦ وَمَن تَكُونُ لَهُۥ عَٰقِبَةُ ٱلدَّارِ ۖ إِنَّهُۥ لَا يُفْلِحُ ٱلظَّٰلِمُونَ",i:"🏡",m:"دار آخرة مضيئة ينتهي إليها الصالحون",g:"ارفعي يدك للأعلى بثقة"},
-{t:"وَقَالَ فِرْعَوْنُ يَٰٓأَيُّهَا ٱلْمَلَأُ مَا عَلِمْتُ لَكُم مِّنْ إِلَٰهٍ غَيْرِى فَأَوْقِدْ لِى يَٰهَٰمَٰنُ عَلَى ٱلطِّينِ فَٱجْعَل لِّى صَرْحًا لَّعَلِّىٓ أَطَّلِعُ إِلَىٰٓ إِلَٰهِ مُوسَىٰ وَإِنِّى لَأَظُنُّهُۥ مِنَ ٱلْكَٰذِبِينَ",i:"🗼",m:"برج طيني عال يبنيه هامان",g:"ابني بيديك درجات تصاعدية"},
-{t:"وَٱسْتَكْبَرَ هُوَ وَجُنُودُهُۥ فِى ٱلْأَرْضِ بِغَيْرِ ٱلْحَقِّ وَظَنُّوٓا۟ أَنَّهُمْ إِلَيْنَا لَا يُرْجَعُونَ",i:"🦚",m:"جنود يتبخترون ويظنون أنهم لن يرجعوا",g:"ارفعي ذقنك بتكبر"},
-{t:"فَأَخَذْنَٰهُ وَجُنُودَهُۥ فَنَبَذْنَٰهُمْ فِى ٱلْيَمِّ ۖ فَٱنظُرْ كَيْفَ كَانَ عَٰقِبَةُ ٱلظَّٰلِمِينَ",i:"🌊",m:"موجة كبيرة تبتلع الجيش",g:"اهبطي بكفيك كالموج"},
-{t:"وَجَعَلْنَٰهُمْ أَئِمَّةً يَدْعُونَ إِلَى ٱلنَّارِ ۖ وَيَوْمَ ٱلْقِيَٰمَةِ لَا يُنصَرُونَ",i:"🚫",m:"أئمة يقودون إلى النار ولا ناصر لهم",g:"أشيري بيدك ثم اعقدي ذراعيك"},
-{t:"وَأَتْبَعْنَٰهُمْ فِى هَٰذِهِ ٱلدُّنْيَا لَعْنَةً ۖ وَيَوْمَ ٱلْقِيَٰمَةِ هُم مِّنَ ٱلْمَقْبُوحِينَ",i:"⛓️",m:"لعنة تتبعهم في الدنيا وقبح يوم القيامة",g:"اضربي بكفك خلف كتفك",d:"عاقبة الظالمين: أخذ ونبذ، ثم لعنة في الدنيا، ثم قبح في الآخرة"},
-{t:"وَلَقَدْ ءَاتَيْنَا مُوسَى ٱلْكِتَٰبَ مِنۢ بَعْدِ مَآ أَهْلَكْنَا ٱلْقُرُونَ ٱلْأُولَىٰ بَصَآئِرَ لِلنَّاسِ وَهُدًى وَرَحْمَةً لَّعَلَّهُمْ يَتَذَكَّرُونَ",i:"📕",m:"كتاب ينير بثلاثة أشعة: بصائر وهدى ورحمة",g:"افتحي كفيك كالكتاب ثم ارفعي ثلاثة أصابع",d:"ثلاث صفات للكتاب: بصائر، هدى، رحمة"},
-{t:"وَمَا كُنتَ بِجَانِبِ ٱلْغَرْبِىِّ إِذْ قَضَيْنَآ إِلَىٰ مُوسَى ٱلْأَمْرَ وَمَا كُنتَ مِنَ ٱلشَّٰهِدِينَ",i:"🏔️",m:"جبل في الغرب والنبي ﷺ غائب عن المشهد",g:"أشيري بيدك بعيدا ثم هزي رأسك بالنفي"},
-{t:"وَلَٰكِنَّآ أَنشَأْنَا قُرُونًا فَتَطَاوَلَ عَلَيْهِمُ ٱلْعُمُرُ ۚ وَمَا كُنتَ ثَاوِيًا فِىٓ أَهْلِ مَدْيَنَ تَتْلُوا۟ عَلَيْهِمْ ءَايَٰتِنَا وَلَٰكِنَّا كُنَّا مُرْسِلِينَ",i:"⏳",m:"ساعة رملية وأجيال تتعاقب",g:"اقلبي كفا فوق كف ببطء"},
-{t:"وَمَا كُنتَ بِجَانِبِ ٱلطُّورِ إِذْ نَادَيْنَا وَلَٰكِن رَّحْمَةً مِّن رَّبِّكَ لِتُنذِرَ قَوْمًا مَّآ أَتَىٰهُم مِّن نَّذِيرٍ مِّن قَبْلِكَ لَعَلَّهُمْ يَتَذَكَّرُونَ",i:"📣",m:"نداء من الجبل ورحمة تصل قوما لم يأتهم نذير",g:"ضعي يديك حول فمك كالمنادي"},
-{t:"وَلَوْلَآ أَن تُصِيبَهُم مُّصِيبَةٌۢ بِمَا قَدَّمَتْ أَيْدِيهِمْ فَيَقُولُوا۟ رَبَّنَا لَوْلَآ أَرْسَلْتَ إِلَيْنَا رَسُولًا فَنَتَّبِعَ ءَايَٰتِكَ وَنَكُونَ مِنَ ٱلْمُؤْمِنِينَ",i:"🤔",m:"قوم يعتذرون بعد المصيبة: لو أرسلت لنا رسولا",g:"افتحي كفيك كمن يسأل لماذا"},
-{t:"فَلَمَّا جَآءَهُمُ ٱلْحَقُّ مِنْ عِندِنَا قَالُوا۟ لَوْلَآ أُوتِىَ مِثْلَ مَآ أُوتِىَ مُوسَىٰٓ ۚ أَوَلَمْ يَكْفُرُوا۟ بِمَآ أُوتِىَ مُوسَىٰ مِن قَبْلُ ۖ قَالُوا۟ سِحْرَانِ تَظَٰهَرَا وَقَالُوٓا۟ إِنَّا بِكُلٍّ كَٰفِرُونَ",i:"🔁",m:"حجة تتبدل: يطلبون مثل موسى ثم يكفرون بموسى",g:"لفي يدك دائرة ثم اقطعيها"},
-{t:"قُلْ فَأْتُوا۟ بِكِتَٰبٍ مِّنْ عِندِ ٱللَّهِ هُوَ أَهْدَىٰ مِنْهُمَآ أَتَّبِعْهُ إِن كُنتُمْ صَٰدِقِينَ",i:"📚",m:"تحد: هاتوا كتابا أهدى منهما",g:"مدي يدك للأمام كمن يطلب شيئا"},
-{t:"فَإِن لَّمْ يَسْتَجِيبُوا۟ لَكَ فَٱعْلَمْ أَنَّمَا يَتَّبِعُونَ أَهْوَآءَهُمْ ۚ وَمَنْ أَضَلُّ مِمَّنِ ٱتَّبَعَ هَوَىٰهُ بِغَيْرِ هُدًى مِّنَ ٱللَّهِ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّٰلِمِينَ",i:"🧭",m:"بوصلة معطلة تدور مع الهوى",g:"أديري سبابتك كالبوصلة التائهة"},
-{h:"الحزب ٤٠",t:"وَلَقَدْ وَصَّلْنَا لَهُمُ ٱلْقَوْلَ لَعَلَّهُمْ يَتَذَكَّرُونَ",i:"🔗",m:"حبل يصل القول بالقول",g:"اشبكي سبابتيك ببعضهما"},
-{t:"ٱلَّذِينَ ءَاتَيْنَٰهُمُ ٱلْكِتَٰبَ مِن قَبْلِهِۦ هُم بِهِۦ يُؤْمِنُونَ",i:"📖",m:"أهل كتاب سابق يقرؤون ويؤمنون",g:"ضعي كفا على صدرك كالإيمان"},
-{t:"وَإِذَا يُتْلَىٰ عَلَيْهِمْ قَالُوٓا۟ ءَامَنَّا بِهِۦٓ إِنَّهُ ٱلْحَقُّ مِن رَّبِّنَآ إِنَّا كُنَّا مِن قَبْلِهِۦ مُسْلِمِينَ",i:"🤲",m:"قلوب تسمع الآيات فتقول آمنا",g:"ارفعي كفيك قائلة آمنا"},
-{t:"أُو۟لَٰٓئِكَ يُؤْتَوْنَ أَجْرَهُم مَّرَّتَيْنِ بِمَا صَبَرُوا۟ وَيَدْرَءُونَ بِٱلْحَسَنَةِ ٱلسَّيِّئَةَ وَمِمَّا رَزَقْنَٰهُمْ يُنفِقُونَ",i:"🎁",m:"هديتان لمن صبر ودفع السيئة بالحسنة وأنفق",g:"ارفعي إصبعين للأجر مرتين",d:"أجر مرتين بثلاثة أعمال: صبروا، يدرؤون بالحسنة، ينفقون"},
-{t:"وَإِذَا سَمِعُوا۟ ٱللَّغْوَ أَعْرَضُوا۟ عَنْهُ وَقَالُوا۟ لَنَآ أَعْمَٰلُنَا وَلَكُمْ أَعْمَٰلُكُمْ سَلَٰمٌ عَلَيْكُمْ لَا نَبْتَغِى ٱلْجَٰهِلِينَ",i:"🕊️",m:"حمامة سلام تبتعد عن الضجيج",g:"أديري وجهك للجانب بهدوء"},
-{t:"إِنَّكَ لَا تَهْدِى مَنْ أَحْبَبْتَ وَلَٰكِنَّ ٱللَّهَ يَهْدِى مَن يَشَآءُ ۚ وَهُوَ أَعْلَمُ بِٱلْمُهْتَدِينَ",i:"💡",m:"رمز الضوء للتذكير بأن الهداية من الله وحده",g:"ارفعي يدك للسماء ثم افتحيها"},
-{t:"وَقَالُوٓا۟ إِن نَّتَّبِعِ ٱلْهُدَىٰ مَعَكَ نُتَخَطَّفْ مِنْ أَرْضِنَآ ۚ أَوَلَمْ نُمَكِّن لَّهُمْ حَرَمًا ءَامِنًا يُجْبَىٰٓ إِلَيْهِ ثَمَرَٰتُ كُلِّ شَىْءٍ رِّزْقًا مِّن لَّدُنَّا وَلَٰكِنَّ أَكْثَرَهُمْ لَا يَعْلَمُونَ",i:"🕋",m:"حرم آمن تأتيه ثمرات كل شيء",g:"ارسمي بيدك مربعا كالحرم"},
-{t:"وَكَمْ أَهْلَكْنَا مِن قَرْيَةٍۭ بَطِرَتْ مَعِيشَتَهَا ۖ فَتِلْكَ مَسَٰكِنُهُمْ لَمْ تُسْكَن مِّنۢ بَعْدِهِمْ إِلَّا قَلِيلًا ۖ وَكُنَّا نَحْنُ ٱلْوَٰرِثِينَ",i:"🏚️",m:"بيوت خالية لم يسكنها أحد بعدهم",g:"افتحي كفيك فارغتين"},
-{t:"وَمَا كَانَ رَبُّكَ مُهْلِكَ ٱلْقُرَىٰ حَتَّىٰ يَبْعَثَ فِىٓ أُمِّهَا رَسُولًا يَتْلُوا۟ عَلَيْهِمْ ءَايَٰتِنَا ۚ وَمَا كُنَّا مُهْلِكِى ٱلْقُرَىٰٓ إِلَّا وَأَهْلُهَا ظَٰلِمُونَ",i:"📜",m:"رسول يتلو الآيات في أم القرى قبل أي عقوبة",g:"أشيري للأمام كمن يقرأ رسالة"},
-{t:"وَمَآ أُوتِيتُم مِّن شَىْءٍ فَمَتَٰعُ ٱلْحَيَوٰةِ ٱلدُّنْيَا وَزِينَتُهَا ۚ وَمَا عِندَ ٱللَّهِ خَيْرٌ وَأَبْقَىٰٓ ۚ أَفَلَا تَعْقِلُونَ",i:"🪙",m:"عملة لامعة تزول، وما عند الله باق",g:"افتحي كفا فارغة ثم ارفعيها للأعلى"},
-{t:"أَفَمَن وَعَدْنَٰهُ وَعْدًا حَسَنًا فَهُوَ لَٰقِيهِ كَمَن مَّتَّعْنَٰهُ مَتَٰعَ ٱلْحَيَوٰةِ ٱلدُّنْيَا ثُمَّ هُوَ يَوْمَ ٱلْقِيَٰمَةِ مِنَ ٱلْمُحْضَرِينَ",i:"⚖️",m:"كفة وعد حسن وكفة متاع زائل مع إحضار",g:"ارفعي يدين كميزان"},
-{t:"وَيَوْمَ يُنَادِيهِمْ فَيَقُولُ أَيْنَ شُرَكَآءِىَ ٱلَّذِينَ كُنتُمْ تَزْعُمُونَ",i:"📢",m:"صوت ينادي: أين شركائي؟",g:"ضعي يديك حول فمك كالمنادي",d:"نفس النداء يتكرر بنصه في الآية ٧٤، فانتبهي للتشابه"},
-{t:"قَالَ ٱلَّذِينَ حَقَّ عَلَيْهِمُ ٱلْقَوْلُ رَبَّنَا هَٰٓؤُلَآءِ ٱلَّذِينَ أَغْوَيْنَآ أَغْوَيْنَٰهُمْ كَمَا غَوَيْنَا ۖ تَبَرَّأْنَآ إِلَيْكَ ۖ مَا كَانُوٓا۟ إِيَّانَا يَعْبُدُونَ",i:"🙅",m:"المضلّون يتبرأون من أتباعهم",g:"ابعدي كفيك وهزي رأسك بالنفي"},
-{t:"وَقِيلَ ٱدْعُوا۟ شُرَكَآءَكُمْ فَدَعَوْهُمْ فَلَمْ يَسْتَجِيبُوا۟ لَهُمْ وَرَأَوُا۟ ٱلْعَذَابَ ۚ لَوْ أَنَّهُمْ كَانُوا۟ يَهْتَدُونَ",i:"🔇",m:"نداء لأصنام لا ترد",g:"ضعي يدك على أذنك ثم ارفعيها بلا جواب"},
-{t:"وَيَوْمَ يُنَادِيهِمْ فَيَقُولُ مَاذَآ أَجَبْتُمُ ٱلْمُرْسَلِينَ",i:"❓",m:"سؤال واحد كبير: ماذا أجبتم المرسلين؟",g:"ارفعي سبابتك كعلامة استفهام"},
-{t:"فَعَمِيَتْ عَلَيْهِمُ ٱلْأَنبَاۡءُ يَوْمَئِذٍ فَهُمْ لَا يَتَسَآءَلُونَ",i:"🌫️",m:"ضباب يغطي الأخبار فلا أحد يسأل أحدا",g:"غطي عينيك بكفيك"},
-{t:"فَأَمَّا مَن تَابَ وَءَامَنَ وَعَمِلَ صَٰلِحًا فَعَسَىٰٓ أَن يَكُونَ مِنَ ٱلْمُفْلِحِينَ",i:"🌟",m:"ثلاث درجات تصعد إلى نجمة الفلاح",g:"ارفعي ثلاثة أصابع واحدا بعد واحد",d:"ثلاثة أفعال: تاب، آمن، عمل صالحا"},
-{t:"وَرَبُّكَ يَخْلُقُ مَا يَشَآءُ وَيَخْتَارُ ۗ مَا كَانَ لَهُمُ ٱلْخِيَرَةُ ۚ سُبْحَٰنَ ٱللَّهِ وَتَعَٰلَىٰ عَمَّا يُشْرِكُونَ",i:"🎨",m:"خالق يختار وحده وليس للعباد الخيرة",g:"اشيري بسبابتك كمن يختار"},
-{t:"وَرَبُّكَ يَعْلَمُ مَا تُكِنُّ صُدُورُهُمْ وَمَا يُعْلِنُونَ",i:"🔒",m:"صدر مغلق ولكنه مكشوف أمامه سبحانه",g:"ضعي يدك على صدرك ثم افتحيها"},
-{t:"وَهُوَ ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ۖ لَهُ ٱلْحَمْدُ فِى ٱلْأُولَىٰ وَٱلْءَاخِرَةِ ۖ وَلَهُ ٱلْحُكْمُ وَإِلَيْهِ تُرْجَعُونَ",i:"🌍",m:"حمد يمتد من الدنيا إلى الآخرة ورجوع إليه",g:"ارفعي يديك ثم ضميهما إلى صدرك",d:"له الحمد، وله الحكم، وإليه ترجعون"},
-{t:"قُلْ أَرَءَيْتُمْ إِن جَعَلَ ٱللَّهُ عَلَيْكُمُ ٱلَّيْلَ سَرْمَدًا إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ مَنْ إِلَٰهٌ غَيْرُ ٱللَّهِ يَأْتِيكُم بِضِيَآءٍ ۖ أَفَلَا تَسْمَعُونَ",i:"🌑",m:"ليل طويل لا ينتهي ولا ضوء",g:"غطي عينيك بكفيك",d:"الآيتان ٧١ و٧٢ متقابلتان: الليل ثم النهار"},
-{t:"قُلْ أَرَءَيْتُمْ إِن جَعَلَ ٱللَّهُ عَلَيْكُمُ ٱلنَّهَارَ سَرْمَدًا إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ مَنْ إِلَٰهٌ غَيْرُ ٱللَّهِ يَأْتِيكُم بِلَيْلٍ تَسْكُنُونَ فِيهِ ۖ أَفَلَا تُبْصِرُونَ",i:"☀️",m:"نهار لا ينتهي ولا سكن",g:"افتحي عينيك بكفيك مفتوحتين"},
-{t:"وَمِن رَّحْمَتِهِۦ جَعَلَ لَكُمُ ٱلَّيْلَ وَٱلنَّهَارَ لِتَسْكُنُوا۟ فِيهِ وَلِتَبْتَغُوا۟ مِن فَضْلِهِۦ وَلَعَلَّكُمْ تَشْكُرُونَ",i:"🌗",m:"ليل للسكون ونهار للرزق وشكر بعدهما",g:"ضمي كفيك للسكون ثم افتحيهما للسعي",d:"ثلاث غايات: السكون، ابتغاء الفضل، الشكر"},
-{t:"وَيَوْمَ يُنَادِيهِمْ فَيَقُولُ أَيْنَ شُرَكَآءِىَ ٱلَّذِينَ كُنتُمْ تَزْعُمُونَ",i:"📢",m:"نداء أين شركائي يتكرر مرة أخرى",g:"ضعي يديك حول فمك كالمنادي",d:"مثل الآية ٦٢ تماما"},
-{t:"وَنَزَعْنَا مِن كُلِّ أُمَّةٍ شَهِيدًا فَقُلْنَا هَاتُوا۟ بُرْهَٰنَكُمْ فَعَلِمُوٓا۟ أَنَّ ٱلْحَقَّ لِلَّهِ وَضَلَّ عَنْهُم مَّا كَانُوا۟ يَفْتَرُونَ",i:"🧑‍⚖️",m:"شاهد من كل أمة ومطالبة بالبرهان",g:"افتحي كفا كمن يطلب دليلا"},
-{h:"ربع الحزب ٤٠",t:"إِنَّ قَٰرُونَ كَانَ مِن قَوْمِ مُوسَىٰ فَبَغَىٰ عَلَيْهِمْ ۖ وَءَاتَيْنَٰهُ مِنَ ٱلْكُنُوزِ مَآ إِنَّ مَفَاتِحَهُۥ لَتَنُوٓأُ بِٱلْعُصْبَةِ أُولِى ٱلْقُوَّةِ إِذْ قَالَ لَهُۥ قَوْمُهُۥ لَا تَفْرَحْ ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْفَرِحِينَ",i:"🔑",m:"مفاتيح ثقيلة يحملها رجال أقوياء",g:"احملي شيئا ثقيلا بيديك",d:"قارون من قوم موسى، فبغى عليهم"},
-{t:"وَٱبْتَغِ فِيمَآ ءَاتَىٰكَ ٱللَّهُ ٱلدَّارَ ٱلْءَاخِرَةَ ۖ وَلَا تَنسَ نَصِيبَكَ مِنَ ٱلدُّنْيَا ۖ وَأَحْسِن كَمَآ أَحْسَنَ ٱللَّهُ إِلَيْكَ ۖ وَلَا تَبْغِ ٱلْفَسَادَ فِى ٱلْأَرْضِ ۖ إِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْمُفْسِدِينَ",i:"🧭",m:"ميزان متوازن بين الدار الآخرة ونصيب الدنيا",g:"عدّي أربعة أصابع بيدك",d:"أربع وصايا: ابتغِ، لا تنسَ، أحسِن، لا تبغِ"},
-{t:"قَالَ إِنَّمَآ أُوتِيتُهُۥ عَلَىٰ عِلْمٍ عِندِىٓ ۚ أَوَلَمْ يَعْلَمْ أَنَّ ٱللَّهَ قَدْ أَهْلَكَ مِن قَبْلِهِۦ مِنَ ٱلْقُرُونِ مَنْ هُوَ أَشَدُّ مِنْهُ قُوَّةً وَأَكْثَرُ جَمْعًا ۚ وَلَا يُسْـَٔلُ عَن ذُنُوبِهِمُ ٱلْمُجْرِمُونَ",i:"🧠",m:"رجل مغرور ينسب ماله لذكائه",g:"اشيري إلى رأسك بفخر"},
-{t:"فَخَرَجَ عَلَىٰ قَوْمِهِۦ فِى زِينَتِهِۦ ۖ قَالَ ٱلَّذِينَ يُرِيدُونَ ٱلْحَيَوٰةَ ٱلدُّنْيَا يَٰلَيْتَ لَنَا مِثْلَ مَآ أُوتِىَ قَٰرُونُ إِنَّهُۥ لَذُو حَظٍّ عَظِيمٍ",i:"🎪",m:"موكب زينة وناس تتمنى مثله",g:"افردي ذراعيك كمن يعرض موكبا"},
-{t:"وَقَالَ ٱلَّذِينَ أُوتُوا۟ ٱلْعِلْمَ وَيْلَكُمْ ثَوَابُ ٱللَّهِ خَيْرٌ لِّمَنْ ءَامَنَ وَعَمِلَ صَٰلِحًا وَلَا يُلَقَّىٰهَآ إِلَّا ٱلصَّٰبِرُونَ",i:"🎓",m:"أهل العلم ينصحون: ثواب الله خير",g:"ارفعي أصبعا كمن ينصح"},
-{t:"فَخَسَفْنَا بِهِۦ وَبِدَارِهِ ٱلْأَرْضَ فَمَا كَانَ لَهُۥ مِن فِئَةٍ يَنصُرُونَهُۥ مِن دُونِ ٱللَّهِ وَمَا كَانَ مِنَ ٱلْمُنتَصِرِينَ",i:"🕳️",m:"خسف الأرض بقارون وداره ولا ناصر",g:"انزلي بيدك نحو الأرض بسرعة"},
-{t:"وَأَصْبَحَ ٱلَّذِينَ تَمَنَّوْا۟ مَكَانَهُۥ بِٱلْأَمْسِ يَقُولُونَ وَيْكَأَنَّ ٱللَّهَ يَبْسُطُ ٱلرِّزْقَ لِمَن يَشَآءُ مِنْ عِبَادِهِۦ وَيَقْدِرُ ۖ لَوْلَآ أَن مَّنَّ ٱللَّهُ عَلَيْنَا لَخَسَفَ بِنَا ۖ وَيْكَأَنَّهُۥ لَا يُفْلِحُ ٱلْكَٰفِرُونَ",i:"😮",m:"ناس استيقظوا من الوهم فقالوا ويكأن",g:"ضعي يدك على وجهك دهشة",d:"كلمة ويكأن تتكرر مرتين في هذه الآية"},
-{t:"تِلْكَ ٱلدَّارُ ٱلْءَاخِرَةُ نَجْعَلُهَا لِلَّذِينَ لَا يُرِيدُونَ عُلُوًّا فِى ٱلْأَرْضِ وَلَا فَسَادًا ۚ وَٱلْعَٰقِبَةُ لِلْمُتَّقِينَ",i:"🏡",m:"دار آخرة تُمنح لمن لا يريد علوا ولا فسادا",g:"اخفضي يديك بتواضع",d:"تذكّري علو فرعون وفساده في الآية ٤"},
-{t:"مَن جَآءَ بِٱلْحَسَنَةِ فَلَهُۥ خَيْرٌ مِّنْهَا ۖ وَمَن جَآءَ بِٱلسَّيِّئَةِ فَلَا يُجْزَى ٱلَّذِينَ عَمِلُوا۟ ٱلسَّيِّـَاتِ إِلَّا مَا كَانُوا۟ يَعْمَلُونَ",i:"➕",m:"حسنة ترتد لك أكبر منها، والسيئة بمثلها فقط",g:"اضمي كفا إلى كف ثم فتحهما أكبر"},
-{t:"إِنَّ ٱلَّذِى فَرَضَ عَلَيْكَ ٱلْقُرْءَانَ لَرَآدُّكَ إِلَىٰ مَعَادٍ ۚ قُل رَّبِّىٓ أَعْلَمُ مَن جَآءَ بِٱلْهُدَىٰ وَمَنْ هُوَ فِى ضَلَٰلٍ مُّبِينٍ",i:"🕋",m:"رحلة تنتهي بالعودة إلى المكان الذي بدأت منه",g:"ارسمي مسارا ثم عودي لنقطة البداية"},
-{t:"وَمَا كُنتَ تَرْجُوٓا۟ أَن يُلْقَىٰٓ إِلَيْكَ ٱلْكِتَٰبُ إِلَّا رَحْمَةً مِّن رَّبِّكَ ۖ فَلَا تَكُونَنَّ ظَهِيرًا لِّلْكَٰفِرِينَ",i:"📬",m:"رسالة لم تكن متوقعة جاءت رحمة",g:"استقبلي بكفيك كمن يتلقى هدية"},
-{t:"وَلَا يَصُدُّنَّكَ عَنْ ءَايَٰتِ ٱللَّهِ بَعْدِ إِذْ أُنزِلَتْ إِلَيْكَ ۖ وَٱدْعُ إِلَىٰ رَبِّكَ ۖ وَلَا تَكُونَنَّ مِنَ ٱلْمُشْرِكِينَ",i:"🚫",m:"حاجز يحاول صدّك وأنت ثابت على الآيات",g:"ارفعي كفا كالحاجز"},
-{t:"وَلَا تَدْعُ مَعَ ٱللَّهِ إِلَٰهًا ءَاخَرَ ۘ لَآ إِلَٰهَ إِلَّا هُوَ ۚ كُلُّ شَىْءٍ هَالِكٌ إِلَّا وَجْهَهُۥ ۚ لَهُ ٱلْحُكْمُ وَإِلَيْهِ تُرْجَعُونَ",i:"✨",m:"كل شيء يذبل ويبقى الوجه الكريم",g:"انشري أصابعك ثم ارفعي كفا واحدة للأعلى",d:"ختام السورة يشبه ختام الآية ٧٠ مع فرق الواو"}
-];
-const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-const LV=[["كامل",0],["ثلث",.33],["ثلثان",.66],["الكل",1]],BOX=[1,3,7,14,30],DAY=864e5;
-let S={mode:0,sel:0,lv:0,seed:1},R={}; try{S.sel=Math.max(0,Math.min(87,Number(localStorage.getItem("qasas-last"))||0))}catch(e){}
-try{R=JSON.parse(localStorage.getItem("qsl-qasas-v2")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("qsl-qasas-v2",JSON.stringify(R))}catch(e){}};
-const hz=i=>V[i].h?`<div class="hz">۞ ${V[i].h}</div>`:"";
+'use strict';
+const $=id=>document.getElementById(id);
+const V=JSON.parse($('verses').textContent);
+const groups=JSON.parse($('comparisons').textContent);
+const words=V.map(v=>v.t.split(/ (?![ۖ-ۜ])/u));
+const arabic=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const button=(act,label,css='',more='')=>`<button type="button" data-act="${act}" class="${css}" ${more}>${label}</button>`;
+const pressed=on=>`aria-pressed="${on}"`;
+const tabs=[['learn','الحفظ','book'],['recall','التسميع','voice'],['similar','المتشابهات','compare']];
+const chapters=[[1,'بداية السورة ونجاة موسى'],[14,'موسى في المدينة'],[22,'مدين'],[29,'الوحي والتكليف'],[36,'فرعون وعاقبته'],[44,'الرسالة والهداية'],[62,'القيامة والتوحيد'],[76,'قارون'],[83,'ختام السورة']];
+const types={same:'تطابق تامّ',opening:'تشابه في المطلع',ending:'تشابه في الختام',phrase:'تشابه لفظي',parallel:'مقابلة بين عبارتين',inside:'داخل الآية',meaning:'رابط معنوي'};
+const get=(key,alt)=>{try{return localStorage.getItem(key)??alt}catch{return alt}};
+function put(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
+function validProgress(r){
+ return r && typeof r==='object' && !Array.isArray(r) && Object.entries(r).every(([k,v])=>
+    /^(0|[1-9]\d?)$/.test(k) && +k<V.length && v && Number.isInteger(v.b) && v.b>=0 && v.b<=4 && Number.isFinite(v.due));
+}
+let R={};
+try{const stored=JSON.parse(get('qsl-qasas-v2','{}'));if(validProgress(stored))R=stored}catch{}
 const due=i=>R[i]&&R[i].due<=Date.now();
-function words(i){
- const w=V[i].t.split(" "),idx=[...w.keys()];let s=S.seed*97+i*13+1;
- idx.sort(()=>((s=s*16807%2147483647)/2147483647)-.5);
- const H=new Set(idx.slice(0,Math.round(LV[S.lv][1]*w.length)));
- return w.map((x,j)=>`<span class="w${H.has(j)?" h":""}">${x}</span>`).join(" ");
+const last=+get('qasas-last',0);
+const S={
+ n:Number.isInteger(last)&&last>=0&&last<V.length?last+1:1,
+ mode:'learn',step:-1,showAll:false,level:3,cumulative:false,seed:0,
+ group:0,testing:false
+};
+const verse=n=>V[n-1];
+const relevant=n=>groups.map((g,i)=>g.rows.some(r=>r[0]===n)?i:-1).filter(i=>i>=0);
+const textOf=(n,a,b)=>words[n-1].slice(a-1,b).join(' ');
+const quote=t=>`<span class="quote">«${t}»</span>`;
+function keyText(key,n){
+ return key.replace(/@(?:(\d+)\.)?(\d+)(?:-(\d+))?/g,(_,v,a,b)=>quote(textOf(v?+v:n,+a,+(b||a))));
 }
-function rate(q){
- const i=S.sel;let b=R[i]?R[i].b:0;
- if(q==2)b=Math.min(b+1,4);if(q==0)b=0;
- R[i]={b,q,due:Date.now()+BOX[b]*DAY};save();draw();
+const end=n=>`<span class="ayah-end">﴿${arabic(n)}﴾</span>`;
+const hizb=n=>verse(n).h?`<span class="hizb">۞ ${verse(n).h}</span>`:'';
+let timer;
+function toast(t){
+ $('toast').textContent=t;$('toast').hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200);
 }
-function draw(){
- try{localStorage.setItem('qasas-last',S.sel)}catch(e){}; const done=Object.keys(R).length, mastered=Object.values(R).filter(x=>x.b>=3).length; stats.innerHTML=`<b>تقدمك في السورة</b> • ${AR(done)} / ٨٨ آية مقيمة <progress max="88" value="${done}"></progress> إتقان متقدم: ${AR(mastered)} • مراجعة مستحقة: ${AR(V.filter((_,i)=>due(i)).length)}`; similar.innerHTML='<b>المتشابهات اللفظية</b><div class="row">'+[[62,74],[71,72],[70,88],[4,83],[17,86]].map(pair=>`<button onclick="compare(${pair[0]},${pair[1]})">${AR(pair[0])} ↔ ${AR(pair[1])}</button>`).join('')+'</div><div id="comparison"></div>';
-
- modes.innerHTML=["آية آية","صفحة المصحف"].map((n,k)=>`<button class="${S.mode==k?"on":""}" onclick="S.mode=${k};draw()">${n}</button>`).join("");
- chips.innerHTML=V.map((_,i)=>`<button class="chip ${S.sel==i?"on":""} ${due(i)?"due":""}" onclick="S.sel=${i};draw()">${AR(i+1)}</button>`).join("");
- lvs.innerHTML=LV.map((l,k)=>`<button class="${S.lv==k?"on":""}" onclick="S.lv=${k};draw()">${l[0]}</button>`).join("")+`<button onclick="S.seed++;draw()">تبديل الكلمات</button>`;
- const v=V[S.sel];
- if(S.mode==0){
-  app.innerHTML=`<div class="ic">${v.i}</div>${hz(S.sel)}<div class="page">${words(S.sel)}<span class="mk">﴿${AR(S.sel+1)}﴾</span></div>
-  <div class="box"><b>المشهد الذهني المقترح:</b> ${v.m}</div><div class="box"><b>الإشارة:</b> ${v.g}</div>${v.d?`<div class="box"><b>مفتاح للحفظ:</b> ${v.d}</div>`:""}
-  <div class="nt">${due(S.sel)?"حان موعد مراجعة هذه الآية. ":""}كيف كان حفظك؟</div>
-  <div class="rv"><button onclick="rate(0)">صعب</button><button onclick="rate(1)">متوسط</button><button onclick="rate(2)">سهل</button></div>`;
+function theme(value){
+ document.documentElement.dataset.theme=value;
+ $('theme').innerHTML=icon(value==='dark'?'sun':'moon');
+}
+function toolbar(comp=false){
+ const pos=comp?S.group+1:S.n, max=comp?groups.length:V.length;
+ const title=comp?`المجموعة ${arabic(pos)} من ${arabic(max)}`:`الآية ${arabic(pos)} من ٨٨`;
+ return `<div class="toolbar">${button('prev',icon('prev')+'السابق','pager',pos===1?'disabled':'')}
+ ${button(comp?'groups':'index',icon(comp?'list':'search')+title+icon('down'),'jump',`aria-label="${title}، فتح فهرس ${comp?'المتشابهات':'الآيات'} والبحث"`)}
+ ${button('next','التالي'+icon('next'),'pager',pos===max?'disabled':'')}</div>`;
+}
+function paintTabs(){
+ $('count').textContent=arabic(Object.keys(R).length)+'/٨٨';
+ $('tabs').innerHTML=tabs.map(([mode,t,id])=>button('tab:'+mode,icon(id)+t,S.mode===mode?'active':'',S.mode===mode?'aria-current="page"':'')).join('');
+}
+function hilite(n,ranges,hide=false){
+ return words[n-1].map((word,i)=>{
+  if(!ranges.some(([a,b=a])=>i+1>=a&&i+1<=b))return word;
+  return hide?blank(word,i):`<mark>${word}</mark>`;
+ }).join(' ');
+}
+function blank(word,i){
+ return `<button type="button" class="hidden-word" aria-label="أظهري الكلمة ${arabic(i+1)}" data-act="reveal">${word}</button>`;
+}
+function recitation(n){
+ const list=words[n-1];
+ let seed=(S.seed*109+n*947+37)%2147483647;
+ const ix=list.map((_,i)=>i);
+ for(let j=ix.length-1;j>0;j--){
+  seed=seed*16807%2147483647;
+  const m=seed%(j+1);
+  [ix[j],ix[m]]=[ix[m],ix[j]];
+ }
+ const masked=new Set(ix.slice(0,Math.round(S.level*list.length/3)));
+ return hizb(n)+list.map((w,i)=>masked.has(i)?blank(w,i):w).join(' ')+end(n);
+}
+function rangeAt(v,i){return [i?v.steps[i-1][0]+1:1,v.steps[i][0]]}
+function showVerse(){
+ const n=S.n,v=verse(n);
+ if(S.mode==='recall'){
+  $('verse').innerHTML=S.cumulative?V.slice(0,n).map(x=>recitation(x.n)).join(' '):recitation(n);
  }else{
-  app.innerHTML=`<div class="page">${V.slice(0,S.sel+1).map((_,i)=>hz(i)+words(i)+`<span class="mk">﴿${AR(i+1)}﴾</span>`).join(" ")}</div>
-  <div class="nt">يظهر النص من أول السورة حتى الآية المختارة. اختاري مستوى الإخفاء ليسمّع الطالب تراكميا، واضغطي الكلمة المخفية لتظهر.</div>`;
+  const text=S.step<0?v.t:hilite(n,[rangeAt(v,S.step)]);
+  $('verse').innerHTML=hizb(n)+text+end(n);
  }
 }
-document.addEventListener("click",e=>{const w=e.target.closest(".w.h");if(w)w.classList.remove("h")});
-function go(i){if(i<0||i>=V.length)return;S.sel=i;stopAudio();draw();document.querySelector('.chip.on')?.scrollIntoView({block:'nearest',inline:'center'});}
-function theme(){let t=document.documentElement;t.dataset.theme=t.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('qasas-theme',t.dataset.theme)}catch(e){}}
-try{document.documentElement.dataset.theme=localStorage.getItem('qasas-theme')||'light'}catch(e){}
-function norm(x){return x.normalize('NFKD').replace(/[\u064b-\u065f\u0670\u06d6-\u06ed]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ـ/g,'')}
-function searchVerses(q){q=q.trim().replace(/[٠-٩]/g,x=>'٠١٢٣٤٥٦٧٨٩'.indexOf(x));results.innerHTML=q?V.map((v,i)=>({v,i})).filter(({v,i})=>/^\d+$/.test(q)?i+1===+q:norm(v.t+' '+v.m).includes(norm(q))).map(({i})=>`<button onclick="go(${i})">آية ${AR(i+1)}</button>`).join('')||'لا توجد نتائج':''}
-function review(){let i=V.findIndex((_,i)=>due(i));if(i<0){alert('لا توجد مراجعات مستحقة حاليا');return}S.mode=0;S.lv=3;go(i)}
-function quiz(){S.mode=0;S.lv=3;go(Math.floor(Math.random()*V.length))}
-function recite(){S.mode=0;S.lv=3;draw()}
-function compare(a,b){comparison.innerHTML=[a,b].map(n=>`<div class="page">${V[n-1].t} <span class="mk">﴿${AR(n)}﴾</span></div>`).join('')}
-const player=document.getElementById('audio'), statusAudio=document.getElementById('audioStatus');
-let audioRequest=0;
-function listen(){const request=++audioRequest; const key='028'+String(S.sel+1).padStart(3,'0');const urls=['https://everyayah.com/data/Alafasy_128kbps/'+key+'.mp3','https://www.everyayah.com/data/Alafasy_128kbps/'+key+'.mp3'];let attempt=0;function start(){if(request!==audioRequest)return;const url=urls[attempt];statusAudio.textContent='جار تحميل التلاوة…';player.src=url;player.load();player.play().catch(e=>{if(request!==audioRequest||e.name==='AbortError')return;if(e.name==='NotAllowedError'){statusAudio.textContent='اضغطي زر التشغيل داخل المشغل.';return}if(++attempt<urls.length){start();return}statusAudio.textContent='تعذر تحميل الصوت داخل التطبيق. جربي الرابط المباشر أدناه.';});}document.getElementById('directAudio').href=urls[0];start();}
-player.addEventListener('playing',()=>statusAudio.textContent='التلاوة قيد التشغيل — مشاري العفاسي');
-function stopAudio(){audioRequest++;player.pause();statusAudio.textContent='تم إيقاف التلاوة';}
+function shortcut(){
+ const inRecall=S.mode==='recall', total=relevant(S.n).length;
+ const listen=button('listen',icon('play')+'استماع','action','id="listen"');
+ const related=total?button('related',icon('compare')+'مقارنة ('+arabic(total)+')','','aria-label="مقارنات هذه الآية"'):'';
+ $('quick').innerHTML=listen+(inRecall
+  ?button(S.level?'level:0':'level:3',icon('view')+(S.level?'كشف النصّ':'إخفاء النصّ'))+button('tab:learn','العودة للحفظ')
+  :button('tab:recall',icon('voice')+'تسميع')+related);
+ updateSound();
+}
+function learn(){
+ const v=verse(S.n);
+ $('body').innerHTML=`<div class="layout">
+ <section class="panel">
+  <div class="split">
+   <h2 class="subhead">${icon('view')}المشهد الذهني</h2>
+   ${button('all',S.showAll?'إخفاء المقاطع':'عرض المقاطع','compact',pressed(S.showAll))}
+  </div>
+  <h3 class="lesson-title">${v.title}</h3>
+  <p class="muted">اضغطي على خطوة لتمييز كلماتها في الآية.</p>
+  <ol class="steps">${v.steps.map(([_,scene],i)=>{
+   const excerpt=textOf(v.n,...rangeAt(v,i));
+   return `<li>${button('step:'+i,`<span class="num">${arabic(i+1)}</span><span>${scene}<span class="excerpt" ${S.showAll||S.step===i?'':'hidden'}>${excerpt}</span></span>`,'step',pressed(S.step===i))}</li>`;
+  }).join('')}</ol>
+ </section>
+ <aside class="context">
+  <section class="callout"><h2 class="subhead">${icon('sign')}الإشارة</h2><p>${v.sign}</p></section>
+  <section class="callout key"><h2 class="subhead">${icon('key')}مفتاح الحفظ</h2><p>${keyText(v.key,v.n)}</p></section>
+ </aside></div>`;
+}
+function selectStep(i){
+ S.step=S.step===i?-1:i;
+ showVerse();
+ document.querySelectorAll('.step').forEach((el,j)=>{
+  el.setAttribute('aria-pressed',String(j===S.step));
+  el.querySelector('.excerpt').hidden=!S.showAll&&j!==S.step;
+ });
+}
+function recall(){
+ const v=verse(S.n);
+ $('memory').innerHTML=`<section class="box">
+ <div class="split"><h2 class="subhead">${icon('voice')}التسميع الذاتي</h2>${button('quiz','آية عشوائية','compact')}</div>
+ <div class="quickrow stretch">${button('scope:0','آية واحدة','',pressed(!S.cumulative))}${button('scope:1','من البداية إلى '+arabic(S.n),'',pressed(S.cumulative))}</div>
+ <div class="quickrow stretch">${['النصّ كاملًا','إخفاء الثلث','إخفاء الثلثين','إخفاء الكلّ'].map((l,i)=>button('level:'+i,l,'',pressed(S.level===i))).join('')}</div>
+ <div class="quickrow">${S.level===1||S.level===2?button('shuffle','تبديل الكلمات','compact'):''}<span class="muted">${S.level?'سمّعي من الذاكرة واضغطي على الفراغ لكشف كلمة.':'قارني تسميعك بالنصّ ثم قيّمي حفظك.'}</span></div>
+ </section>`;
+ const hint=(title,content)=>`<details class="help"><summary>${title}</summary>${content}</details>`;
+ $('body').innerHTML=`<div class="box"><h3>تلميحات الآية ${arabic(v.n)}</h3>
+ ${hint('الإشارة',`<p>${v.sign}</p>`)}
+ ${hint('المشهد الذهني',`<ol>${v.steps.map(s=>`<li>${s[1]}</li>`).join('')}</ol>`)}
+ ${hint('مفتاح الحفظ',`<p>${keyText(v.key,v.n)}</p>`)}
+ </div>`;
+}
+function rating(){
+ const i=S.n-1;
+ const days=R[i]?Math.max(1,Math.ceil((R[i].due-Date.now())/86400000)):0;
+ const next=days===1?'غدًا':days===2?'بعد يومين':'بعد '+arabic(days)+(days<11?' أيام':' يومًا');
+ $('rating').innerHTML=`<section class="box"><div><h3>كيف كان حفظك للآية ${arabic(S.n)}؟</h3>
+ <div class="muted">${due(i)?'حان موعد المراجعة':R[i]?'المراجعة '+next:'تُحفظ النتيجة على هذا الجهاز'}</div></div>
+ <div class="quickrow">${['صعب','متوسط','سهل'].map((t,q)=>button('rate:'+q,t,'',pressed(R[i]?.q===q))).join('')}</div></section>`;
+}
+function rate(q){
+ const i=S.n-1;
+ const b=q===0?0:Math.min(4,(R[i]?.b||0)+(q===2?1:0));
+ R[i]={b,q,due:Date.now()+[1,3,7,14,30][b]*86400000};
+ const saved=put('qsl-qasas-v2',JSON.stringify(R));
+ rating();paintTabs();
+ toast(saved?'حُفظ تقييم الآية '+arabic(S.n):'تعذّر الحفظ على الجهاز. احفظي نسخة من تقدّمك.');
+}
+function comparisons(){
+ const g=groups[S.group], identical=g.kind==='same';
+ const text=identical?'اقرئي النداء ثم استحضري أوّل خمس كلمات بعد كلّ موضع.':'استرجعي الكلمات المخفيّة، ثم قارني إجابتك بالنصّ.';
+ const rows=g.rows.map(([n,...ranges])=>{
+   const passage=identical?verse(n).t:hilite(n,ranges,S.testing);
+   let after='';
+   if(identical){
+    const first=words[n].slice(0,5);
+    after=`<div class="follow"><b>مطلع الآية ${arabic(n+1)}</b><span class="quote">${S.testing?first.map(blank).join(' '):first.join(' ')} …</span></div>`;
+   }
+   return `<section class="paper">
+    <div class="split"><h3>الآية ${arabic(n)}</h3>${button('study:'+n,'بطاقة الحفظ'+icon('next'),'navlink',`aria-label="بطاقة حفظ الآية ${arabic(n)}"`)}</div>
+    <div class="quran">${passage}${end(n)}</div>${after}
+   </section>`;
+ }).join('');
+ $('body').innerHTML=`<div class="comparison">
+  <div class="stack-head"><div><span class="tag">${types[g.kind]}</span><h2>${g.title}</h2></div>
+   <div class="quickrow">${button('test',icon('view')+(S.testing?'كشف الإجابة':identical?'اختبري ما بعدهما':'اختبري نفسك'),'action')}
+   ${button('groups',icon('list')+'الفهرس')}</div>
+  </div>
+  ${S.testing?`<p class="box">${text}</p>`:''}
+  ${rows}
+  ${S.testing?button('test','كشف الإجابة','action'):`<section class="callout key"><h3 class="subhead">${icon('key')}${identical?'كيف أميّز الموضعين؟':'مفتاح التمييز'}</h3><p>${keyText(g.note,g.rows[0][0])}</p></section>`}
+  </div>`;
+}
+function render(){
+ const comp=S.mode==='similar';
+ paintTabs();
+ $('lessonbar').innerHTML=toolbar(comp);
+ $('memory').replaceChildren();
+ $('versePanel').hidden=comp;
+ $('bottom').innerHTML=toolbar(comp);
+ $('source').href='https://quran.com/ar/al-qasas/'+(comp?groups[S.group].rows[0][0]:S.n);
+ if(comp){
+  $('verse').replaceChildren();
+  $('quick').replaceChildren();
+  $('rating').replaceChildren();
+  comparisons();
+ }else{
+  put('qasas-last',S.n-1);
+  showVerse();shortcut();
+  if(S.mode==='recall')recall();else learn();
+  rating();
+ }
+}
+function go(n,mode=S.mode){
+ if(!Number.isInteger(n)||n<1||n>V.length)return;
+ if($('picker').open)$('picker').close();
+ stopAudio();
+ S.n=n;S.mode=mode;S.step=-1;S.testing=false;
+ render();
+ window.scrollTo(0,0);
+}
+function showGroup(i){
+ if(!groups[i])return;
+ S.group=i;
+ go(S.n,'similar');
+}
+function tab(mode){
+ if(S.mode===mode){if(mode==='similar')groupIndex();return}
+ if(mode==='similar'){showGroup(relevant(S.n)[0]??0);return}
+ if(mode==='recall'){S.level=3;S.cumulative=false}
+ go(S.n,mode);
+}
+function normalize(s){
+ // Keep the original Uthmani display untouched. Search also accepts common keyboard spellings.
+ return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/ىٰ/g,'ى').replace(/ٰ/g,'ا').replace(/ءَا/g,'ا')
+  .replace(/[أإآٱ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و')
+  .replace(/[\u064b-\u065f\u06d6-\u06edـ]/g,'').replace(/ءا/g,'ا')
+  .replace(/\s+/g,' ').trim();
+}
+const searchText=V.map(v=>normalize([v.t,v.title,v.sign,...v.steps.map(s=>s[1])].join(' ')));
+function dialog(title,body){
+ $('dialogTitle').textContent=title;
+ $('dialogBody').innerHTML=body;
+ if(!$('picker').open)$('picker').showModal();
+ $('dialogBody').scrollTop=0;
+}
+const searchInput=placeholder=>`<input type="search" id="filter" autocomplete="off" aria-label="${placeholder}" placeholder="${placeholder}">`;
+function index(){
+ dialog('فهرس سورة القصص',searchInput('ابحثي برقم الآية أو كلمة')+
+ `<select id="chapter" aria-label="الانتقال إلى مقطع"><option value="">انتقلي إلى مقطع من السورة</option>${chapters.map(([n,title],j)=>`<option value="${n}">${arabic(n)}–${arabic((chapters[j+1]?.[0]||89)-1)} · ${title}</option>`).join('')}</select>
+ <div class="muted">النقطة الذهبية للمراجعة المستحقّة.</div><div id="choices"></div>`);
+ function update(){
+  const q=normalize($('filter').value);
+  if(!q){
+   $('choices').innerHTML=`<div class="grid">${V.map(({n})=>button('pick:'+n,arabic(n),due(n-1)?'due':'',pressed(n===S.n)+` aria-label="الآية ${arabic(n)}"`)).join('')}</div>`;
+  }else{
+   $('choices').innerHTML=V.filter(({n})=>/^\d+$/.test(q)?+q===n:searchText[n-1].includes(q))
+    .map(v=>button('pick:'+v.n,`<span class="meta">الآية ${arabic(v.n)}</span><span>${v.title}</span>`,'choice')).join('')||'<p>لا توجد نتيجة. جرّبي رقمًا من ١ إلى ٨٨ أو كلمة أخرى.</p>';
+  }
+ }
+ $('filter').oninput=update;
+ $('chapter').onchange=e=>{if(e.target.value)go(+e.target.value)};
+ update();
+}
+function groupIndex(related=false){
+ dialog('فهرس المتشابهات',searchInput('ابحثي برقم الآية أو موضوع المقارنة')+
+  `<select id="type" aria-label="نوع المقارنة"><option value="">جميع المقارنات (${arabic(groups.length)})</option>${Object.entries(types).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>
+  <p class="muted">مختارات من داخل السورة. التظليل يحدّد موضع التركيز في كلّ آية.</p><div id="choices"></div>`);
+ function update(){
+  const q=normalize($('filter').value),type=$('type').value;
+  $('choices').innerHTML=groups.map((g,i)=>{
+   const ns=g.rows.map(r=>r[0]);
+   if(type&&g.kind!==type)return '';
+   if(q&&(/^\d+$/.test(q)?!ns.includes(+q):!normalize(g.title+' '+g.note+' '+ns.map(n=>verse(n).t).join(' ')).includes(q)))return '';
+   return button('group:'+i,`<span>${g.title}<br><small>${types[g.kind]}</small></span><span class="meta">${ns.map(arabic).join(' · ')}</span>`,'choice'+(S.mode==='similar'&&S.group===i?' current':''));
+  }).join('')||'<p>لا توجد مقارنة مسجّلة لهذا البحث. امسحي البحث لعرض كلّ المجموعات.</p>';
+ }
+ if(related)$('filter').value=arabic(S.n);
+ $('filter').oninput=$('type').onchange=update;
+ update();
+}
+function progress(){
+ const done=Object.keys(R).length,mastered=Object.values(R).filter(x=>x.b>=3).length;
+ const left=V.filter(v=>due(v.n-1));
+ dialog('تقدّمي والمراجعة',`<h3>قيّمتِ ${arabic(done)} من ٨٨ آية</h3><progress max="88" value="${done}" aria-label="الآيات المقيّمة"></progress>
+ <div class="split"><span>إتقان متقدّم · ${arabic(mastered)}</span><span>مستحقّة · ${arabic(left.length)}</span></div>
+ <div class="quickrow">${button('review','المراجعة المستحقّة','action',left.length?'':'disabled')}${button('quiz','اختبار عشوائي')}</div>
+ <div class="grid">${left.map(v=>button('due:'+v.n,arabic(v.n))).join('')}</div>
+ <div class="box"><h3>نسخة التقدّم</h3><p class="muted">يُحفَظ تقدّمك على هذا الجهاز والمتصفّح. انقلي النسخة لاستعادتها على جهاز آخر.</p>
+ <div class="quickrow">${button('backup','حفظ نسخة التقدّم')}${button('restore','استعادة التقدّم')}</div><p role="status" id="restoreStatus"></p></div>`);
+}
+function backup(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify({surah:28,R})],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='qasas-progress.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$('restore').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const status=$('restoreStatus');
+ try{
+  const x=JSON.parse(await file.text());
+  if(x.surah!==28||!validProgress(x.R))throw Error();
+  if(Object.keys(R).length&&!confirm('استبدال التقدّم الحالي بالنسخة المختارة؟'))return;
+  R=x.R;const ok=put('qsl-qasas-v2',JSON.stringify(R));
+  $('picker').close();render();toast(ok?'استُعيد التقدّم':'تمّت الاستعادة لهذه الجلسة فقط.');
+ }catch{status.textContent='تعذّرت الاستعادة. اختاري ملف تقدّم صالحًا لسورة القصص.'}
+ finally{e.target.value=''}
+};
+const player=$('audio');
+let audioId=0;
+function updateSound(){
+ const btn=$('listen');
+ if(btn)btn.innerHTML=player.paused?icon('play')+'استماع':icon('pause')+'إيقاف';
+}
+function stopAudio(){
+ ++audioId;
+ player.pause();
+ if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}
+ $('sound').hidden=true;
+ $('audioStatus').textContent='';
+ updateSound();
+}
+async function listen(){
+ if(!player.paused){player.pause();return}
+ const id=++audioId;
+ const key='028'+String(S.n).padStart(3,'0')+'.mp3';
+ const addresses=['https://everyayah.com','https://www.everyayah.com'].map(host=>host+'/data/Alafasy_128kbps/'+key);
+ $('sound').hidden=false;
+ $('directAudio').href=addresses[0];
+ $('audioStatus').textContent='جارٍ تحميل تلاوة الآية '+arabic(S.n)+'…';
+ for(const address of addresses){
+  if(id!==audioId)return;
+  try{
+   if(player.src!==address||player.error)player.src=address;
+   await player.play();return;
+  }catch(err){
+   if(id!==audioId||err.name==='AbortError')return;
+   if(err.name==='NotAllowedError'){$('audioStatus').textContent='اضغطي زرّ التشغيل داخل المشغّل.';return}
+  }
+ }
+ if(id===audioId){$('audioStatus').textContent='تعذّر تشغيل التلاوة. تحقّقي من الإنترنت أو افتحي الرابط.';updateSound()}
+}
+player.onplaying=()=>{
+ if(!$('sound').hidden)$('audioStatus').textContent='مشاري العفاسي · الآية '+arabic(S.n);
+ updateSound();
+};
+player.onplay=player.onpause=player.onended=updateSound;
+function review(n){
+ if(!n)return;
+ S.level=3;S.cumulative=false;go(n,'recall');
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-act]');
+ if(!el||el.disabled)return;
+ const [act,arg]=el.dataset.act.split(':');
+ const k=Number(arg);
+ switch(act){
+  case 'theme':{
+   const value=document.documentElement.dataset.theme==='dark'?'light':'dark';
+   theme(value);put('qasas-theme',value);break;
+  }
+  case 'close':$('picker').close();break;
+  case 'progress':progress();break;
+  case 'backup':backup();break;
+  case 'restore':$('restore').click();break;
+  case 'review':review(V.find(v=>due(v.n-1))?.n);break;
+  case 'due':review(k);break;
+  case 'quiz':review(Math.floor(Math.random()*V.length)+1);break;
+  case 'tab':tab(arg);break;
+  case 'index':index();break;
+  case 'pick':go(k);break;
+  case 'study':go(k,'learn');break;
+  case 'prev':case 'next':{
+   const delta=act==='prev'?-1:1;
+   if(S.mode==='similar')showGroup(S.group+delta);else go(S.n+delta);
+   break;
+  }
+  case 'related':{
+   const indices=relevant(S.n);
+   if(indices.length===1)showGroup(indices[0]);else groupIndex(true);
+   break;
+  }
+  case 'groups':groupIndex();break;
+  case 'group':showGroup(k);break;
+  case 'test':S.testing=!S.testing;comparisons();window.scrollTo(0,0);break;
+  case 'step':selectStep(k);break;
+  case 'all':S.showAll=!S.showAll;S.step=-1;showVerse();learn();break;
+  case 'level':S.level=k;render();break;
+  case 'scope':S.cumulative=!!k;render();break;
+  case 'shuffle':S.seed++;showVerse();break;
+  case 'reveal':el.replaceWith(document.createTextNode(el.textContent));break;
+  case 'listen':listen();break;
+  case 'rate':rate(k);break;
+ }
+});
+theme(get('qasas-theme','light')==='dark'?'dark':'light');
+render();
 
-function backup(){let u=URL.createObjectURL(new Blob([JSON.stringify({surah:28,R})],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='qasas-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-async function restoreData(el){try{let x=JSON.parse(await el.files[0].text());if(x.surah!==28||!x.R||Object.entries(x.R).some(([k,v])=>!/^\d+$/.test(k)||+k>=88||!Number.isInteger(v.b)||v.b<0||v.b>4||!Number.isFinite(v.due)))throw Error();R=x.R;save();draw()}catch(e){alert('ملف تقدم غير صالح')}el.value=''}
-draw();
 </script>
 </body>
 </html>
