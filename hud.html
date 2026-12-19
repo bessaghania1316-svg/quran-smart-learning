@@ -2,256 +2,803 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>تحفيظ سورة هود</title>
-<meta name="theme-color" content="#1f7a9c">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#154b3e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;700&display=swap" rel="stylesheet">
+<title>سورة هود • الحفظ والتسميع والمتشابهات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Cairo:wght@500;700&amp;display=swap" media="print" onload="this.media='all'">
 <style>
-:root{--bg:#f3f7f8;--pg:#e6f0f3;--ink:#16323b;--mut:#5b7780;--ac:#1f7a9c;--gd:#b8862b;--ln:#9cc3d1;--hid:#1f7a9c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b1f;--pg:#162a31;--ink:#e3eef1;--mut:#8fb0ba;--ac:#5bb6d6;--gd:#e0aa4a;--ln:#2c4f5c;--hid:#5bb6d6}}
-:root[data-theme="dark"]{--bg:#0f1b1f;--pg:#162a31;--ink:#e3eef1;--mut:#8fb0ba;--ac:#5bb6d6;--gd:#e0aa4a;--ln:#2c4f5c;--hid:#5bb6d6}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Cairo,system-ui,sans-serif;line-height:1.7}
-main{max-width:640px;margin:0 auto;padding:14px}
-h1{font-size:20px;margin:4px 0 10px}
-.row{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}
-button{font:inherit;font-size:14px;border:1.5px solid var(--ln);background:var(--pg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
-button.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.chip{min-width:40px;flex:none;position:relative}
-.chip.due::after{content:"";position:absolute;top:3px;left:3px;width:8px;height:8px;border-radius:50%;background:var(--gd)}
-.page{background:var(--pg);border:3px double var(--ac);border-radius:6px;padding:16px 14px;font-family:"Amiri Quran",serif;font-size:25px;line-height:2.3;text-align:justify}
-.w{cursor:default}.w.h{color:transparent;border-bottom:2px solid var(--hid);cursor:pointer;user-select:none}
-.mk{color:var(--gd);font-size:.8em;margin:0 3px}
-.ic{font-size:44px;text-align:center;font-family:sans-serif}
-.box{background:var(--pg);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:15px}
-.box b{color:var(--ac)}
-.rv{display:flex;gap:8px;margin-top:10px}.rv button{flex:1}
-.nt{color:var(--mut);font-size:13px;margin-top:14px}
-.hz{display:block;font-family:Cairo,sans-serif;color:var(--gd);font-size:13px;font-weight:700;margin:8px 0 2px}
+:root{
+ --bg:#f5f5ee;--paper:#fffefa;--ink:#1e362f;--soft:#586c65;--green:#12604b;--deep:#154b3e;
+ --line:#d9e1d9;--wash:#e7f2ec;--gold:#906322;--tint:#fcf4dd;--edge:#e4d4ab;
+ --shade:0 5px 18px #123d3210;--q:"Amiri Quran","Noto Naskh Arabic","Traditional Arabic",serif;
+ color-scheme:light
+}
+:root[data-theme="dark"]{
+ --bg:#0d211d;--paper:#17332c;--ink:#edf6ef;--soft:#b3cbc1;--green:#92debb;--deep:#0a3028;
+ --line:#32534a;--wash:#22483d;--gold:#f2d38c;--tint:#3b3625;--edge:#6d5d39;
+ --shade:none;color-scheme:dark
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:500 16px/1.85 Cairo,"Noto Sans Arabic",Tahoma,system-ui,sans-serif;color:var(--ink);padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3,p{margin:0}
+h2,h3{font-size:18px;font-weight:700;line-height:1.65}
+a{color:var(--green);text-underline-offset:.22em}
+button,input,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--paper);min-width:0}
+button,summary,select{cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;min-height:44px;line-height:1.65;font-size:15px;font-weight:700}
+button:disabled{opacity:.4;cursor:default}
+button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #cc9539;outline-offset:3px}
+[hidden]{display:none!important}
+input,select{width:100%;padding:7px 12px}
+small,.muted,footer{color:var(--soft);font-size:14px}
+svg:not(.weave){width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.wrap{max-width:948px;width:calc(100% - 40px);margin:auto}
+header{position:relative;background:linear-gradient(112deg,#0d3e35,#195947);color:#fffdf4;overflow:hidden;padding-top:env(safe-area-inset-top)}
+.weave{position:absolute;opacity:.2;height:100%;width:65%;left:0;top:0;mask-image:linear-gradient(to right,black,transparent);pointer-events:none}
+.banner,.brand,.tools,.split,nav .wrap,.actions,.quickrow,.subhead,.toolbar,.name,.lesson-title,.stack-head{display:flex;align-items:center}
+.banner,.split,.stack-head{justify-content:space-between;gap:10px}
+.banner{position:relative;min-height:108px;padding:16px 0}
+.brand{gap:18px}
+.seal{width:47px;height:47px;display:grid;place-items:center;position:relative;margin:0 7px;color:#f5d593}
+.seal:before,.seal:after{content:"";border:1.3px solid;position:absolute;inset:0;border-radius:6px}
+.seal:after{transform:rotate(45deg)}
+.seal svg{width:27px;height:27px}
+h1{font:700 34px/1.4 "Noto Naskh Arabic",serif}
+.brand small{color:#e1ebdc;font-size:13px}
+.brand small span,footer span{color:#d5b470;margin:0 6px;font-size:9px}
+.tools{gap:8px}
+.tools button{background:#0d3f35c4;border-color:#ffffff42;border-radius:24px;min-height:42px}
+.tools b{font-size:14px;color:#ffe0a1}
+#theme{padding:0;width:42px}
+nav{background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{gap:10px}
+nav button{flex:1;border:0;border-radius:0;color:var(--soft);min-height:57px;font-size:17px;position:relative}
+nav button.active{color:var(--green)}
+nav button.active:after{content:"";position:absolute;bottom:-1px;right:6%;left:6%;height:3px;background:currentColor;border-radius:4px}
+main.wrap{padding:21px 0}
+.toolbar{justify-content:space-between;gap:8px;margin-bottom:14px}
+.toolbar .pager{padding:6px 10px;color:var(--green)}
+.jump,.bare{background:transparent;border-color:transparent;color:var(--green)}
+.jump{font-size:18px;padding:0 6px;gap:9px}
+.jump svg:last-child{width:16px}
+.paper,.panel,.callout,.box{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shade)}
+.paper{position:relative;padding:20px clamp(16px,4vw,42px) 15px;border-color:var(--edge);text-align:center}
+.paper:before,.paper:after{content:"";position:absolute;pointer-events:none;width:28px;height:28px;opacity:.82}
+.paper:before{top:8px;right:8px;border-top:2px solid var(--edge);border-right:2px solid var(--edge);border-top-right-radius:12px}
+.paper:after{left:8px;bottom:8px;border-bottom:2px solid var(--edge);border-left:2px solid var(--edge);border-bottom-left-radius:12px}
+.quran,.quote{font:400 clamp(27px,3.35vw,32px)/2.15 var(--q);text-align:center;word-spacing:.05em;direction:rtl}
+.quran{padding:0 0 14px}
+.ayah-end{color:var(--gold);font-size:.73em;white-space:nowrap;padding-right:4px}
+.hizb{color:var(--gold);display:block;font:600 13px/2 Cairo,system-ui,sans-serif}
+.actions,.quickrow{flex-wrap:wrap;gap:8px}
+.actions{justify-content:center;position:relative;padding-top:13px}
+.actions:before{content:"";position:absolute;top:0;width:75%;height:1px;background:linear-gradient(90deg,transparent,var(--edge),transparent)}
+.actions button{padding:5px 14px;min-height:40px;color:var(--green);border-radius:24px}
+.action,.actions .action,button[aria-pressed="true"]:not(.step){background:var(--green);color:var(--paper);border-color:var(--green)}
+.actions svg{width:18px}
+#sound{margin:12px auto 0;max-width:520px;font-size:13px}
+audio{width:100%;height:40px}
+#sound .split{flex-wrap:wrap;justify-content:center}
+.layout{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;align-items:start;margin:18px 0}
+.panel,.callout,.box{padding:19px 20px}
+.panel .split{align-items:flex-start}
+.subhead{gap:8px;color:var(--green);font-weight:700}
+.lesson-title{font-size:20px;font-weight:700;margin:6px 0 0}
+.steps{list-style:none;margin:8px 0 0;padding:0}
+.steps li{position:relative}
+.steps li+li{margin-top:4px}
+.steps li:not(:last-child):before{content:"";position:absolute;right:19px;top:38px;height:calc(100% - 24px);border-right:1px dashed var(--line)}
+.step{position:relative;text-align:right;display:flex;align-items:flex-start;justify-content:flex-start;gap:12px;padding:8px 4px 8px 8px;line-height:1.95;font-size:16px;font-weight:500;background:none;border:1px solid transparent;width:100%}
+.step .num{display:grid;place-items:center;background:var(--wash);color:var(--green);flex:none;border-radius:50%;width:29px;height:29px;font:700 15px/1 Cairo,system-ui,sans-serif;margin-top:2px}
+.step[aria-pressed="true"]{background:var(--wash);border-color:var(--line)}
+.step[aria-pressed="true"] .num{background:var(--green);color:var(--paper)}
+.step .excerpt{display:block;margin-top:5px;color:var(--green);font:400 22px/2 var(--q)}
+.context{display:grid;gap:14px}
+.callout{background:var(--wash);border-color:transparent;box-shadow:none}
+.callout.key{background:var(--tint);border-color:var(--edge)}
+.key .subhead{color:var(--gold)}
+.callout p,.box p{margin-top:6px}
+.quote{display:inline;font-size:1.21em;line-height:2.1;color:var(--green);word-spacing:normal}
+.key .quote{color:var(--gold)}
+.compact{font-size:13px;min-height:36px;padding:5px 10px;white-space:nowrap;color:var(--green)}
+#rating .box{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;box-shadow:none}
+#rating .quickrow button{min-width:74px}
+#bottom .toolbar{margin:18px 0}
+footer{text-align:center;padding:16px 0;line-height:2}
+footer details{margin-bottom:22px;text-align:right}
+footer summary{text-align:center;color:var(--green);font-weight:bold}
+footer p{margin-top:10px}
+.box{box-shadow:none;margin:14px 0}
+#memory .box{margin-top:0}
+#memory .quickrow{margin-top:10px}
+.stretch>*{flex:1}
+details.help{background:var(--paper);border:1px solid var(--line);padding:10px 15px;border-radius:14px;margin:10px 0}
+.help summary{color:var(--green);font-weight:700}
+.help p,.help ol{margin:10px 0}
+.help ol{padding-inline-start:20px}
+.help li+li{margin-top:5px}
+button.hidden-word{font:inherit;min-height:1.25em;line-height:1.4;vertical-align:baseline;padding:0;background:var(--wash);border:0;border-radius:5px;color:transparent;user-select:none;border-bottom:2px solid var(--green);display:inline-block}
+mark{color:var(--ink);background:var(--tint);box-shadow:0 2px 0 var(--gold);border-radius:4px}
+.stack-head{margin-bottom:14px;flex-wrap:wrap}
+.stack-head .quickrow{gap:6px}
+.stack-head button{padding:7px 11px}
+.comparison .quran{font-size:26px;padding-bottom:5px;margin-top:4px;text-align:right}
+.comparison .split{flex-wrap:wrap}
+.comparison .paper{margin-bottom:12px;text-align:right}
+.comparison h3{color:var(--green);font-size:16px}
+.comparison .tag,.tag{font-size:13px;font-weight:700;color:var(--gold)}
+.comparison .navlink{border:0;background:transparent;padding:3px;color:var(--green);min-height:36px;font-size:14px}
+.follow{border-top:1px dashed var(--edge);margin-top:9px;padding:10px 0 0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.comparison>.callout{margin:15px 0}
+dialog{background:var(--paper);border:1px solid var(--line);border-radius:22px;max-height:87vh;max-height:87dvh;width:min(94vw,610px);padding:0;color:var(--ink);box-shadow:0 16px 85px #071d1a40}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:#061c19a6;backdrop-filter:blur(3px)}
+body:has(dialog[open]){overflow:hidden}
+.dialogHead{padding:14px 20px;border-bottom:1px solid var(--line)}
+.dialogHead button{width:42px;padding:0}
+#dialogBody{padding:15px 20px 22px;overflow:auto;overscroll-behavior:contain}
+#dialogBody .quickrow{margin:12px 0}
+#dialogBody select{margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.grid button{position:relative;padding:6px 2px}
+.grid .due:after{content:"";position:absolute;top:4px;left:4px;width:6px;height:6px;background:#dd9040;border-radius:50%}
+#choices{margin-top:10px}
+.choice{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:right;border:none;border-radius:0;border-bottom:1px solid var(--line);padding:11px 4px}
+.choice .meta{color:var(--green);font-size:14px;flex:none}
+.choice.current{background:var(--wash)}
+progress{width:100%;accent-color:var(--green)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90%;width:max-content;background:#13372f;color:white;box-shadow:var(--shade);border-radius:14px;padding:10px 18px;z-index:10}
+@media(hover:hover){button:not(:disabled):not([aria-pressed="true"]):not(.action):not(.hidden-word):hover{background:var(--wash);color:var(--green)}}
+@media(max-width:720px){
+ .wrap{width:calc(100% - 26px)}
+ .layout{grid-template-columns:1fr;gap:12px;margin:12px 0}
+ .context{gap:12px}
+ .banner{min-height:88px;padding:12px 0}
+ h1{font-size:28px}
+ .brand{gap:12px}.seal{width:34px;height:34px;margin:0 4px}
+ .seal svg{width:22px;height:22px}
+ .brand small{font-size:11.5px}.tools{gap:5px}
+ .tools button{font-size:13px;min-height:39px;padding:5px 9px}
+ .tools .progress-btn span{display:none}
+ #theme{width:39px}
+ nav .wrap{gap:0}
+ nav button{font-size:15px;min-height:50px;padding:5px 3px;gap:5px}
+ nav svg{width:18px}
+ main.wrap{padding-top:11px}
+ .toolbar{margin-bottom:10px;gap:4px}
+ .toolbar .pager{border-radius:10px;padding:6px;gap:2px;font-size:14px}
+ .toolbar svg{width:17px}
+ .jump{font-size:16px;gap:5px;padding:0 3px}
+ .paper{padding:14px 13px 11px}
+ .quran{font-size:26px;line-height:2.15}
+ .actions{gap:5px}
+ .actions button{font-size:14px;padding:5px 10px;gap:4px}
+ .panel,.box,.callout{padding:14px}
+ .step{font-size:16px;gap:10px}
+ #rating .quickrow{flex:1 0 100%}
+ #rating .quickrow button{flex:1;min-width:0}
+ .panel .split{align-items:center}
+ h2,h3{font-size:17px}
+ .comparison .quran{font-size:23px}
+ .stack-head{gap:6px}
+ .stretch button{flex:1 0 38%;padding:6px}
+ #dialogBody,.dialogHead{padding:12px}
+ .choice .meta{max-width:42%;text-align:left}
+}
+@media(max-width:390px){
+ .wrap{width:calc(100% - 20px)}
+ .tools .progress-btn{padding:4px 8px}
+ nav button{font-size:14px}
+ .actions button{padding:5px 8px;font-size:13px}
+ .toolbar .pager{font-size:13px}
+ .brand small{font-size:11px}
+ .subhead{font-size:16px;gap:6px}
+ .jump{font-size:15px}
+}
+@media(max-width:350px){
+ .seal,.jump svg:first-child,nav button svg,.actions button:nth-child(3) svg{display:none}
+ .toolbar .pager{padding:5px}
+ .panel{padding:12px}
+}
 
-.searchbar{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
-.searchbar input{flex:1;min-width:150px;padding:10px 12px;border:1.5px solid var(--ln);border-radius:10px;background:var(--pg);color:var(--ink);font:inherit}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
-.stat{background:var(--pg);border:1px solid var(--ln);border-radius:12px;padding:9px 5px;text-align:center}
-.stat strong{display:block;font-size:20px;color:var(--ac);line-height:1.3}
-.stat span{font-size:11px;color:var(--mut)}
-.tools{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
-.notice{font-size:13px;color:var(--mut);padding:8px 10px;border-radius:10px;background:var(--pg);margin:8px 0}
 </style>
 </head>
 <body>
-<main>
-<h1>سورة هود</h1>
-<div class="searchbar">
-  <input id="verseSearch" type="search" placeholder="ابحثي برقم الآية أو بكلمة منها…" aria-label="البحث في الآيات">
-  <button id="clearSearch" type="button">مسح</button>
-</div>
-<div class="stats" aria-live="polite">
-  <div class="stat"><strong id="memorizedCount">٠</strong><span>آيات قيّمتِها سهلة</span></div>
-  <div class="stat"><strong id="reviewCount">٠</strong><span>مراجعة مستحقة</span></div>
-  <div class="stat"><strong id="progressPercent">٠٪</strong><span>التقدّم التقريبي</span></div>
-</div>
-<div class="tools">
-  <button id="quizBtn" type="button">🎯 اختبار آية عشوائية</button>
-  <button id="nextReviewBtn" type="button">🔁 الآية التالية للمراجعة</button>
-  <button id="themeBtn" type="button">🌙 تغيير المظهر</button>
-</div>
-<div id="toolNotice" class="notice" role="status">يُحفظ تقدّمكِ على هذا الجهاز والمتصفح.</div>
-
-<div class="row" id="modes"></div>
-<div class="chips" id="chips"></div>
-<div class="row" id="lvs"></div>
-<div id="app"></div>
-<p class="nt">هذه النسخة تضم الآيات ١ إلى ١٢٣ (السورة كاملة). النص منقول من المصحف المرفق ويلزم مطابقته قبل الاعتماد. الصور والإشارات اقتراحات قابلة للتعديل.</p>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+ <defs>
+  <pattern id="tile" width="72" height="72" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke="#edd8a1" stroke-width=".95"><path d="M36 0 47 9H63V25L72 36 63 47V63H47L36 72 25 63H9V47L0 36 9 25V9H25Z"/><path d="M36 10 44 28 62 36 44 44 36 62 28 44 10 36 28 28Z M9 9 28 15 44 15 63 9 57 28 57 44 63 63 44 57 28 57 9 63 15 44 15 28Z"/><path d="m36 25 11 11-11 11-11-11Z"/></g>
+  </pattern>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+  <symbol id="rate" viewBox="0 0 24 24"><path d="M4 4v16h16M9 15v-4m5 4V5m5 10V8"/></symbol>
+  <symbol id="voice" viewBox="0 0 24 24"><path d="M2 10v4m5-8v12m5-15v18m5-14v10m5-7v4"/></symbol>
+  <symbol id="compare" viewBox="0 0 24 24"><rect x="2" y="4" width="8" height="16" rx="2"/><rect x="14" y="4" width="8" height="16" rx="2"/><path d="M5 9h2m10 0h2M5 13h2m10 0h2"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M3 6h12m-12 6h12M3 18h12m4-12h1m-1 6h1m-1 6h1"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l12-8Z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+  <symbol id="sign" viewBox="0 0 24 24"><path d="M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-6a1.5 1.5 0 0 1 3 0v7-4a1.5 1.5 0 0 1 3 0v7c0 4-2 7-6 7h-1c-3 0-4-1-6-4l-3-5c-1-2 1-3 2-2l2 2Z"/></symbol>
+  <symbol id="key" viewBox="0 0 24 24"><path d="M10 13a6 6 0 1 1 3 3l-2 2H8v3H3v-4l7-7" transform="translate(0 0)"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
+  <symbol id="view" viewBox="0 0 24 24"><path d="M2 12S6 5 12 5s10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+ </defs>
+</svg>
+<header>
+ <svg aria-hidden="true" class="weave"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+ <div class="wrap banner">
+  <div class="brand"><div class="seal"><svg aria-hidden="true"><use href="#book"/></svg></div><div><h1>سورة هود</h1><small>١٢٣ آية <span>◆</span> رواية حفص عن عاصم</small></div></div>
+  <div class="tools">
+   <button type="button" data-act="progress" aria-label="تقدّمي والمراجعة" class="progress-btn"><svg aria-hidden="true"><use href="#rate"/></svg><span>تقدّمي</span><b id="count"></b></button>
+   <button type="button" data-act="theme" aria-label="تبديل المظهر" id="theme"></button>
+  </div>
+ </div>
+</header>
+<nav aria-label="أقسام التعلّم"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+ <div id="lessonbar"></div>
+ <div id="memory"></div>
+ <article id="versePanel" class="paper">
+  <div id="verse" class="quran"></div>
+  <div class="actions" id="quick"></div>
+  <div id="sound" hidden>
+   <audio id="audio" controls preload="none" aria-label="تلاوة محمود خليل الحصري"></audio>
+   <div class="split"><span id="audioStatus" role="status"></span><a id="directAudio" target="_blank" rel="noopener">فتح التلاوة</a></div>
+  </div>
+ </article>
+ <div id="body"></div>
+ <div id="rating"></div>
+ <div id="bottom"></div>
+ <footer>
+  <details id="about"><summary>عن المشاهد ومراجعة النص</summary>
+   <p>المشاهد والإشارات والمفاتيح وسائل تعليمية لاسترجاع ترتيب الألفاظ. استحضري المعنى دون تمثيل الذات الإلهية أو تصوّر هيئة الأنبياء. تقسيم الخطوات للتذكّر، ولا يحدّد مواضع الوقف والابتداء.</p>
+   <p>النصّ العثماني من <a href="https://quran.com/ar/hud" target="_blank" rel="noopener">Quran.com</a>. <a id="source" target="_blank" rel="noopener">مراجعة الآية في المصحف</a>.</p>
+   <p>المقارنات مختارات من داخل سورة هود. التسميع والتقييم ذاتيّان، ولا يوجد تسجيل للصوت أو تصحيح آلي. التلاوة عبر الإنترنت بصوت محمود خليل الحصري من EveryAyah.</p>
+  </details>
+  <small>سورة هود <span>◆</span> الحفظ والمراجعة</small>
+ </footer>
 </main>
+<dialog id="picker" aria-labelledby="dialogTitle">
+ <div class="dialogHead split"><h2 id="dialogTitle"></h2><button aria-label="إغلاق" data-act="close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+ <div id="dialogBody"></div>
+</dialog>
+<input hidden type="file" id="restore" accept="application/json,.json">
+<div role="status" id="toast" hidden></div>
+<noscript>فعّلي جافاسكربت في المتصفّح لعرض الدروس.</noscript>
+<!-- Each step ends at the indicated 1-based word, inclusive. Pause signs follow their word.
+     @a-b quotes words a through b of the lesson, @n.a-b quotes another verse. -->
+<script type="application/json" id="verses">
+[
+{"n":1,"t":"الٓر ۚ كِتَـٰبٌ أُحْكِمَتْ ءَايَـٰتُهُۥ ثُمَّ فُصِّلَتْ مِن لَّدُنْ حَكِيمٍ خَبِيرٍ","title":"بطاقة حفظ الآية ١","steps":[[10,"🧱 بناء محكم الجدران ثم يُقسَّم إلى غرف"]],"sign":"ضمي كفيك كالبناء ثم افتحيهما","key":"أحكمت ثم فصلت: الإحكام أولا ثم التفصيل"},
+{"n":2,"t":"أَلَّا تَعْبُدُوٓا۟ إِلَّا ٱللَّهَ ۚ إِنَّنِى لَكُم مِّنْهُ نَذِيرٌ وَبَشِيرٌ","title":"بطاقة حفظ الآية ٢","steps":[[9,"🚦 لافتة طريق واحد، ومعها إنذار وبشارة"]],"sign":"ارفعي سبابتك ثم افتحي كفك","key":"نذير وبشير: صفتان للرسول"},
+{"n":3,"t":"وَأَنِ ٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ يُمَتِّعْكُم مَّتَـٰعًا حَسَنًا إِلَىٰٓ أَجَلٍ مُّسَمًّى وَيُؤْتِ كُلَّ ذِى فَضْلٍ فَضْلَهُۥ ۖ وَإِن تَوَلَّوْا۟ فَإِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ كَبِيرٍ","title":"بطاقة حفظ الآية ٣","steps":[[25,"🔄 طريق من درجتين: استغفار ثم توبة ثم متاع حسن"]],"sign":"عدّي بأصابعك: استغفروا ثم توبوا","key":"ترتيب بـ«ثم»: استغفار ثم توبة، وثمرتهما متاع حسن وفضل لكل ذي فضل"},
+{"n":4,"t":"إِلَى ٱللَّهِ مَرْجِعُكُمْ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ","title":"بطاقة حفظ الآية ٤","steps":[[8,"🏁 خط نهاية واحد يعود إليه الجميع"]],"sign":"ارسمي مسارا بيدك يعود إلى نقطة","key":"المرجع ثم القدرة: @1-3 ثم @4-8."},
+{"n":5,"t":"أَلَآ إِنَّهُمْ يَثْنُونَ صُدُورَهُمْ لِيَسْتَخْفُوا۟ مِنْهُ ۚ أَلَا حِينَ يَسْتَغْشُونَ ثِيَابَهُمْ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ ۚ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ","title":"بطاقة حفظ الآية ٥","steps":[[19,"🙈 ناس يطوون صدورهم ويتغطون بثيابهم ليختفوا"]],"sign":"غطي صدرك بذراعيك ثم افتحيهما","key":"يعلم ما يسرون وما يعلنون: السر والعلن"},
+{"n":6,"t":"وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا وَيَعْلَمُ مُسْتَقَرَّهَا وَمُسْتَوْدَعَهَا ۚ كُلٌّ فِى كِتَـٰبٍ مُّبِينٍ","h":"بداية الجزء ١٢ والحزب ٢٣","title":"بطاقة حفظ الآية ٦","steps":[[16,"🐜 نملة صغيرة وكتاب كبير يسجل مستقرها ومستودعها"]],"sign":"حركي إصبعين كأنهما أرجل صغيرة","key":"رزقها وعلمه بمستقرها ومستودعها، وكل ذلك في كتاب مبين"},
+{"n":7,"t":"وَهُوَ ٱلَّذِى خَلَقَ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ فِى سِتَّةِ أَيَّامٍ وَكَانَ عَرْشُهُۥ عَلَى ٱلْمَآءِ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۗ وَلَئِن قُلْتَ إِنَّكُم مَّبْعُوثُونَ مِنۢ بَعْدِ ٱلْمَوْتِ لَيَقُولَنَّ ٱلَّذِينَ كَفَرُوٓا۟ إِنْ هَـٰذَآ إِلَّا سِحْرٌ مُّبِينٌ","title":"بطاقة حفظ الآية ٧","steps":[[31,"🌊 سماء وأرض وماء واسع، والحكمة امتحان للعمل"]],"sign":"ارفعي يدا للسماء وأخرى للأرض","key":"ستة أيام، والحكمة: أيكم أحسن عملا"},
+{"n":8,"t":"وَلَئِنْ أَخَّرْنَا عَنْهُمُ ٱلْعَذَابَ إِلَىٰٓ أُمَّةٍ مَّعْدُودَةٍ لَّيَقُولُنَّ مَا يَحْبِسُهُۥٓ ۗ أَلَا يَوْمَ يَأْتِيهِمْ لَيْسَ مَصْرُوفًا عَنْهُمْ وَحَاقَ بِهِم مَّا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ","title":"بطاقة حفظ الآية ٨","steps":[[22,"⏰ ساعة تتأخر والمستهزئون يسألون: ما يحبسه؟"]],"sign":"انقري على معصمك كالساعة","key":"الآيات ٨ و٩ و١٠ تبدأ كلها بـ«ولئن»"},
+{"n":9,"t":"وَلَئِنْ أَذَقْنَا ٱلْإِنسَـٰنَ مِنَّا رَحْمَةً ثُمَّ نَزَعْنَـٰهَا مِنْهُ إِنَّهُۥ لَيَـُٔوسٌ كَفُورٌ","title":"بطاقة حفظ الآية ٩","steps":[[11,"😞 نعمة تُنزع فيجلس الإنسان يائسا"]],"sign":"أرخي كتفيك وأنزلي يديك","key":"رحمة ثم نزعها، والخاتمة: @9-11."},
+{"n":10,"t":"وَلَئِنْ أَذَقْنَـٰهُ نَعْمَآءَ بَعْدَ ضَرَّآءَ مَسَّتْهُ لَيَقُولَنَّ ذَهَبَ ٱلسَّيِّـَٔاتُ عَنِّىٓ ۚ إِنَّهُۥ لَفَرِحٌ فَخُورٌ","title":"بطاقة حفظ الآية ١٠","steps":[[13,"😏 نعمة بعد ضراء فيفرح ويفخر"]],"sign":"ارفعي ذقنك وافتحي ذراعيك","key":"يؤوس كفور في ٩ يقابله فرح فخور في ١٠"},
+{"n":11,"t":"إِلَّا ٱلَّذِينَ صَبَرُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ أُو۟لَـٰٓئِكَ لَهُم مَّغْفِرَةٌ وَأَجْرٌ كَبِيرٌ","title":"بطاقة حفظ الآية ١١","steps":[[10,"🛡️ درع للصابرين يحميهم من الحالتين"]],"sign":"ضعي يدك على صدرك كالدرع","key":"استثناء: صبروا وعملوا الصالحات، ثم مغفرة وأجر كبير"},
+{"n":12,"t":"فَلَعَلَّكَ تَارِكٌۢ بَعْضَ مَا يُوحَىٰٓ إِلَيْكَ وَضَآئِقٌۢ بِهِۦ صَدْرُكَ أَن يَقُولُوا۟ لَوْلَآ أُنزِلَ عَلَيْهِ كَنزٌ أَوْ جَآءَ مَعَهُۥ مَلَكٌ ۚ إِنَّمَآ أَنتَ نَذِيرٌ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ وَكِيلٌ","title":"بطاقة حفظ الآية ١٢","steps":[[27,"📮 صدر ضائق وصندوق كنز وملك يُطلب"]],"sign":"ضعي يدك على صدرك ثم ابسطيها","key":"إنما أنت نذير والله على كل شيء وكيل"},
+{"n":13,"t":"أَمْ يَقُولُونَ ٱفْتَرَىٰهُ ۖ قُلْ فَأْتُوا۟ بِعَشْرِ سُوَرٍ مِّثْلِهِۦ مُفْتَرَيَـٰتٍ وَٱدْعُوا۟ مَنِ ٱسْتَطَعْتُم مِّن دُونِ ٱللَّهِ إِن كُنتُمْ صَـٰدِقِينَ","title":"بطاقة حفظ الآية ١٣","steps":[[18,"🏗️ عشرة أعمدة يُطلب منهم أن يبنوا مثلها"]],"sign":"افتحي أصابع يديك العشرة","key":"تحدٍّ: عشر سور مثله، وادعوا من استطعتم"},
+{"n":14,"t":"فَإِلَّمْ يَسْتَجِيبُوا۟ لَكُمْ فَٱعْلَمُوٓا۟ أَنَّمَآ أُنزِلَ بِعِلْمِ ٱللَّهِ وَأَن لَّآ إِلَـٰهَ إِلَّا هُوَ ۖ فَهَلْ أَنتُم مُّسْلِمُونَ","title":"بطاقة حفظ الآية ١٤","steps":[[16,"🤷 نداء بلا جواب، ثم سؤال: فهل أنتم مسلمون؟"]],"sign":"ارفعي كفيك بسؤال","key":"تنتهي بسؤال: فهل أنتم مسلمون؟"},
+{"n":15,"t":"مَن كَانَ يُرِيدُ ٱلْحَيَوٰةَ ٱلدُّنْيَا وَزِينَتَهَا نُوَفِّ إِلَيْهِمْ أَعْمَـٰلَهُمْ فِيهَا وَهُمْ فِيهَا لَا يُبْخَسُونَ","title":"بطاقة حفظ الآية ١٥","steps":[[14,"💰 محفظة تمتلئ اليوم ثم تفرغ غدا"]],"sign":"افركي إصبعيك كمن يعد المال","key":"من أراد الدنيا وزينتها: يوفّى أعماله فيها ولا يُبخس"},
+{"n":16,"t":"أُو۟لَـٰٓئِكَ ٱلَّذِينَ لَيْسَ لَهُمْ فِى ٱلْـَٔاخِرَةِ إِلَّا ٱلنَّارُ ۖ وَحَبِطَ مَا صَنَعُوا۟ فِيهَا وَبَـٰطِلٌ مَّا كَانُوا۟ يَعْمَلُونَ","title":"بطاقة حفظ الآية ١٦","steps":[[16,"🔥 أعمال تتحول إلى رماد"]],"sign":"انفخي كفك كأن الرماد يتطاير","key":"حبط ما صنعوا، وباطل ما كانوا يعملون"},
+{"n":17,"t":"أَفَمَن كَانَ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّهِۦ وَيَتْلُوهُ شَاهِدٌ مِّنْهُ وَمِن قَبْلِهِۦ كِتَـٰبُ مُوسَىٰٓ إِمَامًا وَرَحْمَةً ۚ أُو۟لَـٰٓئِكَ يُؤْمِنُونَ بِهِۦ ۚ وَمَن يَكْفُرْ بِهِۦ مِنَ ٱلْأَحْزَابِ فَٱلنَّارُ مَوْعِدُهُۥ ۚ فَلَا تَكُ فِى مِرْيَةٍ مِّنْهُ ۚ إِنَّهُ ٱلْحَقُّ مِن رَّبِّكَ وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يُؤْمِنُونَ","title":"بطاقة حفظ الآية ١٧","steps":[[39,"🧭 ثلاث علامات على الطريق: بينة وشاهد وكتاب"]],"sign":"عدّي ثلاثة أصابع","key":"ثلاث شواهد: بينة من ربه، وشاهد منه، وكتاب موسى إماما ورحمة"},
+{"n":18,"t":"وَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا ۚ أُو۟لَـٰٓئِكَ يُعْرَضُونَ عَلَىٰ رَبِّهِمْ وَيَقُولُ ٱلْأَشْهَـٰدُ هَـٰٓؤُلَآءِ ٱلَّذِينَ كَذَبُوا۟ عَلَىٰ رَبِّهِمْ ۚ أَلَا لَعْنَةُ ٱللَّهِ عَلَى ٱلظَّـٰلِمِينَ","title":"بطاقة حفظ الآية ١٨","steps":[[23,"⚖️ شهود يشيرون إلى الكاذبين على ربهم"]],"sign":"أشيري بسبابتك إلى الأمام","key":"تبدأ بسؤال: ومن أظلم؟ وتنتهي: ألا لعنة الله على الظالمين"},
+{"n":19,"t":"ٱلَّذِينَ يَصُدُّونَ عَن سَبِيلِ ٱللَّهِ وَيَبْغُونَهَا عِوَجًا وَهُم بِٱلْـَٔاخِرَةِ هُمْ كَـٰفِرُونَ","title":"بطاقة حفظ الآية ١٩","steps":[[11,"🚧 طريق مستقيم يعوّجونه ويصدون الناس عنه"]],"sign":"ارسمي خطا مستقيما ثم اثنيه","key":"ثلاث صفات للظالمين: يصدون، يبغونها عوجا، كافرون بالآخرة"},
+{"n":20,"t":"أُو۟لَـٰٓئِكَ لَمْ يَكُونُوا۟ مُعْجِزِينَ فِى ٱلْأَرْضِ وَمَا كَانَ لَهُم مِّن دُونِ ٱللَّهِ مِنْ أَوْلِيَآءَ ۘ يُضَـٰعَفُ لَهُمُ ٱلْعَذَابُ ۚ مَا كَانُوا۟ يَسْتَطِيعُونَ ٱلسَّمْعَ وَمَا كَانُوا۟ يُبْصِرُونَ","title":"بطاقة حفظ الآية ٢٠","steps":[[24,"🙉 أذن وعين مغلقتان"]],"sign":"غطي أذنيك ثم عينيك","key":"السمع والبصر يعودان في مثل الفريقين في الآية ٢٤"},
+{"n":21,"t":"أُو۟لَـٰٓئِكَ ٱلَّذِينَ خَسِرُوٓا۟ أَنفُسَهُمْ وَضَلَّ عَنْهُم مَّا كَانُوا۟ يَفْتَرُونَ","title":"بطاقة حفظ الآية ٢١","steps":[[9,"📉 خط بياني يهبط: خسروا أنفسهم"]],"sign":"أنزلي يدك إلى الأسفل","key":"خسروا أنفسهم، ثم في ٢٢: هم الأخسرون"},
+{"n":22,"t":"لَا جَرَمَ أَنَّهُمْ فِى ٱلْـَٔاخِرَةِ هُمُ ٱلْأَخْسَرُونَ","title":"بطاقة حفظ الآية ٢٢","steps":[[7,"⬇️ درج يهبط إلى القاع"]],"sign":"ارسمي درجا نازلا بيدك","key":"اختمي بـ @6-7 بعد ذكر الآخرة."},
+{"n":23,"t":"إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّـٰلِحَـٰتِ وَأَخْبَتُوٓا۟ إِلَىٰ رَبِّهِمْ أُو۟لَـٰٓئِكَ أَصْحَـٰبُ ٱلْجَنَّةِ ۖ هُمْ فِيهَا خَـٰلِدُونَ","title":"بطاقة حفظ الآية ٢٣","steps":[[14,"🌿 قلوب تخشع ثم جنة خضراء"]],"sign":"ضعي يدك على صدرك ثم ابسطيها","key":"ثلاث صفات: آمنوا، عملوا الصالحات، أخبتوا"},
+{"n":24,"t":"مَثَلُ ٱلْفَرِيقَيْنِ كَٱلْأَعْمَىٰ وَٱلْأَصَمِّ وَٱلْبَصِيرِ وَٱلسَّمِيعِ ۚ هَلْ يَسْتَوِيَانِ مَثَلًا ۚ أَفَلَا تَذَكَّرُونَ","h":"ربع الحزب ٢٣","title":"بطاقة حفظ الآية ٢٤","steps":[[11,"👁️ فريقان: أعمى وأصم، وبصير وسميع"]],"sign":"غطي عينيك ثم افتحيهما","key":"يقابل الآية ٢٠: السمع والبصر"},
+{"n":25,"t":"وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِۦٓ إِنِّى لَكُمْ نَذِيرٌ مُّبِينٌ","title":"بطاقة حفظ الآية ٢٥","steps":[[9,"🛶 سفينة صغيرة تبدأ قصتها على الشاطئ"]],"sign":"ارفعي كفا كمن ينذر","key":"بداية قصة نوح"},
+{"n":26,"t":"أَن لَّا تَعْبُدُوٓا۟ إِلَّا ٱللَّهَ ۖ إِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ أَلِيمٍ","title":"بطاقة حفظ الآية ٢٦","steps":[[11,"☝️ نداء واحد: لا تعبدوا إلا الله"]],"sign":"ارفعي سبابتك","key":"تشبه الآية ٢، لكنها «أن لا» لا «ألا»، وتنتهي بعذاب يوم أليم"},
+{"n":27,"t":"فَقَالَ ٱلْمَلَأُ ٱلَّذِينَ كَفَرُوا۟ مِن قَوْمِهِۦ مَا نَرَىٰكَ إِلَّا بَشَرًا مِّثْلَنَا وَمَا نَرَىٰكَ ٱتَّبَعَكَ إِلَّا ٱلَّذِينَ هُمْ أَرَاذِلُنَا بَادِىَ ٱلرَّأْىِ وَمَا نَرَىٰ لَكُمْ عَلَيْنَا مِن فَضْلٍۭ بَلْ نَظُنُّكُمْ كَـٰذِبِينَ","title":"بطاقة حفظ الآية ٢٧","steps":[[29,"🙄 قوم يهزون رؤوسهم ويعترضون بثلاث حجج"]],"sign":"عدّي ثلاثة أصابع وهزي رأسك بالنفي","key":"اعتراضات الملأ: بشر مثلنا، أراذلنا اتبعوك، لا فضل لكم"},
+{"n":28,"t":"قَالَ يَـٰقَوْمِ أَرَءَيْتُمْ إِن كُنتُ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّى وَءَاتَىٰنِى رَحْمَةً مِّنْ عِندِهِۦ فَعُمِّيَتْ عَلَيْكُمْ أَنُلْزِمُكُمُوهَا وَأَنتُمْ لَهَا كَـٰرِهُونَ","title":"بطاقة حفظ الآية ٢٨","steps":[[19,"🧩 باب مفتوح لكنهم لا يرونه"]],"sign":"غطي عينيك بيدك","key":"«على بينة من ربي» تشبه الآية ١٧، ثم: فعميت عليكم"},
+{"n":29,"t":"وَيَـٰقَوْمِ لَآ أَسْـَٔلُكُمْ عَلَيْهِ مَالًا ۖ إِنْ أَجْرِىَ إِلَّا عَلَى ٱللَّهِ ۚ وَمَآ أَنَا۠ بِطَارِدِ ٱلَّذِينَ ءَامَنُوٓا۟ ۚ إِنَّهُم مُّلَـٰقُوا۟ رَبِّهِمْ وَلَـٰكِنِّىٓ أَرَىٰكُمْ قَوْمًا تَجْهَلُونَ","title":"بطاقة حفظ الآية ٢٩","steps":[[22,"🙅 رجل يرفض أي أجر ويحمي المؤمنين"]],"sign":"ارفعي كفك رافضة ثم ضعيها على صدرك","key":"لا أسألكم مالا، أجري على الله، وما أنا بطارد الذين آمنوا"},
+{"n":30,"t":"وَيَـٰقَوْمِ مَن يَنصُرُنِى مِنَ ٱللَّهِ إِن طَرَدتُّهُمْ ۚ أَفَلَا تَذَكَّرُونَ","title":"بطاقة حفظ الآية ٣٠","steps":[[9,"🛡️ سؤال مفتوح: من يحميني من الله؟"]],"sign":"ارفعي كفيك بسؤال","key":"«أفلا تذكرون» تتكرر هنا وفي الآية ٢٤"},
+{"n":31,"t":"وَلَآ أَقُولُ لَكُمْ عِندِى خَزَآئِنُ ٱللَّهِ وَلَآ أَعْلَمُ ٱلْغَيْبَ وَلَآ أَقُولُ إِنِّى مَلَكٌ وَلَآ أَقُولُ لِلَّذِينَ تَزْدَرِىٓ أَعْيُنُكُمْ لَن يُؤْتِيَهُمُ ٱللَّهُ خَيْرًا ۖ ٱللَّهُ أَعْلَمُ بِمَا فِىٓ أَنفُسِهِمْ ۖ إِنِّىٓ إِذًا لَّمِنَ ٱلظَّـٰلِمِينَ","title":"بطاقة حفظ الآية ٣١","steps":[[31,"🗝️ ثلاثة صناديق فارغة: خزائن وغيب وملك"]],"sign":"افتحي كفيك فارغتين ثلاث مرات","key":"ينفي ثلاث دعاوى: خزائن الله، الغيب، أنه ملك"},
+{"n":32,"t":"قَالُوا۟ يَـٰنُوحُ قَدْ جَـٰدَلْتَنَا فَأَكْثَرْتَ جِدَٰلَنَا فَأْتِنَا بِمَا تَعِدُنَآ إِن كُنتَ مِنَ ٱلصَّـٰدِقِينَ","title":"بطاقة حفظ الآية ٣٢","steps":[[13,"🗣️ جدال طويل يتكرر ثم تحدٍّ"]],"sign":"حركي يدك كمن يكرر الكلام","key":"جادلتنا فأكثرت جدالنا"},
+{"n":33,"t":"قَالَ إِنَّمَا يَأْتِيكُم بِهِ ٱللَّهُ إِن شَآءَ وَمَآ أَنتُم بِمُعْجِزِينَ","title":"بطاقة حفظ الآية ٣٣","steps":[[10,"⏳ الأمر بيد الله إن شاء"]],"sign":"ارفعي يدك لأعلى ثم افتحيها","key":"مشيئة الله أولًا، ثم @8-10."},
+{"n":34,"t":"وَلَا يَنفَعُكُمْ نُصْحِىٓ إِنْ أَرَدتُّ أَنْ أَنصَحَ لَكُمْ إِن كَانَ ٱللَّهُ يُرِيدُ أَن يُغْوِيَكُمْ ۚ هُوَ رَبُّكُمْ وَإِلَيْهِ تُرْجَعُونَ","title":"بطاقة حفظ الآية ٣٤","steps":[[18,"↩️ سهم يعود إلى الله"]],"sign":"ارسمي بيدك سهما راجعا","key":"بعد ذكر النصح، اختمي بـ @15-18."},
+{"n":35,"t":"أَمْ يَقُولُونَ ٱفْتَرَىٰهُ ۖ قُلْ إِنِ ٱفْتَرَيْتُهُۥ فَعَلَىَّ إِجْرَامِى وَأَنَا۠ بَرِىٓءٌ مِّمَّا تُجْرِمُونَ","title":"بطاقة حفظ الآية ٣٥","steps":[[12,"📝 اتهام يُردّ: إجرامي علي وأنا بريء"]],"sign":"ارفعي كفا للدفاع","key":"«أم يقولون افتراه» تبدأ بها الآية ١٣ أيضا"},
+{"n":36,"t":"وَأُوحِىَ إِلَىٰ نُوحٍ أَنَّهُۥ لَن يُؤْمِنَ مِن قَوْمِكَ إِلَّا مَن قَدْ ءَامَنَ فَلَا تَبْتَئِسْ بِمَا كَانُوا۟ يَفْعَلُونَ","title":"بطاقة حفظ الآية ٣٦","steps":[[17,"✋ إشارة توقف: لن يؤمن إلا من آمن"]],"sign":"ارفعي كفا للتوقف","key":"لن يؤمن إلا من قد آمن، فلا تبتئس"},
+{"n":37,"t":"وَٱصْنَعِ ٱلْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا وَلَا تُخَـٰطِبْنِى فِى ٱلَّذِينَ ظَلَمُوٓا۟ ۚ إِنَّهُم مُّغْرَقُونَ","title":"بطاقة حفظ الآية ٣٧","steps":[[11,"🔨 طَرق على الخشب لصناعة سفينة"]],"sign":"اضربي قبضتك على كفك كالمطرقة","key":"أمر ونهي: اصنع الفلك، ولا تخاطبني"},
+{"n":38,"t":"وَيَصْنَعُ ٱلْفُلْكَ وَكُلَّمَا مَرَّ عَلَيْهِ مَلَأٌ مِّن قَوْمِهِۦ سَخِرُوا۟ مِنْهُ ۚ قَالَ إِن تَسْخَرُوا۟ مِنَّا فَإِنَّا نَسْخَرُ مِنكُمْ كَمَا تَسْخَرُونَ","title":"بطاقة حفظ الآية ٣٨","steps":[[19,"🤭 قوم يسخرون وهو يواصل العمل"]],"sign":"ضعي يدك على فمك كمن يضحك","key":"تتكرر مادة «سخر» أربع مرات في الآية"},
+{"n":39,"t":"فَسَوْفَ تَعْلَمُونَ مَن يَأْتِيهِ عَذَابٌ يُخْزِيهِ وَيَحِلُّ عَلَيْهِ عَذَابٌ مُّقِيمٌ","title":"بطاقة حفظ الآية ٣٩","steps":[[10,"⌛ ساعة رملية ثم عذابان"]],"sign":"اقلبي كفك كساعة رملية","key":"عذابان: يخزيه، ومقيم"},
+{"n":40,"t":"حَتَّىٰٓ إِذَا جَآءَ أَمْرُنَا وَفَارَ ٱلتَّنُّورُ قُلْنَا ٱحْمِلْ فِيهَا مِن كُلٍّ زَوْجَيْنِ ٱثْنَيْنِ وَأَهْلَكَ إِلَّا مَن سَبَقَ عَلَيْهِ ٱلْقَوْلُ وَمَنْ ءَامَنَ ۚ وَمَآ ءَامَنَ مَعَهُۥٓ إِلَّا قَلِيلٌ","title":"بطاقة حفظ الآية ٤٠","steps":[[26,"♨️ تنور يفور وزوجان من كل نوع يصعدان"]],"sign":"ارفعي يدك كالبخار ثم عدّي اثنين","key":"بداية الطوفان: فار التنور، من كل زوجين اثنين"},
+{"n":41,"t":"وَقَالَ ٱرْكَبُوا۟ فِيهَا بِسْمِ ٱللَّهِ مَجْر۪ىٰهَا وَمُرْسَىٰهَآ ۚ إِنَّ رَبِّى لَغَفُورٌ رَّحِيمٌ","h":"نصف الحزب ٢٣","title":"بطاقة حفظ الآية ٤١","steps":[[11,"⚓ سفينة تبحر وترسو بسم الله"]],"sign":"حركي يدك للأمام ثم أوقفيها","key":"مجراها ومرساها: الإبحار والرسو"},
+{"n":42,"t":"وَهِىَ تَجْرِى بِهِمْ فِى مَوْجٍ كَٱلْجِبَالِ وَنَادَىٰ نُوحٌ ٱبْنَهُۥ وَكَانَ فِى مَعْزِلٍ يَـٰبُنَىَّ ٱرْكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلْكَـٰفِرِينَ","title":"بطاقة حفظ الآية ٤٢","steps":[[19,"🌊 موج كالجبال وابن بعيد"]],"sign":"ارفعي يديك كالموج","key":"أمر ونهي: اركب معنا، ولا تكن مع الكافرين"},
+{"n":43,"t":"قَالَ سَـَٔاوِىٓ إِلَىٰ جَبَلٍ يَعْصِمُنِى مِنَ ٱلْمَآءِ ۚ قَالَ لَا عَاصِمَ ٱلْيَوْمَ مِنْ أَمْرِ ٱللَّهِ إِلَّا مَن رَّحِمَ ۚ وَحَالَ بَيْنَهُمَا ٱلْمَوْجُ فَكَانَ مِنَ ٱلْمُغْرَقِينَ","title":"بطاقة حفظ الآية ٤٣","steps":[[23,"⛰️ جبل لا يحمي من الماء"]],"sign":"ارسمي جبلا بيديك ثم اهدميه","key":"لا عاصم اليوم من أمر الله إلا من رحم"},
+{"n":44,"t":"وَقِيلَ يَـٰٓأَرْضُ ٱبْلَعِى مَآءَكِ وَيَـٰسَمَآءُ أَقْلِعِى وَغِيضَ ٱلْمَآءُ وَقُضِىَ ٱلْأَمْرُ وَٱسْتَوَتْ عَلَى ٱلْجُودِىِّ ۖ وَقِيلَ بُعْدًا لِّلْقَوْمِ ٱلظَّـٰلِمِينَ","title":"بطاقة حفظ الآية ٤٤","steps":[[17,"🌤️ الأرض تبتلع الماء والسماء تقلع والسفينة تستقر على الجبل"]],"sign":"اخفضي يدك للأرض ثم ارفعيها للسماء ثم اسكني","key":"أمران للأرض والسماء، ثم غيض الماء وقضي الأمر واستوت"},
+{"n":45,"t":"وَنَادَىٰ نُوحٌ رَّبَّهُۥ فَقَالَ رَبِّ إِنَّ ٱبْنِى مِنْ أَهْلِى وَإِنَّ وَعْدَكَ ٱلْحَقُّ وَأَنتَ أَحْكَمُ ٱلْحَـٰكِمِينَ","title":"بطاقة حفظ الآية ٤٥","steps":[[15,"🤲 نداء بعد الطوفان: إن ابني من أهلي"]],"sign":"ارفعي كفيك للدعاء","key":"ونادى نوح ابنه (٤٢) ثم ونادى نوح ربه (٤٥)"},
+{"n":46,"t":"قَالَ يَـٰنُوحُ إِنَّهُۥ لَيْسَ مِنْ أَهْلِكَ ۖ إِنَّهُۥ عَمَلٌ غَيْرُ صَـٰلِحٍ ۖ فَلَا تَسْـَٔلْنِ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۖ إِنِّىٓ أَعِظُكَ أَن تَكُونَ مِنَ ٱلْجَـٰهِلِينَ","title":"بطاقة حفظ الآية ٤٦","steps":[[23,"🛑 حدّ يُقال بوضوح: ليس من أهلك"]],"sign":"ارفعي كفا للمنع","key":"ليس من أهلك: إنه عمل غير صالح، فلا تسألن ما ليس لك به علم"},
+{"n":47,"t":"قَالَ رَبِّ إِنِّىٓ أَعُوذُ بِكَ أَنْ أَسْـَٔلَكَ مَا لَيْسَ لِى بِهِۦ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِى وَتَرْحَمْنِىٓ أَكُن مِّنَ ٱلْخَـٰسِرِينَ","title":"بطاقة حفظ الآية ٤٧","steps":[[19,"💭 سؤال أُغلق: لا أسأل ما ليس لي به علم"]],"sign":"ضعي إصبعك على فمك","key":"يردّ على «ما ليس لك به علم» في الآية ٤٦"},
+{"n":48,"t":"قِيلَ يَـٰنُوحُ ٱهْبِطْ بِسَلَـٰمٍ مِّنَّا وَبَرَكَـٰتٍ عَلَيْكَ وَعَلَىٰٓ أُمَمٍ مِّمَّن مَّعَكَ ۚ وَأُمَمٌ سَنُمَتِّعُهُمْ ثُمَّ يَمَسُّهُم مِّنَّا عَذَابٌ أَلِيمٌ","title":"بطاقة حفظ الآية ٤٨","steps":[[18,"🕊️ حمامة سلام تنزل مع النازلين وبركات عليهم"]],"sign":"انزلي بيديك ببطء كالنزول","key":"اهبط بسلام وبركات، ثم أمم سنمتعهم ثم يمسهم عذاب أليم"},
+{"n":49,"t":"تِلْكَ مِنْ أَنۢبَآءِ ٱلْغَيْبِ نُوحِيهَآ إِلَيْكَ ۖ مَا كُنتَ تَعْلَمُهَآ أَنتَ وَلَا قَوْمُكَ مِن قَبْلِ هَـٰذَا ۖ فَٱصْبِرْ ۖ إِنَّ ٱلْعَـٰقِبَةَ لِلْمُتَّقِينَ","title":"بطاقة حفظ الآية ٤٩","steps":[[19,"🗞️ أنباء من الغيب تصل إلى الرسول"]],"sign":"افتحي كفا كمن يتلقى رسالة","key":"خاتمة قصة نوح: فاصبر إن العاقبة للمتقين"},
+{"n":50,"t":"وَإِلَىٰ عَادٍ أَخَاهُمْ هُودًا ۚ قَالَ يَـٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَـٰهٍ غَيْرُهُۥٓ ۖ إِنْ أَنتُمْ إِلَّا مُفْتَرُونَ","title":"بطاقة حفظ الآية ٥٠","steps":[[17,"🌪️ قوم عاد ورجل منهم يدعوهم"]],"sign":"حركي يدك دائريا","key":"بداية قصة هود: اعبدوا الله ما لكم من إله غيره"},
+{"n":51,"t":"يَـٰقَوْمِ لَآ أَسْـَٔلُكُمْ عَلَيْهِ أَجْرًا ۖ إِنْ أَجْرِىَ إِلَّا عَلَى ٱلَّذِى فَطَرَنِىٓ ۚ أَفَلَا تَعْقِلُونَ","title":"بطاقة حفظ الآية ٥١","steps":[[13,"🆓 لافتة: بلا أجر"]],"sign":"افتحي كفيك فارغتين","key":"لا أسألكم عليه أجرا، وفي الآية ٢٩ قال نوح: مالا"},
+{"n":52,"t":"وَيَـٰقَوْمِ ٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ يُرْسِلِ ٱلسَّمَآءَ عَلَيْكُم مِّدْرَارًا وَيَزِدْكُمْ قُوَّةً إِلَىٰ قُوَّتِكُمْ وَلَا تَتَوَلَّوْا۟ مُجْرِمِينَ","title":"بطاقة حفظ الآية ٥٢","steps":[[17,"🌧️ سماء تمطر مدرارا وقوة تزيد"]],"sign":"حركي أصابعك نازلة كالمطر ثم ارفعي قبضتك","key":"استغفروا ثم توبوا كما في الآية ٣، وثمرتهما: مطر مدرار وزيادة قوة"},
+{"n":53,"t":"قَالُوا۟ يَـٰهُودُ مَا جِئْتَنَا بِبَيِّنَةٍ وَمَا نَحْنُ بِتَارِكِىٓ ءَالِهَتِنَا عَن قَوْلِكَ وَمَا نَحْنُ لَكَ بِمُؤْمِنِينَ","title":"بطاقة حفظ الآية ٥٣","steps":[[15,"🗿 أصنام يتمسكون بها بقوة"]],"sign":"اقبضي كفك تمسك شيئا","key":"ثلاث نفيات: ما جئتنا ببينة، ما نحن بتاركي آلهتنا، ما نحن لك بمؤمنين"},
+{"n":54,"t":"إِن نَّقُولُ إِلَّا ٱعْتَرَىٰكَ بَعْضُ ءَالِهَتِنَا بِسُوٓءٍ ۗ قَالَ إِنِّىٓ أُشْهِدُ ٱللَّهَ وَٱشْهَدُوٓا۟ أَنِّى بَرِىٓءٌ مِّمَّا تُشْرِكُونَ","title":"بطاقة حفظ الآية ٥٤","steps":[[16,"🤕 يزعمون أن بعض آلهتهم أصابه بسوء"]],"sign":"ضعي يدك على رأسك","key":"أُشهد الله واشهدوا أني بريء"},
+{"n":55,"t":"مِن دُونِهِۦ ۖ فَكِيدُونِى جَمِيعًا ثُمَّ لَا تُنظِرُونِ","title":"بطاقة حفظ الآية ٥٥","steps":[[7,"⚡ تحدٍّ مفتوح: كيدوني جميعا"]],"sign":"ارفعي قبضتك للأمام","key":"تكملة الآية ٥٤، وفيها تحدٍّ: فكيدوني جميعا ثم لا تنظرون"},
+{"n":56,"t":"إِنِّى تَوَكَّلْتُ عَلَى ٱللَّهِ رَبِّى وَرَبِّكُم ۚ مَّا مِن دَآبَّةٍ إِلَّا هُوَ ءَاخِذٌۢ بِنَاصِيَتِهَآ ۚ إِنَّ رَبِّى عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ","title":"بطاقة حفظ الآية ٥٦","steps":[[18,"🧵 يد تمسك بناصية كل دابة على صراط مستقيم"]],"sign":"أمسكي بيدك في الهواء ثم ارسمي خطا مستقيما","key":"التوكل أولا، ثم: ما من دابة إلا هو آخذ بناصيتها"},
+{"n":57,"t":"فَإِن تَوَلَّوْا۟ فَقَدْ أَبْلَغْتُكُم مَّآ أُرْسِلْتُ بِهِۦٓ إِلَيْكُمْ ۚ وَيَسْتَخْلِفُ رَبِّى قَوْمًا غَيْرَكُمْ وَلَا تَضُرُّونَهُۥ شَيْـًٔا ۚ إِنَّ رَبِّى عَلَىٰ كُلِّ شَىْءٍ حَفِيظٌ","title":"بطاقة حفظ الآية ٥٧","steps":[[21,"📬 رسالة سُلِّمت، وقوم غيركم يخلفكم"]],"sign":"سلّمي ورقة متخيلة ثم أشيري لجانب آخر","key":"أبلغتكم، ويستخلف قوما غيركم، لا تضرونه شيئا، حفيظ"},
+{"n":58,"t":"وَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا هُودًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا وَنَجَّيْنَـٰهُم مِّنْ عَذَابٍ غَلِيظٍ","title":"بطاقة حفظ الآية ٥٨","steps":[[14,"🛟 طوق نجاة يُلقى برحمة"]],"sign":"ارفعي ذراعيك كمن يُنقَذ","key":"«ولما جاء أمرنا نجينا» تتكرر مع صالح (٦٦) وشعيب (٩٤)"},
+{"n":59,"t":"وَتِلْكَ عَادٌ ۖ جَحَدُوا۟ بِـَٔايَـٰتِ رَبِّهِمْ وَعَصَوْا۟ رُسُلَهُۥ وَٱتَّبَعُوٓا۟ أَمْرَ كُلِّ جَبَّارٍ عَنِيدٍ","title":"بطاقة حفظ الآية ٥٩","steps":[[12,"🚪 ثلاثة أبواب مغلقة: جحدوا وعصوا واتبعوا جبارا"]],"sign":"عدّي ثلاثة أصابع ثم اقبضيها","key":"ثلاث ذنوب لعاد: جحدوا بآيات ربهم، عصوا رسله، اتبعوا أمر كل جبار عنيد"},
+{"n":60,"t":"وَأُتْبِعُوا۟ فِى هَـٰذِهِ ٱلدُّنْيَا لَعْنَةً وَيَوْمَ ٱلْقِيَـٰمَةِ ۗ أَلَآ إِنَّ عَادًا كَفَرُوا۟ رَبَّهُمْ ۗ أَلَا بُعْدًا لِّعَادٍ قَوْمِ هُودٍ","title":"بطاقة حفظ الآية ٦٠","steps":[[17,"🔗 لعنة تلاحقهم في الدنيا والآخرة"]],"sign":"حركي يدك خلفك كمن يُلاحَق","key":"«وأتبعوا ... لعنة ويوم القيامة» تتكرر في الآية ٩٩"},
+{"n":61,"t":"وَإِلَىٰ ثَمُودَ أَخَاهُمْ صَـٰلِحًا ۚ قَالَ يَـٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَـٰهٍ غَيْرُهُۥ ۖ هُوَ أَنشَأَكُم مِّنَ ٱلْأَرْضِ وَٱسْتَعْمَرَكُمْ فِيهَا فَٱسْتَغْفِرُوهُ ثُمَّ تُوبُوٓا۟ إِلَيْهِ ۚ إِنَّ رَبِّى قَرِيبٌ مُّجِيبٌ","h":"ثلاثة أرباع الحزب ٢٣","title":"بطاقة حفظ الآية ٦١","steps":[[27,"🏔️ أرض يُعمَّر فيها وربّ قريب يجيب"]],"sign":"ضعي كفك على الأرض ثم ارفعيها","key":"بداية قصة صالح بصيغة هود نفسها: اعبدوا الله ما لكم من إله غيره"},
+{"n":62,"t":"قَالُوا۟ يَـٰصَـٰلِحُ قَدْ كُنتَ فِينَا مَرْجُوًّا قَبْلَ هَـٰذَآ ۖ أَتَنْهَىٰنَآ أَن نَّعْبُدَ مَا يَعْبُدُ ءَابَآؤُنَا وَإِنَّنَا لَفِى شَكٍّ مِّمَّا تَدْعُونَآ إِلَيْهِ مُرِيبٍ","title":"بطاقة حفظ الآية ٦٢","steps":[[21,"😕 قوم كانوا يرجونه ثم يقولون: أتنهانا؟"]],"sign":"افتحي كفيك كمن يشك","key":"كنت فينا مرجوا قبل هذا، وإننا لفي شك مريب"},
+{"n":63,"t":"قَالَ يَـٰقَوْمِ أَرَءَيْتُمْ إِن كُنتُ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّى وَءَاتَىٰنِى مِنْهُ رَحْمَةً فَمَن يَنصُرُنِى مِنَ ٱللَّهِ إِنْ عَصَيْتُهُۥ ۖ فَمَا تَزِيدُونَنِى غَيْرَ تَخْسِيرٍ","title":"بطاقة حفظ الآية ٦٣","steps":[[22,"🔍 بينة ورحمة، ومن ينصرني من الله؟"]],"sign":"ارفعي كفا كأنك تفحصين شيئا","key":"«أرأيتم إن كنت على بينة من ربي» تتكرر في ٢٨ و٦٣ و٨٨"},
+{"n":64,"t":"وَيَـٰقَوْمِ هَـٰذِهِۦ نَاقَةُ ٱللَّهِ لَكُمْ ءَايَةً فَذَرُوهَا تَأْكُلْ فِىٓ أَرْضِ ٱللَّهِ وَلَا تَمَسُّوهَا بِسُوٓءٍ فَيَأْخُذَكُمْ عَذَابٌ قَرِيبٌ","title":"بطاقة حفظ الآية ٦٤","steps":[[17,"🐪 ناقة تأكل بسلام في أرض الله"]],"sign":"مدي ذراعك كعنق ناقة ثم اخفضيها","key":"أمر ونهي: ذروها تأكل، ولا تمسوها بسوء"},
+{"n":65,"t":"فَعَقَرُوهَا فَقَالَ تَمَتَّعُوا۟ فِى دَارِكُمْ ثَلَـٰثَةَ أَيَّامٍ ۖ ذَٰلِكَ وَعْدٌ غَيْرُ مَكْذُوبٍ","title":"بطاقة حفظ الآية ٦٥","steps":[[11,"3️⃣ ثلاثة أيام تُعدّ ثم يأتي الوعد"]],"sign":"ارفعي ثلاثة أصابع","key":"ثلاثة أيام، ووعد غير مكذوب"},
+{"n":66,"t":"فَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا صَـٰلِحًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا وَمِنْ خِزْىِ يَوْمِئِذٍ ۗ إِنَّ رَبَّكَ هُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ","title":"بطاقة حفظ الآية ٦٦","steps":[[18,"✅ مجموعة صغيرة تنجو برحمة"]],"sign":"ضمي كفيك كالحماية","key":"«نجينا» مع صالح هنا، ومع هود في ٥٨، ومع شعيب في ٩٤"},
+{"n":67,"t":"وَأَخَذَ ٱلَّذِينَ ظَلَمُوا۟ ٱلصَّيْحَةُ فَأَصْبَحُوا۟ فِى دِيَـٰرِهِمْ جَـٰثِمِينَ","title":"بطاقة حفظ الآية ٦٧","steps":[[8,"💥 صيحة عظيمة ثم بيوت ساكنة"]],"sign":"افتحي كفيك فجأة ثم اسكني","key":"«وأخذ» بلا تاء هنا، وفي ٩٤ «وأخذت» بالتاء"},
+{"n":68,"t":"كَأَن لَّمْ يَغْنَوْا۟ فِيهَآ ۗ أَلَآ إِنَّ ثَمُودَا۟ كَفَرُوا۟ رَبَّهُمْ ۗ أَلَا بُعْدًا لِّثَمُودَ","title":"بطاقة حفظ الآية ٦٨","steps":[[12,"🏚️ ديار فارغة كأن لم يسكنها أحد"]],"sign":"افتحي كفيك فارغتين","key":"تشبه الآية ٦٠ مع عاد: ألا إن عادا كفروا ربهم ألا بعدا لعاد"},
+{"n":69,"t":"وَلَقَدْ جَآءَتْ رُسُلُنَآ إِبْرَٰهِيمَ بِٱلْبُشْرَىٰ قَالُوا۟ سَلَـٰمًا ۖ قَالَ سَلَـٰمٌ ۖ فَمَا لَبِثَ أَن جَآءَ بِعِجْلٍ حَنِيذٍ","title":"بطاقة حفظ الآية ٦٩","steps":[[15,"🍖 سلام ثم عجل مشوي على مائدة الضيافة"]],"sign":"ارفعي كفا بالسلام ثم قدمي طبقا متخيلا","key":"بداية قصة إبراهيم: سلاما، سلام"},
+{"n":70,"t":"فَلَمَّا رَءَآ أَيْدِيَهُمْ لَا تَصِلُ إِلَيْهِ نَكِرَهُمْ وَأَوْجَسَ مِنْهُمْ خِيفَةً ۚ قَالُوا۟ لَا تَخَفْ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمِ لُوطٍ","title":"بطاقة حفظ الآية ٧٠","steps":[[18,"😨 أيد لا تصل إلى الطعام فيدخل الخوف"]],"sign":"اخفضي كفيك وارتعدي قليلا","key":"لا تخف: بشارة طمأنة، ثم خبر قوم لوط"},
+{"n":71,"t":"وَٱمْرَأَتُهُۥ قَآئِمَةٌ فَضَحِكَتْ فَبَشَّرْنَـٰهَا بِإِسْحَـٰقَ وَمِن وَرَآءِ إِسْحَـٰقَ يَعْقُوبَ","title":"بطاقة حفظ الآية ٧١","steps":[[9,"😊 ضحكة تعقبها بشرى باسمين"]],"sign":"ارفعي إصبعين للاسمين","key":"بشارة باسمين: إسحاق ويعقوب"},
+{"n":72,"t":"قَالَتْ يَـٰوَيْلَتَىٰٓ ءَأَلِدُ وَأَنَا۠ عَجُوزٌ وَهَـٰذَا بَعْلِى شَيْخًا ۖ إِنَّ هَـٰذَا لَشَىْءٌ عَجِيبٌ","title":"بطاقة حفظ الآية ٧٢","steps":[[12,"😲 دهشة من الولادة في الكِبَر"]],"sign":"ضعي يدك على خدك بدهشة","key":"دهشتان: عجوز، وزوجي شيخ"},
+{"n":73,"t":"قَالُوٓا۟ أَتَعْجَبِينَ مِنْ أَمْرِ ٱللَّهِ ۖ رَحْمَتُ ٱللَّهِ وَبَرَكَـٰتُهُۥ عَلَيْكُمْ أَهْلَ ٱلْبَيْتِ ۚ إِنَّهُۥ حَمِيدٌ مَّجِيدٌ","title":"بطاقة حفظ الآية ٧٣","steps":[[14,"🏡 رحمة وبركات على أهل البيت"]],"sign":"ارسمي سقف بيت بيديك","key":"ينتهي بصفتين: حميد مجيد"},
+{"n":74,"t":"فَلَمَّا ذَهَبَ عَنْ إِبْرَٰهِيمَ ٱلرَّوْعُ وَجَآءَتْهُ ٱلْبُشْرَىٰ يُجَـٰدِلُنَا فِى قَوْمِ لُوطٍ","title":"بطاقة حفظ الآية ٧٤","steps":[[11,"🔔 خوف يذهب وبشرى تأتي ثم يجادل"]],"sign":"اخفضي كتفيك ثم ارفعي كفا","key":"ذهب الروع، وجاءت البشرى، ثم يجادلنا"},
+{"n":75,"t":"إِنَّ إِبْرَٰهِيمَ لَحَلِيمٌ أَوَّٰهٌ مُّنِيبٌ","title":"بطاقة حفظ الآية ٧٥","steps":[[5,"💚 قلب حليم أواه منيب"]],"sign":"ضعي يدك على صدرك ثلاث مرات","key":"ثلاث صفات لإبراهيم: حليم، أواه، منيب"},
+{"n":76,"t":"يَـٰٓإِبْرَٰهِيمُ أَعْرِضْ عَنْ هَـٰذَآ ۖ إِنَّهُۥ قَدْ جَآءَ أَمْرُ رَبِّكَ ۖ وَإِنَّهُمْ ءَاتِيهِمْ عَذَابٌ غَيْرُ مَرْدُودٍ","title":"بطاقة حفظ الآية ٧٦","steps":[[14,"⛔ أمر نافذ لا يُردّ"]],"sign":"ارفعي كفا ثم اقبضيها","key":"أعرض، جاء أمر ربك، عذاب غير مردود"},
+{"n":77,"t":"وَلَمَّا جَآءَتْ رُسُلُنَا لُوطًا سِىٓءَ بِهِمْ وَضَاقَ بِهِمْ ذَرْعًا وَقَالَ هَـٰذَا يَوْمٌ عَصِيبٌ","title":"بطاقة حفظ الآية ٧٧","steps":[[13,"😰 ضيق ذراع ويوم عصيب"]],"sign":"ضيّقي ذراعيك على صدرك","key":"بداية قصة لوط: سيء بهم وضاق بهم ذرعا"},
+{"n":78,"t":"وَجَآءَهُۥ قَوْمُهُۥ يُهْرَعُونَ إِلَيْهِ وَمِن قَبْلُ كَانُوا۟ يَعْمَلُونَ ٱلسَّيِّـَٔاتِ ۚ قَالَ يَـٰقَوْمِ هَـٰٓؤُلَآءِ بَنَاتِى هُنَّ أَطْهَرُ لَكُمْ ۖ فَٱتَّقُوا۟ ٱللَّهَ وَلَا تُخْزُونِ فِى ضَيْفِىٓ ۖ أَلَيْسَ مِنكُمْ رَجُلٌ رَّشِيدٌ","title":"بطاقة حفظ الآية ٧٨","steps":[[26,"🏃 جماعة تُهرع إلى الباب والمضيف يحمي ضيفه"]],"sign":"ضعي ذراعيك أمامك كحاجز","key":"اتقوا الله ولا تخزون في ضيفي، ثم سؤال: أليس منكم رجل رشيد؟"},
+{"n":79,"t":"قَالُوا۟ لَقَدْ عَلِمْتَ مَا لَنَا فِى بَنَاتِكَ مِنْ حَقٍّ وَإِنَّكَ لَتَعْلَمُ مَا نُرِيدُ","title":"بطاقة حفظ الآية ٧٩","steps":[[13,"❌ نفي صريح مع علم بما يريدون"]],"sign":"حركي سبابتك بالنفي","key":"لقد علمت... وإنك لتعلم"},
+{"n":80,"t":"قَالَ لَوْ أَنَّ لِى بِكُمْ قُوَّةً أَوْ ءَاوِىٓ إِلَىٰ رُكْنٍ شَدِيدٍ","title":"بطاقة حفظ الآية ٨٠","steps":[[11,"🧱 ركن شديد يُلجأ إليه"]],"sign":"ضعي كفيك كجدار","key":"لو أن لي بكم قوة أو آوي إلى ركن شديد"},
+{"n":81,"t":"قَالُوا۟ يَـٰلُوطُ إِنَّا رُسُلُ رَبِّكَ لَن يَصِلُوٓا۟ إِلَيْكَ ۖ فَأَسْرِ بِأَهْلِكَ بِقِطْعٍ مِّنَ ٱلَّيْلِ وَلَا يَلْتَفِتْ مِنكُمْ أَحَدٌ إِلَّا ٱمْرَأَتَكَ ۖ إِنَّهُۥ مُصِيبُهَا مَآ أَصَابَهُمْ ۚ إِنَّ مَوْعِدَهُمُ ٱلصُّبْحُ ۚ أَلَيْسَ ٱلصُّبْحُ بِقَرِيبٍ","title":"بطاقة حفظ الآية ٨١","steps":[[29,"🌙 سرى في الليل وصبح قريب"]],"sign":"ارفعي يدك كالهلال ثم افتحيها للصباح","key":"أمر ونهي: فأسر بأهلك، ولا يلتفت منكم أحد"},
+{"n":82,"t":"فَلَمَّا جَآءَ أَمْرُنَا جَعَلْنَا عَـٰلِيَهَا سَافِلَهَا وَأَمْطَرْنَا عَلَيْهَا حِجَارَةً مِّن سِجِّيلٍ مَّنضُودٍ","title":"بطاقة حفظ الآية ٨٢","steps":[[12,"☄️ أرض تنقلب وحجارة تُمطر"]],"sign":"اقلبي كفك ثم حركي أصابعك نازلة","key":"جعلنا عاليها سافلها، وأمطرنا حجارة"},
+{"n":83,"t":"مُّسَوَّمَةً عِندَ رَبِّكَ ۖ وَمَا هِىَ مِنَ ٱلظَّـٰلِمِينَ بِبَعِيدٍ","title":"بطاقة حفظ الآية ٨٣","steps":[[8,"🪨 حجارة معلّمة عند ربك، وليست بعيدة"]],"sign":"ضعي علامة بإصبعك في الهواء","key":"«ببعيد» تتكرر في الآية ٨٩ مع قوم لوط"},
+{"n":84,"t":"وَإِلَىٰ مَدْيَنَ أَخَاهُمْ شُعَيْبًا ۚ قَالَ يَـٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَـٰهٍ غَيْرُهُۥ ۖ وَلَا تَنقُصُوا۟ ٱلْمِكْيَالَ وَٱلْمِيزَانَ ۚ إِنِّىٓ أَرَىٰكُم بِخَيْرٍ وَإِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ مُّحِيطٍ","h":"الحزب ٢٤","title":"بطاقة حفظ الآية ٨٤","steps":[[26,"📏 ميزان ومكيال لا يجوز أن ينقصا"]],"sign":"ارفعي يديك كميزان متوازن","key":"بداية قصة شعيب: التوحيد أولا، ثم العدل في المكيال والميزان"},
+{"n":85,"t":"وَيَـٰقَوْمِ أَوْفُوا۟ ٱلْمِكْيَالَ وَٱلْمِيزَانَ بِٱلْقِسْطِ ۖ وَلَا تَبْخَسُوا۟ ٱلنَّاسَ أَشْيَآءَهُمْ وَلَا تَعْثَوْا۟ فِى ٱلْأَرْضِ مُفْسِدِينَ","title":"بطاقة حفظ الآية ٨٥","steps":[[14,"🛒 سلعة تُوفى بالقسط دون بخس"]],"sign":"ارفعي يديك بالتساوي","key":"أمر ونهيان: أوفوا، ولا تبخسوا، ولا تعثوا"},
+{"n":86,"t":"بَقِيَّتُ ٱللَّهِ خَيْرٌ لَّكُمْ إِن كُنتُم مُّؤْمِنِينَ ۚ وَمَآ أَنَا۠ عَلَيْكُم بِحَفِيظٍ","title":"بطاقة حفظ الآية ٨٦","steps":[[11,"🌾 خير يبقى بعد الأخذ"]],"sign":"ضمي كفيك كمن يحفظ شيئا","key":"بقيت الله خير لكم، وما أنا عليكم بحفيظ"},
+{"n":87,"t":"قَالُوا۟ يَـٰشُعَيْبُ أَصَلَوٰتُكَ تَأْمُرُكَ أَن نَّتْرُكَ مَا يَعْبُدُ ءَابَآؤُنَآ أَوْ أَن نَّفْعَلَ فِىٓ أَمْوَٰلِنَا مَا نَشَـٰٓؤُا۟ ۖ إِنَّكَ لَأَنتَ ٱلْحَلِيمُ ٱلرَّشِيدُ","title":"بطاقة حفظ الآية ٨٧","steps":[[20,"🤨 اعتراضان يُرفعان في وجه الداعي"]],"sign":"ارفعي حاجبا وعدّي إصبعين","key":"اعتراضان: أن نترك ما يعبد آباؤنا، أو أن نفعل في أموالنا ما نشاء"},
+{"n":88,"t":"قَالَ يَـٰقَوْمِ أَرَءَيْتُمْ إِن كُنتُ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّى وَرَزَقَنِى مِنْهُ رِزْقًا حَسَنًا ۚ وَمَآ أُرِيدُ أَنْ أُخَالِفَكُمْ إِلَىٰ مَآ أَنْهَىٰكُمْ عَنْهُ ۚ إِنْ أُرِيدُ إِلَّا ٱلْإِصْلَـٰحَ مَا ٱسْتَطَعْتُ ۚ وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ","title":"بطاقة حفظ الآية ٨٨","steps":[[35,"🔦 مصباح بينة ثم توكل وإنابة"]],"sign":"ارفعي كفا كمصباح ثم ضعيها على صدرك","key":"«أرأيتم إن كنت على بينة» هنا كما في ٢٨ و٦٣، وخاتمتها: عليه توكلت وإليه أنيب"},
+{"n":89,"t":"وَيَـٰقَوْمِ لَا يَجْرِمَنَّكُمْ شِقَاقِىٓ أَن يُصِيبَكُم مِّثْلُ مَآ أَصَابَ قَوْمَ نُوحٍ أَوْ قَوْمَ هُودٍ أَوْ قَوْمَ صَـٰلِحٍ ۚ وَمَا قَوْمُ لُوطٍ مِّنكُم بِبَعِيدٍ","title":"بطاقة حفظ الآية ٨٩","steps":[[22,"👣 ثلاثة أقوام مضت ورابع ليس بعيدا"]],"sign":"عدّي ثلاثة أصابع ثم رابعا","key":"أقوام نوح وهود وصالح، ثم لوط ليس ببعيد"},
+{"n":90,"t":"وَٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ ۚ إِنَّ رَبِّى رَحِيمٌ وَدُودٌ","title":"بطاقة حفظ الآية ٩٠","steps":[[9,"♻️ استغفار ثم توبة تدور في السورة"]],"sign":"عدّي بأصابعك: استغفروا ثم توبوا","key":"«استغفروا ثم توبوا» تتكرر في ٣ و٥٢ و٦١ و٩٠"},
+{"n":91,"t":"قَالُوا۟ يَـٰشُعَيْبُ مَا نَفْقَهُ كَثِيرًا مِّمَّا تَقُولُ وَإِنَّا لَنَرَىٰكَ فِينَا ضَعِيفًا ۖ وَلَوْلَا رَهْطُكَ لَرَجَمْنَـٰكَ ۖ وَمَآ أَنتَ عَلَيْنَا بِعَزِيزٍ","title":"بطاقة حفظ الآية ٩١","steps":[[18,"😤 أربعة اتهامات تُلقى على الداعي"]],"sign":"عدّي أربعة أصابع","key":"أربع عبارات: ما نفقه، ضعيفا، لولا رهطك، ما أنت بعزيز"},
+{"n":92,"t":"قَالَ يَـٰقَوْمِ أَرَهْطِىٓ أَعَزُّ عَلَيْكُم مِّنَ ٱللَّهِ وَٱتَّخَذْتُمُوهُ وَرَآءَكُمْ ظِهْرِيًّا ۖ إِنَّ رَبِّى بِمَا تَعْمَلُونَ مُحِيطٌ","title":"بطاقة حفظ الآية ٩٢","steps":[[15,"🏠 كفّة رهط وكفّة الله، وشيء يُرمى خلف الظهر"]],"sign":"ارمي بيدك خلف ظهرك","key":"سؤال: أرهطي أعز عليكم من الله؟"},
+{"n":93,"t":"وَيَـٰقَوْمِ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إِنِّى عَـٰمِلٌ ۖ سَوْفَ تَعْلَمُونَ مَن يَأْتِيهِ عَذَابٌ يُخْزِيهِ وَمَنْ هُوَ كَـٰذِبٌ ۖ وَٱرْتَقِبُوٓا۟ إِنِّى مَعَكُمْ رَقِيبٌ","title":"بطاقة حفظ الآية ٩٣","steps":[[19,"👀 عامل يعمل ومراقب يرتقب"]],"sign":"ضعي يدك على جبينك كمن يرقب","key":"«اعملوا على مكانتكم» تتكرر في ١٢١ أيضا"},
+{"n":94,"t":"وَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا شُعَيْبًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا وَأَخَذَتِ ٱلَّذِينَ ظَلَمُوا۟ ٱلصَّيْحَةُ فَأَصْبَحُوا۟ فِى دِيَـٰرِهِمْ جَـٰثِمِينَ","title":"بطاقة حفظ الآية ٩٤","steps":[[18,"💫 نجاة برحمة ثم صيحة تأخذ الظالمين"]],"sign":"ضمي كفيك ثم افتحيهما فجأة","key":"«نجينا شعيبا» مثل ٥٨ و٦٦، و«وأخذت» بالتاء مقابل «وأخذ» في ٦٧"},
+{"n":95,"t":"كَأَن لَّمْ يَغْنَوْا۟ فِيهَآ ۗ أَلَا بُعْدًا لِّمَدْيَنَ كَمَا بَعِدَتْ ثَمُودُ","title":"بطاقة حفظ الآية ٩٥","steps":[[10,"🏜️ أرض فارغة بعدت كما بعدت ثمود"]],"sign":"افتحي كفيك وأبعديهما","key":"«ألا بعدا» مع عاد (٦٠) وثمود (٦٨) ثم مدين"},
+{"n":96,"t":"وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِـَٔايَـٰتِنَا وَسُلْطَـٰنٍ مُّبِينٍ","title":"بطاقة حفظ الآية ٩٦","steps":[[6,"📜 آيات وسلطان مبين يحملهما رسول"]],"sign":"افتحي كفا كمن يحمل لفافة","key":"بداية قصة موسى المختصرة"},
+{"n":97,"t":"إِلَىٰ فِرْعَوْنَ وَمَلَإِي۟هِۦ فَٱتَّبَعُوٓا۟ أَمْرَ فِرْعَوْنَ ۖ وَمَآ أَمْرُ فِرْعَوْنَ بِرَشِيدٍ","title":"بطاقة حفظ الآية ٩٧","steps":[[10,"👑 تاج فرعون وأمر لا رشد فيه"]],"sign":"ضعي كفا على رأسك كتاج ثم اخفضيها","key":"«أمر فرعون» مرتان: اتبعوا أمره، وما أمره برشيد"},
+{"n":98,"t":"يَقْدُمُ قَوْمَهُۥ يَوْمَ ٱلْقِيَـٰمَةِ فَأَوْرَدَهُمُ ٱلنَّارَ ۖ وَبِئْسَ ٱلْوِرْدُ ٱلْمَوْرُودُ","title":"بطاقة حفظ الآية ٩٨","steps":[[9,"🚶 قائد يقود قومه إلى مورد هو النار"]],"sign":"سيري بإصبعين كقائد ثم اسكني","key":"«بئس» مرتان في هذه الآية والتي بعدها"},
+{"n":99,"t":"وَأُتْبِعُوا۟ فِى هَـٰذِهِۦ لَعْنَةً وَيَوْمَ ٱلْقِيَـٰمَةِ ۚ بِئْسَ ٱلرِّفْدُ ٱلْمَرْفُودُ","title":"بطاقة حفظ الآية ٩٩","steps":[[9,"⛓️ لعنة تتبعهم وعطاء سيئ"]],"sign":"اضربي بكفك خلف كتفك","key":"تشبه الآية ٦٠ في «وأتبعوا في هذه الدنيا لعنة»"},
+{"n":100,"t":"ذَٰلِكَ مِنْ أَنۢبَآءِ ٱلْقُرَىٰ نَقُصُّهُۥ عَلَيْكَ ۖ مِنْهَا قَآئِمٌ وَحَصِيدٌ","title":"بطاقة حفظ الآية ١٠٠","steps":[[9,"🗺️ قرى بعضها قائم وبعضها حصيد"]],"sign":"افتحي كفا قائمة ثم اطويها","key":"منها قائم وحصيد"},
+{"n":101,"t":"وَمَا ظَلَمْنَـٰهُمْ وَلَـٰكِن ظَلَمُوٓا۟ أَنفُسَهُمْ ۖ فَمَآ أَغْنَتْ عَنْهُمْ ءَالِهَتُهُمُ ٱلَّتِى يَدْعُونَ مِن دُونِ ٱللَّهِ مِن شَىْءٍ لَّمَّا جَآءَ أَمْرُ رَبِّكَ ۖ وَمَا زَادُوهُمْ غَيْرَ تَتْبِيبٍ","title":"بطاقة حفظ الآية ١٠١","steps":[[24,"🙌 آلهة لا تغني، والظلم وقع على أنفسهم"]],"sign":"ضعي يدك على صدرك ثم افتحيها فارغة","key":"ما ظلمناهم ولكن ظلموا أنفسهم"},
+{"n":102,"t":"وَكَذَٰلِكَ أَخْذُ رَبِّكَ إِذَآ أَخَذَ ٱلْقُرَىٰ وَهِىَ ظَـٰلِمَةٌ ۚ إِنَّ أَخْذَهُۥٓ أَلِيمٌ شَدِيدٌ","title":"بطاقة حفظ الآية ١٠٢","steps":[[12,"🔒 أخذ مفاجئ وشديد للقرى الظالمة"]],"sign":"اقبضي قبضتك فجأة","key":"أخذ ربك: أليم شديد"},
+{"n":103,"t":"إِنَّ فِى ذَٰلِكَ لَـَٔايَةً لِّمَنْ خَافَ عَذَابَ ٱلْـَٔاخِرَةِ ۚ ذَٰلِكَ يَوْمٌ مَّجْمُوعٌ لَّهُ ٱلنَّاسُ وَذَٰلِكَ يَوْمٌ مَّشْهُودٌ","title":"بطاقة حفظ الآية ١٠٣","steps":[[16,"👥 يوم يجتمع فيه الناس ويشهدونه"]],"sign":"اجمعي يديك أمامك","key":"يومان: مجموع له الناس، ومشهود"},
+{"n":104,"t":"وَمَا نُؤَخِّرُهُۥٓ إِلَّا لِأَجَلٍ مَّعْدُودٍ","title":"بطاقة حفظ الآية ١٠٤","steps":[[5,"📅 تأخير إلى أجل معدود"]],"sign":"عدّي بأصابعك","key":"«معدود» تشبه «أمة معدودة» في الآية ٨"},
+{"n":105,"t":"يَوْمَ يَأْتِ لَا تَكَلَّمُ نَفْسٌ إِلَّا بِإِذْنِهِۦ ۚ فَمِنْهُمْ شَقِىٌّ وَسَعِيدٌ","title":"بطاقة حفظ الآية ١٠٥","steps":[[10,"🤐 يوم لا تتكلم فيه نفس إلا بإذنه"]],"sign":"ضعي إصبعك على فمك","key":"فمنهم شقي وسعيد"},
+{"n":106,"t":"فَأَمَّا ٱلَّذِينَ شَقُوا۟ فَفِى ٱلنَّارِ لَهُمْ فِيهَا زَفِيرٌ وَشَهِيقٌ","title":"بطاقة حفظ الآية ١٠٦","steps":[[9,"😫 زفير وشهيق في النار"]],"sign":"تنفسي شهيقا ثم زفيرا","key":"زفير وشهيق"},
+{"n":107,"t":"خَـٰلِدِينَ فِيهَا مَا دَامَتِ ٱلسَّمَـٰوَٰتُ وَٱلْأَرْضُ إِلَّا مَا شَآءَ رَبُّكَ ۚ إِنَّ رَبَّكَ فَعَّالٌ لِّمَا يُرِيدُ","title":"بطاقة حفظ الآية ١٠٧","steps":[[15,"🌌 مدة السماوات والأرض إلا ما شاء ربك"]],"sign":"ارفعي يدا للسماء وأخرى للأرض","key":"تتكرر «ما دامت السماوات والأرض إلا ما شاء ربك» في ١٠٨"},
+{"n":108,"t":"وَأَمَّا ٱلَّذِينَ سُعِدُوا۟ فَفِى ٱلْجَنَّةِ خَـٰلِدِينَ فِيهَا مَا دَامَتِ ٱلسَّمَـٰوَٰتُ وَٱلْأَرْضُ إِلَّا مَا شَآءَ رَبُّكَ ۖ عَطَآءً غَيْرَ مَجْذُوذٍ","h":"ربع الحزب ٢٤","title":"بطاقة حفظ الآية ١٠٨","steps":[[18,"🌳 جنة وعطاء غير مقطوع"]],"sign":"افتحي ذراعيك عطاء","key":"عطاء غير مجذوذ، وتقابل الآيتين ١٠٦ و١٠٧"},
+{"n":109,"t":"فَلَا تَكُ فِى مِرْيَةٍ مِّمَّا يَعْبُدُ هَـٰٓؤُلَآءِ ۚ مَا يَعْبُدُونَ إِلَّا كَمَا يَعْبُدُ ءَابَآؤُهُم مِّن قَبْلُ ۚ وَإِنَّا لَمُوَفُّوهُمْ نَصِيبَهُمْ غَيْرَ مَنقُوصٍ","title":"بطاقة حفظ الآية ١٠٩","steps":[[20,"🙅 لا شك: يعبدون كما عبد آباؤهم"]],"sign":"حركي رأسك بالنفي","key":"فلا تك في مرية، ونصيبهم غير منقوص"},
+{"n":110,"t":"وَلَقَدْ ءَاتَيْنَا مُوسَى ٱلْكِتَـٰبَ فَٱخْتُلِفَ فِيهِ ۚ وَلَوْلَا كَلِمَةٌ سَبَقَتْ مِن رَّبِّكَ لَقُضِىَ بَيْنَهُمْ ۚ وَإِنَّهُمْ لَفِى شَكٍّ مِّنْهُ مُرِيبٍ","title":"بطاقة حفظ الآية ١١٠","steps":[[18,"📚 كتاب وقع الاختلاف فيه"]],"sign":"افتحي كفيك كالكتاب ثم باعديهما","key":"ولولا كلمة سبقت من ربك لقضي بينهم"},
+{"n":111,"t":"وَإِنَّ كُلًّا لَّمَّا لَيُوَفِّيَنَّهُمْ رَبُّكَ أَعْمَـٰلَهُمْ ۚ إِنَّهُۥ بِمَا يَعْمَلُونَ خَبِيرٌ","title":"بطاقة حفظ الآية ١١١","steps":[[10,"🧾 كل يوفى عمله"]],"sign":"اكتبي بإصبعك في الهواء","key":"ليوفينهم أعمالهم، إنه بما يعملون خبير"},
+{"n":112,"t":"فَٱسْتَقِمْ كَمَآ أُمِرْتَ وَمَن تَابَ مَعَكَ وَلَا تَطْغَوْا۟ ۚ إِنَّهُۥ بِمَا تَعْمَلُونَ بَصِيرٌ","title":"بطاقة حفظ الآية ١١٢","steps":[[12,"🧍 وقفة مستقيمة بلا ميل ولا طغيان"]],"sign":"قفي منتصبة ثم افردي ذراعيك","key":"أمر ثم نهي: استقم، ولا تطغوا"},
+{"n":113,"t":"وَلَا تَرْكَنُوٓا۟ إِلَى ٱلَّذِينَ ظَلَمُوا۟ فَتَمَسَّكُمُ ٱلنَّارُ وَمَا لَكُم مِّن دُونِ ٱللَّهِ مِنْ أَوْلِيَآءَ ثُمَّ لَا تُنصَرُونَ","title":"بطاقة حفظ الآية ١١٣","steps":[[17,"🚷 ميل نحو الظالمين فتمسّ النار"]],"sign":"أميلي جسمك ثم اعتدلي","key":"نهي، ثم ثلاث نتائج: تمسكم النار، لا أولياء، لا تنصرون"},
+{"n":114,"t":"وَأَقِمِ ٱلصَّلَوٰةَ طَرَفَىِ ٱلنَّهَارِ وَزُلَفًا مِّنَ ٱلَّيْلِ ۚ إِنَّ ٱلْحَسَنَـٰتِ يُذْهِبْنَ ٱلسَّيِّـَٔاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّٰكِرِينَ","title":"بطاقة حفظ الآية ١١٤","steps":[[14,"🌅 طرفا النهار وساعات من الليل"]],"sign":"ارسمي نصف دائرة بيدك","key":"إن الحسنات يذهبن السيئات"},
+{"n":115,"t":"وَٱصْبِرْ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجْرَ ٱلْمُحْسِنِينَ","title":"بطاقة حفظ الآية ١١٥","steps":[[7,"🪴 زرع يُسقى بالصبر ولا يضيع"]],"sign":"اضغطي كفك للأسفل بثبات","key":"واصبر: لا يضيع أجر المحسنين"},
+{"n":116,"t":"فَلَوْلَا كَانَ مِنَ ٱلْقُرُونِ مِن قَبْلِكُمْ أُو۟لُوا۟ بَقِيَّةٍ يَنْهَوْنَ عَنِ ٱلْفَسَادِ فِى ٱلْأَرْضِ إِلَّا قَلِيلًا مِّمَّنْ أَنجَيْنَا مِنْهُمْ ۗ وَٱتَّبَعَ ٱلَّذِينَ ظَلَمُوا۟ مَآ أُتْرِفُوا۟ فِيهِ وَكَانُوا۟ مُجْرِمِينَ","title":"بطاقة حفظ الآية ١١٦","steps":[[26,"🧯 قليل ينهون عن الفساد وكثير غارقون في الترف"]],"sign":"ارفعي كفا للنهي","key":"أولو بقية ينهون عن الفساد إلا قليلا"},
+{"n":117,"t":"وَمَا كَانَ رَبُّكَ لِيُهْلِكَ ٱلْقُرَىٰ بِظُلْمٍ وَأَهْلُهَا مُصْلِحُونَ","title":"بطاقة حفظ الآية ١١٧","steps":[[8,"🏘️ قرى لا تهلك وأهلها مصلحون"]],"sign":"ارسمي بيوتا بيديك","key":"ما كان ربك ليهلك القرى بظلم وأهلها مصلحون"},
+{"n":118,"t":"وَلَوْ شَآءَ رَبُّكَ لَجَعَلَ ٱلنَّاسَ أُمَّةً وَٰحِدَةً ۖ وَلَا يَزَالُونَ مُخْتَلِفِينَ","title":"بطاقة حفظ الآية ١١٨","steps":[[10,"🌈 أمة واحدة لكنهم مختلفون"]],"sign":"اجمعي أصابعك ثم فرقيها","key":"ولو شاء ربك لجعل الناس أمة واحدة"},
+{"n":119,"t":"إِلَّا مَن رَّحِمَ رَبُّكَ ۚ وَلِذَٰلِكَ خَلَقَهُمْ ۗ وَتَمَّتْ كَلِمَةُ رَبِّكَ لَأَمْلَأَنَّ جَهَنَّمَ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ أَجْمَعِينَ","title":"بطاقة حفظ الآية ١١٩","steps":[[15,"🤍 من رحمه ربك، وكلمة تمت"]],"sign":"ضعي كفيك على صدرك","key":"إلا من رحم ربك، وتمت كلمة ربك"},
+{"n":120,"t":"وَكُلًّا نَّقُصُّ عَلَيْكَ مِنْ أَنۢبَآءِ ٱلرُّسُلِ مَا نُثَبِّتُ بِهِۦ فُؤَادَكَ ۚ وَجَآءَكَ فِى هَـٰذِهِ ٱلْحَقُّ وَمَوْعِظَةٌ وَذِكْرَىٰ لِلْمُؤْمِنِينَ","title":"بطاقة حفظ الآية ١٢٠","steps":[[17,"💎 قصص تثبّت القلب"]],"sign":"ضعي يدك على قلبك","key":"ثلاثة في هذه السورة: الحق، وموعظة، وذكرى"},
+{"n":121,"t":"وَقُل لِّلَّذِينَ لَا يُؤْمِنُونَ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إِنَّا عَـٰمِلُونَ","title":"بطاقة حفظ الآية ١٢١","steps":[[9,"💪 اعملوا ونحن عاملون"]],"sign":"اضربي قبضتك على كفك","key":"تشبه الآية ٩٣"},
+{"n":122,"t":"وَٱنتَظِرُوٓا۟ إِنَّا مُنتَظِرُونَ","title":"بطاقة حفظ الآية ١٢٢","steps":[[3,"⌛ انتظار من الجانبين"]],"sign":"اعقدي ذراعيك وانتظري","key":"وانتظروا إنا منتظرون: تقابل الآية ١٢١"},
+{"n":123,"t":"وَلِلَّهِ غَيْبُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضِ وَإِلَيْهِ يُرْجَعُ ٱلْأَمْرُ كُلُّهُۥ فَٱعْبُدْهُ وَتَوَكَّلْ عَلَيْهِ ۚ وَمَا رَبُّكَ بِغَـٰفِلٍ عَمَّا تَعْمَلُونَ","title":"بطاقة حفظ الآية ١٢٣","steps":[[16,"🌟 الأمر كله يرجع إليه، فعبادة وتوكل"]],"sign":"ارفعي يديك للسماء ثم ضعيهما على صدرك","key":"خاتمة السورة: فاعبده وتوكل عليه"}
+]
+</script>
+<!-- Rows: [verse number, [first, last], [single word], ...]. Never retype a verse for a comparison. -->
+<script type="application/json" id="comparisons">
+[
+{"kind":"opening","title":"دعوة التوحيد: هود وصالح وشعيب","rows":[[50,[14,17]],[61,[14,19]],[84,[14,17]]],"note":"في خطاب عاد: @50.14-17. وفي خطاب ثمود يبدأ بيان النشأة: @61.14-19. وفي خطاب مدين يبدأ النهي عن نقص المكيال والميزان: @84.14-17."},
+{"kind":"phrase","title":"الخوف من عذاب يوم","rows":[[3,[25,25]],[26,[11,11]],[84,[26,26]]],"note":"في افتتاح السورة: @3.23-25، وفي خطاب نوح: @26.9-11، وفي خطاب شعيب: @84.24-26."},
+{"kind":"phrase","title":"الاستغفار ثم التوبة","rows":[[3,[7,9]],[52,[7,10]],[61,[24,27]],[90,[6,9]]],"note":"في المطلع يأتي المتاع الحسن: @3.7-9. ومع هود يأتي المطر: @52.7-10. وبعد دعوة صالح: @61.24-27، وبعد دعوة شعيب: @90.6-9."},
+{"kind":"phrase","title":"لا أسألكم عليه: مالًا أم أجرًا؟","rows":[[29,[5,5],[9,10]],[51,[5,5],[9,11]]],"note":"نوح يقول @29.2-5 ثم @29.6-10، وهود يقول @51.2-5 ثم @51.6-11."},
+{"kind":"phrase","title":"اعملوا على مكانتكم","rows":[[93,[5,6]],[121,[8,9]]],"note":"في خطاب شعيب جاء الإفراد: @93.5-6، وقرب ختام السورة جاء الجمع: @121.8-9."}
+]
+</script>
 <script>
-const V=[
-{t:"الٓر ۚ كِتَٰبٌ أُحْكِمَتْ ءَايَٰتُهُۥ ثُمَّ فُصِّلَتْ مِن لَّدُنْ حَكِيمٍ خَبِيرٍ",i:"🧱",m:"بناء محكم الجدران ثم يُقسَّم إلى غرف",g:"ضمي كفيك كالبناء ثم افتحيهما",d:"أحكمت ثم فصلت: الإحكام أولا ثم التفصيل"},
-{t:"أَلَّا تَعْبُدُوٓا۟ إِلَّا ٱللَّهَ ۚ إِنَّنِى لَكُم مِّنْهُ نَذِيرٌ وَبَشِيرٌ",i:"🚦",m:"لافتة طريق واحد، ومعها إنذار وبشارة",g:"ارفعي سبابتك ثم افتحي كفك",d:"نذير وبشير: صفتان للرسول"},
-{t:"وَأَنِ ٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ يُمَتِّعْكُم مَّتَٰعًا حَسَنًا إِلَىٰٓ أَجَلٍ مُّسَمًّى وَيُؤْتِ كُلَّ ذِى فَضْلٍ فَضْلَهُۥ ۖ وَإِن تَوَلَّوْا۟ فَإِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ كَبِيرٍ",i:"🔄",m:"طريق من درجتين: استغفار ثم توبة ثم متاع حسن",g:"عدّي بأصابعك: استغفروا ثم توبوا",d:"ترتيب بـ«ثم»: استغفار ثم توبة، وثمرتهما متاع حسن وفضل لكل ذي فضل"},
-{t:"إِلَى ٱللَّهِ مَرْجِعُكُمْ ۖ وَهُوَ عَلَىٰ كُلِّ شَىْءٍ قَدِيرٌ",i:"🏁",m:"خط نهاية واحد يعود إليه الجميع",g:"ارسمي مسارا بيدك يعود إلى نقطة"},
-{t:"أَلَآ إِنَّهُمْ يَثْنُونَ صُدُورَهُمْ لِيَسْتَخْفُوا۟ مِنْهُ ۚ أَلَا حِينَ يَسْتَغْشُونَ ثِيَابَهُمْ يَعْلَمُ مَا يُسِرُّونَ وَمَا يُعْلِنُونَ ۚ إِنَّهُۥ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",i:"🙈",m:"ناس يطوون صدورهم ويتغطون بثيابهم ليختفوا",g:"غطي صدرك بذراعيك ثم افتحيهما",d:"يعلم ما يسرون وما يعلنون: السر والعلن"},
-{h:"بداية الجزء ١٢ والحزب ٢٣",t:"وَمَا مِن دَآبَّةٍ فِى ٱلْأَرْضِ إِلَّا عَلَى ٱللَّهِ رِزْقُهَا وَيَعْلَمُ مُسْتَقَرَّهَا وَمُسْتَوْدَعَهَا ۚ كُلٌّ فِى كِتَٰبٍ مُّبِينٍ",i:"🐜",m:"نملة صغيرة وكتاب كبير يسجل مستقرها ومستودعها",g:"حركي إصبعين كأنهما أرجل صغيرة",d:"رزقها وعلمه بمستقرها ومستودعها، وكل ذلك في كتاب مبين"},
-{t:"وَهُوَ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ فِى سِتَّةِ أَيَّامٍ وَكَانَ عَرْشُهُۥ عَلَى ٱلْمَآءِ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۗ وَلَئِن قُلْتَ إِنَّكُم مَّبْعُوثُونَ مِنۢ بَعْدِ ٱلْمَوْتِ لَيَقُولَنَّ ٱلَّذِينَ كَفَرُوٓا۟ إِنْ هَٰذَآ إِلَّا سِحْرٌ مُّبِينٌ",i:"🌊",m:"سماء وأرض وماء واسع، والحكمة امتحان للعمل",g:"ارفعي يدا للسماء وأخرى للأرض",d:"ستة أيام، والحكمة: أيكم أحسن عملا"},
-{t:"وَلَئِنْ أَخَّرْنَا عَنْهُمُ ٱلْعَذَابَ إِلَىٰٓ أُمَّةٍ مَّعْدُودَةٍ لَّيَقُولُنَّ مَا يَحْبِسُهُۥٓ ۗ أَلَا يَوْمَ يَأْتِيهِمْ لَيْسَ مَصْرُوفًا عَنْهُمْ وَحَاقَ بِهِم مَّا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ",i:"⏰",m:"ساعة تتأخر والمستهزئون يسألون: ما يحبسه؟",g:"انقري على معصمك كالساعة",d:"الآيات ٨ و٩ و١٠ تبدأ كلها بـ«ولئن»"},
-{t:"وَلَئِنْ أَذَقْنَا ٱلْإِنسَٰنَ مِنَّا رَحْمَةً ثُمَّ نَزَعْنَٰهَا مِنْهُ إِنَّهُۥ لَيَـُٔوسٌ كَفُورٌ",i:"😞",m:"نعمة تُنزع فيجلس الإنسان يائسا",g:"أرخي كتفيك وأنزلي يديك"},
-{t:"وَلَئِنْ أَذَقْنَٰهُ نَعْمَآءَ بَعْدَ ضَرَّآءَ مَسَّتْهُ لَيَقُولَنَّ ذَهَبَ ٱلسَّيِّـَٔاتُ عَنِّىٓ ۚ إِنَّهُۥ لَفَرِحٌ فَخُورٌ",i:"😏",m:"نعمة بعد ضراء فيفرح ويفخر",g:"ارفعي ذقنك وافتحي ذراعيك",d:"يؤوس كفور في ٩ يقابله فرح فخور في ١٠"},
-{t:"إِلَّا ٱلَّذِينَ صَبَرُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ أُو۟لَٰٓئِكَ لَهُم مَّغْفِرَةٌ وَأَجْرٌ كَبِيرٌ",i:"🛡️",m:"درع للصابرين يحميهم من الحالتين",g:"ضعي يدك على صدرك كالدرع",d:"استثناء: صبروا وعملوا الصالحات، ثم مغفرة وأجر كبير"},
-{t:"فَلَعَلَّكَ تَارِكٌۢ بَعْضَ مَا يُوحَىٰٓ إِلَيْكَ وَضَآئِقٌۢ بِهِۦ صَدْرُكَ أَن يَقُولُوا۟ لَوْلَآ أُنزِلَ عَلَيْهِ كَنزٌ أَوْ جَآءَ مَعَهُۥ مَلَكٌ ۚ إِنَّمَآ أَنتَ نَذِيرٌ ۚ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍ وَكِيلٌ",i:"📮",m:"صدر ضائق وصندوق كنز وملك يُطلب",g:"ضعي يدك على صدرك ثم ابسطيها",d:"إنما أنت نذير والله على كل شيء وكيل"},
-{t:"أَمْ يَقُولُونَ ٱفْتَرَىٰهُ ۖ قُلْ فَأْتُوا۟ بِعَشْرِ سُوَرٍ مِّثْلِهِۦ مُفْتَرَيَٰتٍ وَٱدْعُوا۟ مَنِ ٱسْتَطَعْتُم مِّن دُونِ ٱللَّهِ إِن كُنتُمْ صَٰدِقِينَ",i:"🏗️",m:"عشرة أعمدة يُطلب منهم أن يبنوا مثلها",g:"افتحي أصابع يديك العشرة",d:"تحدٍّ: عشر سور مثله، وادعوا من استطعتم"},
-{t:"فَإِلَّمْ يَسْتَجِيبُوا۟ لَكُمْ فَٱعْلَمُوٓا۟ أَنَّمَآ أُنزِلَ بِعِلْمِ ٱللَّهِ وَأَن لَّآ إِلَٰهَ إِلَّا هُوَ ۖ فَهَلْ أَنتُم مُّسْلِمُونَ",i:"🤷",m:"نداء بلا جواب، ثم سؤال: فهل أنتم مسلمون؟",g:"ارفعي كفيك بسؤال",d:"تنتهي بسؤال: فهل أنتم مسلمون؟"},
-{t:"مَن كَانَ يُرِيدُ ٱلْحَيَوٰةَ ٱلدُّنْيَا وَزِينَتَهَا نُوَفِّ إِلَيْهِمْ أَعْمَٰلَهُمْ فِيهَا وَهُمْ فِيهَا لَا يُبْخَسُونَ",i:"💰",m:"محفظة تمتلئ اليوم ثم تفرغ غدا",g:"افركي إصبعيك كمن يعد المال",d:"من أراد الدنيا وزينتها: يوفّى أعماله فيها ولا يُبخس"},
-{t:"أُو۟لَٰٓئِكَ ٱلَّذِينَ لَيْسَ لَهُمْ فِى ٱلْـَٔاخِرَةِ إِلَّا ٱلنَّارُ ۖ وَحَبِطَ مَا صَنَعُوا۟ فِيهَا وَبَٰطِلٌ مَّا كَانُوا۟ يَعْمَلُونَ",i:"🔥",m:"أعمال تتحول إلى رماد",g:"انفخي كفك كأن الرماد يتطاير",d:"حبط ما صنعوا، وباطل ما كانوا يعملون"},
-{t:"أَفَمَن كَانَ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّهِۦ وَيَتْلُوهُ شَاهِدٌ مِّنْهُ وَمِن قَبْلِهِۦ كِتَٰبُ مُوسَىٰٓ إِمَامًا وَرَحْمَةً ۚ أُو۟لَٰٓئِكَ يُؤْمِنُونَ بِهِۦ ۚ وَمَن يَكْفُرْ بِهِۦ مِنَ ٱلْأَحْزَابِ فَٱلنَّارُ مَوْعِدُهُۥ ۚ فَلَا تَكُ فِى مِرْيَةٍ مِّنْهُ ۚ إِنَّهُ ٱلْحَقُّ مِن رَّبِّكَ وَلَٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يُؤْمِنُونَ",i:"🧭",m:"ثلاث علامات على الطريق: بينة وشاهد وكتاب",g:"عدّي ثلاثة أصابع",d:"ثلاث شواهد: بينة من ربه، وشاهد منه، وكتاب موسى إماما ورحمة"},
-{t:"وَمَنْ أَظْلَمُ مِمَّنِ ٱفْتَرَىٰ عَلَى ٱللَّهِ كَذِبًا ۚ أُو۟لَٰٓئِكَ يُعْرَضُونَ عَلَىٰ رَبِّهِمْ وَيَقُولُ ٱلْأَشْهَٰدُ هَٰٓؤُلَآءِ ٱلَّذِينَ كَذَبُوا۟ عَلَىٰ رَبِّهِمْ ۚ أَلَا لَعْنَةُ ٱللَّهِ عَلَى ٱلظَّٰلِمِينَ",i:"⚖️",m:"شهود يشيرون إلى الكاذبين على ربهم",g:"أشيري بسبابتك إلى الأمام",d:"تبدأ بسؤال: ومن أظلم؟ وتنتهي: ألا لعنة الله على الظالمين"},
-{t:"ٱلَّذِينَ يَصُدُّونَ عَن سَبِيلِ ٱللَّهِ وَيَبْغُونَهَا عِوَجًا وَهُم بِٱلْـَٔاخِرَةِ هُمْ كَٰفِرُونَ",i:"🚧",m:"طريق مستقيم يعوّجونه ويصدون الناس عنه",g:"ارسمي خطا مستقيما ثم اثنيه",d:"ثلاث صفات للظالمين: يصدون، يبغونها عوجا، كافرون بالآخرة"},
-{t:"أُو۟لَٰٓئِكَ لَمْ يَكُونُوا۟ مُعْجِزِينَ فِى ٱلْأَرْضِ وَمَا كَانَ لَهُم مِّن دُونِ ٱللَّهِ مِنْ أَوْلِيَآءَ ۘ يُضَٰعَفُ لَهُمُ ٱلْعَذَابُ ۚ مَا كَانُوا۟ يَسْتَطِيعُونَ ٱلسَّمْعَ وَمَا كَانُوا۟ يُبْصِرُونَ",i:"🙉",m:"أذن وعين مغلقتان",g:"غطي أذنيك ثم عينيك",d:"السمع والبصر يعودان في مثل الفريقين في الآية ٢٤"},
-{t:"أُو۟لَٰٓئِكَ ٱلَّذِينَ خَسِرُوٓا۟ أَنفُسَهُمْ وَضَلَّ عَنْهُم مَّا كَانُوا۟ يَفْتَرُونَ",i:"📉",m:"خط بياني يهبط: خسروا أنفسهم",g:"أنزلي يدك إلى الأسفل",d:"خسروا أنفسهم، ثم في ٢٢: هم الأخسرون"},
-{t:"لَا جَرَمَ أَنَّهُمْ فِى ٱلْـَٔاخِرَةِ هُمُ ٱلْأَخْسَرُونَ",i:"⬇️",m:"درج يهبط إلى القاع",g:"ارسمي درجا نازلا بيدك"},
-{t:"إِنَّ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ وَأَخْبَتُوٓا۟ إِلَىٰ رَبِّهِمْ أُو۟لَٰٓئِكَ أَصْحَٰبُ ٱلْجَنَّةِ ۖ هُمْ فِيهَا خَٰلِدُونَ",i:"🌿",m:"قلوب تخشع ثم جنة خضراء",g:"ضعي يدك على صدرك ثم ابسطيها",d:"ثلاث صفات: آمنوا، عملوا الصالحات، أخبتوا"},
-{h:"ربع الحزب ٢٣",t:"مَثَلُ ٱلْفَرِيقَيْنِ كَٱلْأَعْمَىٰ وَٱلْأَصَمِّ وَٱلْبَصِيرِ وَٱلسَّمِيعِ ۚ هَلْ يَسْتَوِيَانِ مَثَلًا ۚ أَفَلَا تَذَكَّرُونَ",i:"👁️",m:"فريقان: أعمى وأصم، وبصير وسميع",g:"غطي عينيك ثم افتحيهما",d:"يقابل الآية ٢٠: السمع والبصر"},
-{t:"وَلَقَدْ أَرْسَلْنَا نُوحًا إِلَىٰ قَوْمِهِۦٓ إِنِّى لَكُمْ نَذِيرٌ مُّبِينٌ",i:"🛶",m:"سفينة صغيرة تبدأ قصتها على الشاطئ",g:"ارفعي كفا كمن ينذر",d:"بداية قصة نوح"},
-{t:"أَن لَّا تَعْبُدُوٓا۟ إِلَّا ٱللَّهَ ۖ إِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ أَلِيمٍ",i:"☝️",m:"نداء واحد: لا تعبدوا إلا الله",g:"ارفعي سبابتك",d:"تشبه الآية ٢، لكنها «أن لا» لا «ألا»، وتنتهي بعذاب يوم أليم"},
-{t:"فَقَالَ ٱلْمَلَأُ ٱلَّذِينَ كَفَرُوا۟ مِن قَوْمِهِۦ مَا نَرَىٰكَ إِلَّا بَشَرًا مِّثْلَنَا وَمَا نَرَىٰكَ ٱتَّبَعَكَ إِلَّا ٱلَّذِينَ هُمْ أَرَاذِلُنَا بَادِىَ ٱلرَّأْىِ وَمَا نَرَىٰ لَكُمْ عَلَيْنَا مِن فَضْلٍۭ بَلْ نَظُنُّكُمْ كَٰذِبِينَ",i:"🙄",m:"قوم يهزون رؤوسهم ويعترضون بثلاث حجج",g:"عدّي ثلاثة أصابع وهزي رأسك بالنفي",d:"اعتراضات الملأ: بشر مثلنا، أراذلنا اتبعوك، لا فضل لكم"},
-{t:"قَالَ يَٰقَوْمِ أَرَءَيْتُمْ إِن كُنتُ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّى وَءَاتَىٰنِى رَحْمَةً مِّنْ عِندِهِۦ فَعُمِّيَتْ عَلَيْكُمْ أَنُلْزِمُكُمُوهَا وَأَنتُمْ لَهَا كَٰرِهُونَ",i:"🧩",m:"باب مفتوح لكنهم لا يرونه",g:"غطي عينيك بيدك",d:"«على بينة من ربي» تشبه الآية ١٧، ثم: فعميت عليكم"},
-{t:"وَيَٰقَوْمِ لَآ أَسْـَٔلُكُمْ عَلَيْهِ مَالًا ۖ إِنْ أَجْرِىَ إِلَّا عَلَى ٱللَّهِ ۚ وَمَآ أَنَا۠ بِطَارِدِ ٱلَّذِينَ ءَامَنُوٓا۟ ۚ إِنَّهُم مُّلَٰقُوا۟ رَبِّهِمْ وَلَٰكِنِّىٓ أَرَىٰكُمْ قَوْمًا تَجْهَلُونَ",i:"🙅",m:"رجل يرفض أي أجر ويحمي المؤمنين",g:"ارفعي كفك رافضة ثم ضعيها على صدرك",d:"لا أسألكم مالا، أجري على الله، وما أنا بطارد الذين آمنوا"},
-{t:"وَيَٰقَوْمِ مَن يَنصُرُنِى مِنَ ٱللَّهِ إِن طَرَدتُّهُمْ ۚ أَفَلَا تَذَكَّرُونَ",i:"🛡️",m:"سؤال مفتوح: من يحميني من الله؟",g:"ارفعي كفيك بسؤال",d:"«أفلا تذكرون» تتكرر هنا وفي الآية ٢٤"},
-{t:"وَلَآ أَقُولُ لَكُمْ عِندِى خَزَآئِنُ ٱللَّهِ وَلَآ أَعْلَمُ ٱلْغَيْبَ وَلَآ أَقُولُ إِنِّى مَلَكٌ وَلَآ أَقُولُ لِلَّذِينَ تَزْدَرِىٓ أَعْيُنُكُمْ لَن يُؤْتِيَهُمُ ٱللَّهُ خَيْرًا ۖ ٱللَّهُ أَعْلَمُ بِمَا فِىٓ أَنفُسِهِمْ إِنِّىٓ إِذًا لَّمِنَ ٱلظَّٰلِمِينَ",i:"🗝️",m:"ثلاثة صناديق فارغة: خزائن وغيب وملك",g:"افتحي كفيك فارغتين ثلاث مرات",d:"ينفي ثلاث دعاوى: خزائن الله، الغيب، أنه ملك"},
-{t:"قَالُوا۟ يَٰنُوحُ قَدْ جَٰدَلْتَنَا فَأَكْثَرْتَ جِدَٰلَنَا فَأْتِنَا بِمَا تَعِدُنَآ إِن كُنتَ مِنَ ٱلصَّٰدِقِينَ",i:"🗣️",m:"جدال طويل يتكرر ثم تحدٍّ",g:"حركي يدك كمن يكرر الكلام",d:"جادلتنا فأكثرت جدالنا"},
-{t:"قَالَ إِنَّمَا يَأْتِيكُم بِهِ ٱللَّهُ إِن شَآءَ وَمَآ أَنتُم بِمُعْجِزِينَ",i:"⏳",m:"الأمر بيد الله إن شاء",g:"ارفعي يدك لأعلى ثم افتحيها"},
-{t:"وَلَا يَنفَعُكُمْ نُصْحِىٓ إِنْ أَرَدتُّ أَنْ أَنصَحَ لَكُمْ إِن كَانَ ٱللَّهُ يُرِيدُ أَن يُغْوِيَكُمْ ۚ هُوَ رَبُّكُمْ وَإِلَيْهِ تُرْجَعُونَ",i:"↩️",m:"سهم يعود إلى الله",g:"ارسمي بيدك سهما راجعا"},
-{t:"أَمْ يَقُولُونَ ٱفْتَرَىٰهُ ۖ قُلْ إِنِ ٱفْتَرَيْتُهُۥ فَعَلَىَّ إِجْرَامِى وَأَنَا۠ بَرِىٓءٌ مِّمَّا تُجْرِمُونَ",i:"📝",m:"اتهام يُردّ: إجرامي علي وأنا بريء",g:"ارفعي كفا للدفاع",d:"«أم يقولون افتراه» تبدأ بها الآية ١٣ أيضا"},
-{t:"وَأُوحِىَ إِلَىٰ نُوحٍ أَنَّهُۥ لَن يُؤْمِنَ مِن قَوْمِكَ إِلَّا مَن قَدْ ءَامَنَ فَلَا تَبْتَئِسْ بِمَا كَانُوا۟ يَفْعَلُونَ",i:"✋",m:"إشارة توقف: لن يؤمن إلا من آمن",g:"ارفعي كفا للتوقف",d:"لن يؤمن إلا من قد آمن، فلا تبتئس"},
-{t:"وَٱصْنَعِ ٱلْفُلْكَ بِأَعْيُنِنَا وَوَحْيِنَا وَلَا تُخَٰطِبْنِى فِى ٱلَّذِينَ ظَلَمُوٓا۟ ۚ إِنَّهُم مُّغْرَقُونَ",i:"🔨",m:"طَرق على الخشب لصناعة سفينة",g:"اضربي قبضتك على كفك كالمطرقة",d:"أمر ونهي: اصنع الفلك، ولا تخاطبني"},
-{t:"وَيَصْنَعُ ٱلْفُلْكَ وَكُلَّمَا مَرَّ عَلَيْهِ مَلَأٌ مِّن قَوْمِهِۦ سَخِرُوا۟ مِنْهُ ۚ قَالَ إِن تَسْخَرُوا۟ مِنَّا فَإِنَّا نَسْخَرُ مِنكُمْ كَمَا تَسْخَرُونَ",i:"🤭",m:"قوم يسخرون وهو يواصل العمل",g:"ضعي يدك على فمك كمن يضحك",d:"تتكرر مادة «سخر» أربع مرات في الآية"},
-{t:"فَسَوْفَ تَعْلَمُونَ مَن يَأْتِيهِ عَذَابٌ يُخْزِيهِ وَيَحِلُّ عَلَيْهِ عَذَابٌ مُّقِيمٌ",i:"⌛",m:"ساعة رملية ثم عذابان",g:"اقلبي كفك كساعة رملية",d:"عذابان: يخزيه، ومقيم"},
-{t:"حَتَّىٰٓ إِذَا جَآءَ أَمْرُنَا وَفَارَ ٱلتَّنُّورُ قُلْنَا ٱحْمِلْ فِيهَا مِن كُلٍّ زَوْجَيْنِ ٱثْنَيْنِ وَأَهْلَكَ إِلَّا مَن سَبَقَ عَلَيْهِ ٱلْقَوْلُ وَمَنْ ءَامَنَ ۚ وَمَآ ءَامَنَ مَعَهُۥٓ إِلَّا قَلِيلٌ",i:"♨️",m:"تنور يفور وزوجان من كل نوع يصعدان",g:"ارفعي يدك كالبخار ثم عدّي اثنين",d:"بداية الطوفان: فار التنور، من كل زوجين اثنين"},
-{h:"نصف الحزب ٢٣",t:"وَقَالَ ٱرْكَبُوا۟ فِيهَا بِسْمِ ٱللَّهِ مَجْرَىٰهَا وَمُرْسَىٰهَآ ۚ إِنَّ رَبِّى لَغَفُورٌ رَّحِيمٌ",i:"⚓",m:"سفينة تبحر وترسو بسم الله",g:"حركي يدك للأمام ثم أوقفيها",d:"مجراها ومرساها: الإبحار والرسو"},
-{t:"وَهِىَ تَجْرِى بِهِمْ فِى مَوْجٍ كَٱلْجِبَالِ وَنَادَىٰ نُوحٌ ٱبْنَهُۥ وَكَانَ فِى مَعْزِلٍ يَٰبُنَىَّ ٱرْكَب مَّعَنَا وَلَا تَكُن مَّعَ ٱلْكَٰفِرِينَ",i:"🌊",m:"موج كالجبال وابن بعيد",g:"ارفعي يديك كالموج",d:"أمر ونهي: اركب معنا، ولا تكن مع الكافرين"},
-{t:"قَالَ سَـَٔاوِىٓ إِلَىٰ جَبَلٍ يَعْصِمُنِى مِنَ ٱلْمَآءِ ۚ قَالَ لَا عَاصِمَ ٱلْيَوْمَ مِنْ أَمْرِ ٱللَّهِ إِلَّا مَن رَّحِمَ ۚ وَحَالَ بَيْنَهُمَا ٱلْمَوْجُ فَكَانَ مِنَ ٱلْمُغْرَقِينَ",i:"⛰️",m:"جبل لا يحمي من الماء",g:"ارسمي جبلا بيديك ثم اهدميه",d:"لا عاصم اليوم من أمر الله إلا من رحم"},
-{t:"وَقِيلَ يَٰٓأَرْضُ ٱبْلَعِى مَآءَكِ وَيَٰسَمَآءُ أَقْلِعِى وَغِيضَ ٱلْمَآءُ وَقُضِىَ ٱلْأَمْرُ وَٱسْتَوَتْ عَلَى ٱلْجُودِىِّ ۖ وَقِيلَ بُعْدًا لِّلْقَوْمِ ٱلظَّٰلِمِينَ",i:"🌤️",m:"الأرض تبتلع الماء والسماء تقلع والسفينة تستقر على الجبل",g:"اخفضي يدك للأرض ثم ارفعيها للسماء ثم اسكني",d:"أمران للأرض والسماء، ثم غيض الماء وقضي الأمر واستوت"},
-{t:"وَنَادَىٰ نُوحٌ رَّبَّهُۥ فَقَالَ رَبِّ إِنَّ ٱبْنِى مِنْ أَهْلِى وَإِنَّ وَعْدَكَ ٱلْحَقُّ وَأَنتَ أَحْكَمُ ٱلْحَٰكِمِينَ",i:"🤲",m:"نداء بعد الطوفان: إن ابني من أهلي",g:"ارفعي كفيك للدعاء",d:"ونادى نوح ابنه (٤٢) ثم ونادى نوح ربه (٤٥)"},
-{t:"قَالَ يَٰنُوحُ إِنَّهُۥ لَيْسَ مِنْ أَهْلِكَ ۖ إِنَّهُۥ عَمَلٌ غَيْرُ صَٰلِحٍ ۖ فَلَا تَسْـَٔلْنِ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۖ إِنِّىٓ أَعِظُكَ أَن تَكُونَ مِنَ ٱلْجَٰهِلِينَ",i:"🛑",m:"حدّ يُقال بوضوح: ليس من أهلك",g:"ارفعي كفا للمنع",d:"ليس من أهلك: إنه عمل غير صالح، فلا تسألن ما ليس لك به علم"},
-{t:"قَالَ رَبِّ إِنِّىٓ أَعُوذُ بِكَ أَنْ أَسْـَٔلَكَ مَا لَيْسَ لِى بِهِۦ عِلْمٌ ۖ وَإِلَّا تَغْفِرْ لِى وَتَرْحَمْنِىٓ أَكُن مِّنَ ٱلْخَٰسِرِينَ",i:"💭",m:"سؤال أُغلق: لا أسأل ما ليس لي به علم",g:"ضعي إصبعك على فمك",d:"يردّ على «ما ليس لك به علم» في الآية ٤٦"},
-{t:"قِيلَ يَٰنُوحُ ٱهْبِطْ بِسَلَٰمٍ مِّنَّا وَبَرَكَٰتٍ عَلَيْكَ وَعَلَىٰٓ أُمَمٍ مِّمَّن مَّعَكَ ۚ وَأُمَمٌ سَنُمَتِّعُهُمْ ثُمَّ يَمَسُّهُم مِّنَّا عَذَابٌ أَلِيمٌ",i:"🕊️",m:"حمامة سلام تنزل مع النازلين وبركات عليهم",g:"انزلي بيديك ببطء كالنزول",d:"اهبط بسلام وبركات، ثم أمم سنمتعهم ثم يمسهم عذاب أليم"},
-{t:"تِلْكَ مِنْ أَنۢبَآءِ ٱلْغَيْبِ نُوحِيهَآ إِلَيْكَ ۖ مَا كُنتَ تَعْلَمُهَآ أَنتَ وَلَا قَوْمُكَ مِن قَبْلِ هَٰذَا ۖ فَٱصْبِرْ ۖ إِنَّ ٱلْعَٰقِبَةَ لِلْمُتَّقِينَ",i:"🗞️",m:"أنباء من الغيب تصل إلى الرسول",g:"افتحي كفا كمن يتلقى رسالة",d:"خاتمة قصة نوح: فاصبر إن العاقبة للمتقين"},
-{t:"وَإِلَىٰ عَادٍ أَخَاهُمْ هُودًا ۚ قَالَ يَٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُۥٓ ۖ إِنْ أَنتُمْ إِلَّا مُفْتَرُونَ",i:"🌪️",m:"قوم عاد ورجل منهم يدعوهم",g:"حركي يدك دائريا",d:"بداية قصة هود: اعبدوا الله ما لكم من إله غيره"},
-{t:"يَٰقَوْمِ لَآ أَسْـَٔلُكُمْ عَلَيْهِ أَجْرًا ۖ إِنْ أَجْرِىَ إِلَّا عَلَى ٱلَّذِى فَطَرَنِىٓ ۚ أَفَلَا تَعْقِلُونَ",i:"🆓",m:"لافتة: بلا أجر",g:"افتحي كفيك فارغتين",d:"لا أسألكم عليه أجرا، وفي الآية ٢٩ قال نوح: مالا"},
-{t:"وَيَٰقَوْمِ ٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ يُرْسِلِ ٱلسَّمَآءَ عَلَيْكُم مِّدْرَارًا وَيَزِدْكُمْ قُوَّةً إِلَىٰ قُوَّتِكُمْ وَلَا تَتَوَلَّوْا۟ مُجْرِمِينَ",i:"🌧️",m:"سماء تمطر مدرارا وقوة تزيد",g:"حركي أصابعك نازلة كالمطر ثم ارفعي قبضتك",d:"استغفروا ثم توبوا كما في الآية ٣، وثمرتهما: مطر مدرار وزيادة قوة"},
-{t:"قَالُوا۟ يَٰهُودُ مَا جِئْتَنَا بِبَيِّنَةٍ وَمَا نَحْنُ بِتَارِكِىٓ ءَالِهَتِنَا عَن قَوْلِكَ وَمَا نَحْنُ لَكَ بِمُؤْمِنِينَ",i:"🗿",m:"أصنام يتمسكون بها بقوة",g:"اقبضي كفك تمسك شيئا",d:"ثلاث نفيات: ما جئتنا ببينة، ما نحن بتاركي آلهتنا، ما نحن لك بمؤمنين"},
-{t:"إِن نَّقُولُ إِلَّا ٱعْتَرَىٰكَ بَعْضُ ءَالِهَتِنَا بِسُوٓءٍ ۗ قَالَ إِنِّىٓ أُشْهِدُ ٱللَّهَ وَٱشْهَدُوٓا۟ أَنِّى بَرِىٓءٌ مِّمَّا تُشْرِكُونَ",i:"🤕",m:"يزعمون أن بعض آلهتهم أصابه بسوء",g:"ضعي يدك على رأسك",d:"أُشهد الله واشهدوا أني بريء"},
-{t:"مِن دُونِهِۦ ۖ فَكِيدُونِى جَمِيعًا ثُمَّ لَا تُنظِرُونِ",i:"⚡",m:"تحدٍّ مفتوح: كيدوني جميعا",g:"ارفعي قبضتك للأمام",d:"تكملة الآية ٥٤، وفيها تحدٍّ: فكيدوني جميعا ثم لا تنظرون"},
-{t:"إِنِّى تَوَكَّلْتُ عَلَى ٱللَّهِ رَبِّى وَرَبِّكُم ۚ مَّا مِن دَآبَّةٍ إِلَّا هُوَ ءَاخِذٌۢ بِنَاصِيَتِهَآ ۚ إِنَّ رَبِّى عَلَىٰ صِرَٰطٍ مُّسْتَقِيمٍ",i:"🧵",m:"يد تمسك بناصية كل دابة على صراط مستقيم",g:"أمسكي بيدك في الهواء ثم ارسمي خطا مستقيما",d:"التوكل أولا، ثم: ما من دابة إلا هو آخذ بناصيتها"},
-{t:"فَإِن تَوَلَّوْا۟ فَقَدْ أَبْلَغْتُكُم مَّآ أُرْسِلْتُ بِهِۦٓ إِلَيْكُمْ ۚ وَيَسْتَخْلِفُ رَبِّى قَوْمًا غَيْرَكُمْ وَلَا تَضُرُّونَهُۥ شَيْـًٔا ۚ إِنَّ رَبِّى عَلَىٰ كُلِّ شَىْءٍ حَفِيظٌ",i:"📬",m:"رسالة سُلِّمت، وقوم غيركم يخلفكم",g:"سلّمي ورقة متخيلة ثم أشيري لجانب آخر",d:"أبلغتكم، ويستخلف قوما غيركم، لا تضرونه شيئا، حفيظ"},
-{t:"وَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا هُودًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا وَنَجَّيْنَٰهُم مِّنْ عَذَابٍ غَلِيظٍ",i:"🛟",m:"طوق نجاة يُلقى برحمة",g:"ارفعي ذراعيك كمن يُنقَذ",d:"«ولما جاء أمرنا نجينا» تتكرر مع صالح (٦٦) وشعيب (٩٤)"},
-{t:"وَتِلْكَ عَادٌ ۖ جَحَدُوا۟ بِـَٔايَٰتِ رَبِّهِمْ وَعَصَوْا۟ رُسُلَهُۥ وَٱتَّبَعُوٓا۟ أَمْرَ كُلِّ جَبَّارٍ عَنِيدٍ",i:"🚪",m:"ثلاثة أبواب مغلقة: جحدوا وعصوا واتبعوا جبارا",g:"عدّي ثلاثة أصابع ثم اقبضيها",d:"ثلاث ذنوب لعاد: جحدوا بآيات ربهم، عصوا رسله، اتبعوا أمر كل جبار عنيد"},
-{t:"وَأُتْبِعُوا۟ فِى هَٰذِهِ ٱلدُّنْيَا لَعْنَةً وَيَوْمَ ٱلْقِيَٰمَةِ ۗ أَلَآ إِنَّ عَادًا كَفَرُوا۟ رَبَّهُمْ ۗ أَلَا بُعْدًا لِّعَادٍ قَوْمِ هُودٍ",i:"🔗",m:"لعنة تلاحقهم في الدنيا والآخرة",g:"حركي يدك خلفك كمن يُلاحَق",d:"«وأتبعوا ... لعنة ويوم القيامة» تتكرر في الآية ٩٩"},
-{h:"ثلاثة أرباع الحزب ٢٣",t:"وَإِلَىٰ ثَمُودَ أَخَاهُمْ صَٰلِحًا ۚ قَالَ يَٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُۥ ۖ هُوَ أَنشَأَكُم مِّنَ ٱلْأَرْضِ وَٱسْتَعْمَرَكُمْ فِيهَا فَٱسْتَغْفِرُوهُ ثُمَّ تُوبُوٓا۟ إِلَيْهِ ۚ إِنَّ رَبِّى قَرِيبٌ مُّجِيبٌ",i:"🏔️",m:"أرض يُعمَّر فيها وربّ قريب يجيب",g:"ضعي كفك على الأرض ثم ارفعيها",d:"بداية قصة صالح بصيغة هود نفسها: اعبدوا الله ما لكم من إله غيره"},
-{t:"قَالُوا۟ يَٰصَٰلِحُ قَدْ كُنتَ فِينَا مَرْجُوًّا قَبْلَ هَٰذَآ ۖ أَتَنْهَىٰنَآ أَن نَّعْبُدَ مَا يَعْبُدُ ءَابَآؤُنَا وَإِنَّنَا لَفِى شَكٍّ مِّمَّا تَدْعُونَآ إِلَيْهِ مُرِيبٍ",i:"😕",m:"قوم كانوا يرجونه ثم يقولون: أتنهانا؟",g:"افتحي كفيك كمن يشك",d:"كنت فينا مرجوا قبل هذا، وإننا لفي شك مريب"},
-{t:"قَالَ يَٰقَوْمِ أَرَءَيْتُمْ إِن كُنتُ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّى وَءَاتَىٰنِى مِنْهُ رَحْمَةً فَمَن يَنصُرُنِى مِنَ ٱللَّهِ إِنْ عَصَيْتُهُۥ ۖ فَمَا تَزِيدُونَنِى غَيْرَ تَخْسِيرٍ",i:"🔍",m:"بينة ورحمة، ومن ينصرني من الله؟",g:"ارفعي كفا كأنك تفحصين شيئا",d:"«أرأيتم إن كنت على بينة من ربي» تتكرر في ٢٨ و٦٣ و٨٨"},
-{t:"وَيَٰقَوْمِ هَٰذِهِۦ نَاقَةُ ٱللَّهِ لَكُمْ ءَايَةً ۖ فَذَرُوهَا تَأْكُلْ فِىٓ أَرْضِ ٱللَّهِ وَلَا تَمَسُّوهَا بِسُوٓءٍ فَيَأْخُذَكُمْ عَذَابٌ قَرِيبٌ",i:"🐪",m:"ناقة تأكل بسلام في أرض الله",g:"مدي ذراعك كعنق ناقة ثم اخفضيها",d:"أمر ونهي: ذروها تأكل، ولا تمسوها بسوء"},
-{t:"فَعَقَرُوهَا فَقَالَ تَمَتَّعُوا۟ فِى دَارِكُمْ ثَلَٰثَةَ أَيَّامٍ ۖ ذَٰلِكَ وَعْدٌ غَيْرُ مَكْذُوبٍ",i:"3️⃣",m:"ثلاثة أيام تُعدّ ثم يأتي الوعد",g:"ارفعي ثلاثة أصابع",d:"ثلاثة أيام، ووعد غير مكذوب"},
-{t:"فَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا صَٰلِحًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا وَمِنْ خِزْىِ يَوْمِئِذٍ ۗ إِنَّ رَبَّكَ هُوَ ٱلْقَوِىُّ ٱلْعَزِيزُ",i:"✅",m:"مجموعة صغيرة تنجو برحمة",g:"ضمي كفيك كالحماية",d:"«نجينا» مع صالح هنا، ومع هود في ٥٨، ومع شعيب في ٩٤"},
-{t:"وَأَخَذَ ٱلَّذِينَ ظَلَمُوا۟ ٱلصَّيْحَةُ فَأَصْبَحُوا۟ فِى دِيَٰرِهِمْ جَٰثِمِينَ",i:"💥",m:"صيحة عظيمة ثم بيوت ساكنة",g:"افتحي كفيك فجأة ثم اسكني",d:"«وأخذ» بلا تاء هنا، وفي ٩٤ «وأخذت» بالتاء"},
-{t:"كَأَن لَّمْ يَغْنَوْا۟ فِيهَآ ۗ أَلَآ إِنَّ ثَمُودَا۟ كَفَرُوا۟ رَبَّهُمْ ۗ أَلَا بُعْدًا لِّثَمُودَ",i:"🏚️",m:"ديار فارغة كأن لم يسكنها أحد",g:"افتحي كفيك فارغتين",d:"تشبه الآية ٦٠ مع عاد: ألا إن عادا كفروا ربهم ألا بعدا لعاد"},
-{t:"وَلَقَدْ جَآءَتْ رُسُلُنَآ إِبْرَٰهِيمَ بِٱلْبُشْرَىٰ قَالُوا۟ سَلَٰمًا ۖ قَالَ سَلَٰمٌ ۖ فَمَا لَبِثَ أَن جَآءَ بِعِجْلٍ حَنِيذٍ",i:"🍖",m:"سلام ثم عجل مشوي على مائدة الضيافة",g:"ارفعي كفا بالسلام ثم قدمي طبقا متخيلا",d:"بداية قصة إبراهيم: سلاما، سلام"},
-{t:"فَلَمَّا رَءَآ أَيْدِيَهُمْ لَا تَصِلُ إِلَيْهِ نَكِرَهُمْ وَأَوْجَسَ مِنْهُمْ خِيفَةً ۚ قَالُوا۟ لَا تَخَفْ إِنَّآ أُرْسِلْنَآ إِلَىٰ قَوْمِ لُوطٍ",i:"😨",m:"أيد لا تصل إلى الطعام فيدخل الخوف",g:"اخفضي كفيك وارتعدي قليلا",d:"لا تخف: بشارة طمأنة، ثم خبر قوم لوط"},
-{t:"وَٱمْرَأَتُهُۥ قَآئِمَةٌ فَضَحِكَتْ فَبَشَّرْنَٰهَا بِإِسْحَٰقَ وَمِن وَرَآءِ إِسْحَٰقَ يَعْقُوبَ",i:"😊",m:"ضحكة تعقبها بشرى باسمين",g:"ارفعي إصبعين للاسمين",d:"بشارة باسمين: إسحاق ويعقوب"},
-{t:"قَالَتْ يَٰوَيْلَتَىٰٓ ءَأَلِدُ وَأَنَا۠ عَجُوزٌ وَهَٰذَا بَعْلِى شَيْخًا ۖ إِنَّ هَٰذَا لَشَىْءٌ عَجِيبٌ",i:"😲",m:"دهشة من الولادة في الكِبَر",g:"ضعي يدك على خدك بدهشة",d:"دهشتان: عجوز، وزوجي شيخ"},
-{t:"قَالُوٓا۟ أَتَعْجَبِينَ مِنْ أَمْرِ ٱللَّهِ ۖ رَحْمَتُ ٱللَّهِ وَبَرَكَٰتُهُۥ عَلَيْكُمْ أَهْلَ ٱلْبَيْتِ ۚ إِنَّهُۥ حَمِيدٌ مَّجِيدٌ",i:"🏡",m:"رحمة وبركات على أهل البيت",g:"ارسمي سقف بيت بيديك",d:"ينتهي بصفتين: حميد مجيد"},
-{t:"فَلَمَّا ذَهَبَ عَنْ إِبْرَٰهِيمَ ٱلرَّوْعُ وَجَآءَتْهُ ٱلْبُشْرَىٰ يُجَٰدِلُنَا فِى قَوْمِ لُوطٍ",i:"🔔",m:"خوف يذهب وبشرى تأتي ثم يجادل",g:"اخفضي كتفيك ثم ارفعي كفا",d:"ذهب الروع، وجاءت البشرى، ثم يجادلنا"},
-{t:"إِنَّ إِبْرَٰهِيمَ لَحَلِيمٌ أَوَّٰهٌ مُّنِيبٌ",i:"💚",m:"قلب حليم أواه منيب",g:"ضعي يدك على صدرك ثلاث مرات",d:"ثلاث صفات لإبراهيم: حليم، أواه، منيب"},
-{t:"يَٰٓإِبْرَٰهِيمُ أَعْرِضْ عَنْ هَٰذَآ ۖ إِنَّهُۥ قَدْ جَآءَ أَمْرُ رَبِّكَ ۖ وَإِنَّهُمْ ءَاتِيهِمْ عَذَابٌ غَيْرُ مَرْدُودٍ",i:"⛔",m:"أمر نافذ لا يُردّ",g:"ارفعي كفا ثم اقبضيها",d:"أعرض، جاء أمر ربك، عذاب غير مردود"},
-{t:"وَلَمَّا جَآءَتْ رُسُلُنَا لُوطًا سِىٓءَ بِهِمْ وَضَاقَ بِهِمْ ذَرْعًا وَقَالَ هَٰذَا يَوْمٌ عَصِيبٌ",i:"😰",m:"ضيق ذراع ويوم عصيب",g:"ضيّقي ذراعيك على صدرك",d:"بداية قصة لوط: سيء بهم وضاق بهم ذرعا"},
-{t:"وَجَآءَهُۥ قَوْمُهُۥ يُهْرَعُونَ إِلَيْهِ وَمِن قَبْلُ كَانُوا۟ يَعْمَلُونَ ٱلسَّيِّـَٔاتِ ۗ قَالَ يَٰقَوْمِ هَٰٓؤُلَآءِ بَنَاتِى هُنَّ أَطْهَرُ لَكُمْ ۖ فَٱتَّقُوا۟ ٱللَّهَ وَلَا تُخْزُونِ فِى ضَيْفِىٓ ۖ أَلَيْسَ مِنكُمْ رَجُلٌ رَّشِيدٌ",i:"🏃",m:"جماعة تُهرع إلى الباب والمضيف يحمي ضيفه",g:"ضعي ذراعيك أمامك كحاجز",d:"اتقوا الله ولا تخزون في ضيفي، ثم سؤال: أليس منكم رجل رشيد؟"},
-{t:"قَالُوا۟ لَقَدْ عَلِمْتَ مَا لَنَا فِى بَنَاتِكَ مِنْ حَقٍّ وَإِنَّكَ لَتَعْلَمُ مَا نُرِيدُ",i:"❌",m:"نفي صريح مع علم بما يريدون",g:"حركي سبابتك بالنفي",d:"لقد علمت... وإنك لتعلم"},
-{t:"قَالَ لَوْ أَنَّ لِى بِكُمْ قُوَّةً أَوْ ءَاوِىٓ إِلَىٰ رُكْنٍ شَدِيدٍ",i:"🧱",m:"ركن شديد يُلجأ إليه",g:"ضعي كفيك كجدار",d:"لو أن لي بكم قوة أو آوي إلى ركن شديد"},
-{t:"قَالُوا۟ يَٰلُوطُ إِنَّا رُسُلُ رَبِّكَ لَن يَصِلُوٓا۟ إِلَيْكَ ۖ فَأَسْرِ بِأَهْلِكَ بِقِطْعٍ مِّنَ ٱلَّيْلِ وَلَا يَلْتَفِتْ مِنكُمْ أَحَدٌ إِلَّا ٱمْرَأَتَكَ ۖ إِنَّهُۥ مُصِيبُهَا مَآ أَصَابَهُمْ ۚ إِنَّ مَوْعِدَهُمُ ٱلصُّبْحُ ۚ أَلَيْسَ ٱلصُّبْحُ بِقَرِيبٍ",i:"🌙",m:"سرى في الليل وصبح قريب",g:"ارفعي يدك كالهلال ثم افتحيها للصباح",d:"أمر ونهي: فأسر بأهلك، ولا يلتفت منكم أحد"},
-{t:"فَلَمَّا جَآءَ أَمْرُنَا جَعَلْنَا عَٰلِيَهَا سَافِلَهَا وَأَمْطَرْنَا عَلَيْهَا حِجَارَةً مِّن سِجِّيلٍ مَّنضُودٍ",i:"☄️",m:"أرض تنقلب وحجارة تُمطر",g:"اقلبي كفك ثم حركي أصابعك نازلة",d:"جعلنا عاليها سافلها، وأمطرنا حجارة"},
-{t:"مُّسَوَّمَةً عِندَ رَبِّكَ ۖ وَمَا هِىَ مِنَ ٱلظَّٰلِمِينَ بِبَعِيدٍ",i:"🪨",m:"حجارة معلّمة عند ربك، وليست بعيدة",g:"ضعي علامة بإصبعك في الهواء",d:"«ببعيد» تتكرر في الآية ٨٩ مع قوم لوط"},
-{h:"الحزب ٢٤",t:"وَإِلَىٰ مَدْيَنَ أَخَاهُمْ شُعَيْبًا ۚ قَالَ يَٰقَوْمِ ٱعْبُدُوا۟ ٱللَّهَ مَا لَكُم مِّنْ إِلَٰهٍ غَيْرُهُۥ ۖ وَلَا تَنقُصُوا۟ ٱلْمِكْيَالَ وَٱلْمِيزَانَ ۚ إِنِّىٓ أَرَىٰكُم بِخَيْرٍ وَإِنِّىٓ أَخَافُ عَلَيْكُمْ عَذَابَ يَوْمٍ مُّحِيطٍ",i:"📏",m:"ميزان ومكيال لا يجوز أن ينقصا",g:"ارفعي يديك كميزان متوازن",d:"بداية قصة شعيب: التوحيد أولا، ثم العدل في المكيال والميزان"},
-{t:"وَيَٰقَوْمِ أَوْفُوا۟ ٱلْمِكْيَالَ وَٱلْمِيزَانَ بِٱلْقِسْطِ ۖ وَلَا تَبْخَسُوا۟ ٱلنَّاسَ أَشْيَآءَهُمْ وَلَا تَعْثَوْا۟ فِى ٱلْأَرْضِ مُفْسِدِينَ",i:"🛒",m:"سلعة تُوفى بالقسط دون بخس",g:"ارفعي يديك بالتساوي",d:"أمر ونهيان: أوفوا، ولا تبخسوا، ولا تعثوا"},
-{t:"بَقِيَّتُ ٱللَّهِ خَيْرٌ لَّكُمْ إِن كُنتُم مُّؤْمِنِينَ ۚ وَمَآ أَنَا۠ عَلَيْكُم بِحَفِيظٍ",i:"🌾",m:"خير يبقى بعد الأخذ",g:"ضمي كفيك كمن يحفظ شيئا",d:"بقيت الله خير لكم، وما أنا عليكم بحفيظ"},
-{t:"قَالُوا۟ يَٰشُعَيْبُ أَصَلَوَٰتُكَ تَأْمُرُكَ أَن نَّتْرُكَ مَا يَعْبُدُ ءَابَآؤُنَآ أَوْ أَن نَّفْعَلَ فِىٓ أَمْوَٰلِنَا مَا نَشَٰٓؤُا۟ ۖ إِنَّكَ لَأَنتَ ٱلْحَلِيمُ ٱلرَّشِيدُ",i:"🤨",m:"اعتراضان يُرفعان في وجه الداعي",g:"ارفعي حاجبا وعدّي إصبعين",d:"اعتراضان: أن نترك ما يعبد آباؤنا، أو أن نفعل في أموالنا ما نشاء"},
-{t:"قَالَ يَٰقَوْمِ أَرَءَيْتُمْ إِن كُنتُ عَلَىٰ بَيِّنَةٍ مِّن رَّبِّى وَرَزَقَنِى مِنْهُ رِزْقًا حَسَنًا ۚ وَمَآ أُرِيدُ أَنْ أُخَالِفَكُمْ إِلَىٰ مَآ أَنْهَىٰكُمْ عَنْهُ ۚ إِنْ أُرِيدُ إِلَّا ٱلْإِصْلَٰحَ مَا ٱسْتَطَعْتُ ۚ وَمَا تَوْفِيقِىٓ إِلَّا بِٱللَّهِ ۚ عَلَيْهِ تَوَكَّلْتُ وَإِلَيْهِ أُنِيبُ",i:"🔦",m:"مصباح بينة ثم توكل وإنابة",g:"ارفعي كفا كمصباح ثم ضعيها على صدرك",d:"«أرأيتم إن كنت على بينة» هنا كما في ٢٨ و٦٣، وخاتمتها: عليه توكلت وإليه أنيب"},
-{t:"وَيَٰقَوْمِ لَا يَجْرِمَنَّكُمْ شِقَاقِىٓ أَن يُصِيبَكُم مِّثْلُ مَآ أَصَابَ قَوْمَ نُوحٍ أَوْ قَوْمَ هُودٍ أَوْ قَوْمَ صَٰلِحٍ ۚ وَمَا قَوْمُ لُوطٍ مِّنكُم بِبَعِيدٍ",i:"👣",m:"ثلاثة أقوام مضت ورابع ليس بعيدا",g:"عدّي ثلاثة أصابع ثم رابعا",d:"أقوام نوح وهود وصالح، ثم لوط ليس ببعيد"},
-{t:"وَٱسْتَغْفِرُوا۟ رَبَّكُمْ ثُمَّ تُوبُوٓا۟ إِلَيْهِ ۚ إِنَّ رَبِّى رَحِيمٌ وَدُودٌ",i:"♻️",m:"استغفار ثم توبة تدور في السورة",g:"عدّي بأصابعك: استغفروا ثم توبوا",d:"«استغفروا ثم توبوا» تتكرر في ٣ و٥٢ و٦١ و٩٠"},
-{t:"قَالُوا۟ يَٰشُعَيْبُ مَا نَفْقَهُ كَثِيرًا مِّمَّا تَقُولُ وَإِنَّا لَنَرَىٰكَ فِينَا ضَعِيفًا ۖ وَلَوْلَا رَهْطُكَ لَرَجَمْنَٰكَ ۖ وَمَآ أَنتَ عَلَيْنَا بِعَزِيزٍ",i:"😤",m:"أربعة اتهامات تُلقى على الداعي",g:"عدّي أربعة أصابع",d:"أربع عبارات: ما نفقه، ضعيفا، لولا رهطك، ما أنت بعزيز"},
-{t:"قَالَ يَٰقَوْمِ أَرَهْطِىٓ أَعَزُّ عَلَيْكُم مِّنَ ٱللَّهِ وَٱتَّخَذْتُمُوهُ وَرَآءَكُمْ ظِهْرِيًّا ۖ إِنَّ رَبِّى بِمَا تَعْمَلُونَ مُحِيطٌ",i:"🏠",m:"كفّة رهط وكفّة الله، وشيء يُرمى خلف الظهر",g:"ارمي بيدك خلف ظهرك",d:"سؤال: أرهطي أعز عليكم من الله؟"},
-{t:"وَيَٰقَوْمِ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إِنِّى عَٰمِلٌ ۖ سَوْفَ تَعْلَمُونَ مَن يَأْتِيهِ عَذَابٌ يُخْزِيهِ وَمَنْ هُوَ كَٰذِبٌ ۖ وَٱرْتَقِبُوٓا۟ إِنِّى مَعَكُمْ رَقِيبٌ",i:"👀",m:"عامل يعمل ومراقب يرتقب",g:"ضعي يدك على جبينك كمن يرقب",d:"«اعملوا على مكانتكم» تتكرر في ١٢١ أيضا"},
-{t:"وَلَمَّا جَآءَ أَمْرُنَا نَجَّيْنَا شُعَيْبًا وَٱلَّذِينَ ءَامَنُوا۟ مَعَهُۥ بِرَحْمَةٍ مِّنَّا وَأَخَذَتِ ٱلَّذِينَ ظَلَمُوا۟ ٱلصَّيْحَةُ فَأَصْبَحُوا۟ فِى دِيَٰرِهِمْ جَٰثِمِينَ",i:"💫",m:"نجاة برحمة ثم صيحة تأخذ الظالمين",g:"ضمي كفيك ثم افتحيهما فجأة",d:"«نجينا شعيبا» مثل ٥٨ و٦٦، و«وأخذت» بالتاء مقابل «وأخذ» في ٦٧"},
-{t:"كَأَن لَّمْ يَغْنَوْا۟ فِيهَآ ۗ أَلَا بُعْدًا لِّمَدْيَنَ كَمَا بَعِدَتْ ثَمُودُ",i:"🏜️",m:"أرض فارغة بعدت كما بعدت ثمود",g:"افتحي كفيك وأبعديهما",d:"«ألا بعدا» مع عاد (٦٠) وثمود (٦٨) ثم مدين"},
-{t:"وَلَقَدْ أَرْسَلْنَا مُوسَىٰ بِـَٔايَٰتِنَا وَسُلْطَٰنٍ مُّبِينٍ",i:"📜",m:"آيات وسلطان مبين يحملهما رسول",g:"افتحي كفا كمن يحمل لفافة",d:"بداية قصة موسى المختصرة"},
-{t:"إِلَىٰ فِرْعَوْنَ وَمَلَإِيهِۦ فَٱتَّبَعُوٓا۟ أَمْرَ فِرْعَوْنَ ۖ وَمَآ أَمْرُ فِرْعَوْنَ بِرَشِيدٍ",i:"👑",m:"تاج فرعون وأمر لا رشد فيه",g:"ضعي كفا على رأسك كتاج ثم اخفضيها",d:"«أمر فرعون» مرتان: اتبعوا أمره، وما أمره برشيد"},
-{t:"يَقْدُمُ قَوْمَهُۥ يَوْمَ ٱلْقِيَٰمَةِ فَأَوْرَدَهُمُ ٱلنَّارَ ۖ وَبِئْسَ ٱلْوِرْدُ ٱلْمَوْرُودُ",i:"🚶",m:"قائد يقود قومه إلى مورد هو النار",g:"سيري بإصبعين كقائد ثم اسكني",d:"«بئس» مرتان في هذه الآية والتي بعدها"},
-{t:"وَأُتْبِعُوا۟ فِى هَٰذِهِۦ لَعْنَةً وَيَوْمَ ٱلْقِيَٰمَةِ ۚ بِئْسَ ٱلرِّفْدُ ٱلْمَرْفُودُ",i:"⛓️",m:"لعنة تتبعهم وعطاء سيئ",g:"اضربي بكفك خلف كتفك",d:"تشبه الآية ٦٠ في «وأتبعوا في هذه الدنيا لعنة»"},
-{t:"ذَٰلِكَ مِنْ أَنۢبَآءِ ٱلْقُرَىٰ نَقُصُّهُۥ عَلَيْكَ ۖ مِنْهَا قَآئِمٌ وَحَصِيدٌ",i:"🗺️",m:"قرى بعضها قائم وبعضها حصيد",g:"افتحي كفا قائمة ثم اطويها",d:"منها قائم وحصيد"},
-{t:"وَمَا ظَلَمْنَٰهُمْ وَلَٰكِن ظَلَمُوٓا۟ أَنفُسَهُمْ ۖ فَمَآ أَغْنَتْ عَنْهُمْ ءَالِهَتُهُمُ ٱلَّتِى يَدْعُونَ مِن دُونِ ٱللَّهِ مِن شَىْءٍ لَّمَّا جَآءَ أَمْرُ رَبِّكَ ۖ وَمَا زَادُوهُمْ غَيْرَ تَتْبِيبٍ",i:"🙌",m:"آلهة لا تغني، والظلم وقع على أنفسهم",g:"ضعي يدك على صدرك ثم افتحيها فارغة",d:"ما ظلمناهم ولكن ظلموا أنفسهم"},
-{t:"وَكَذَٰلِكَ أَخْذُ رَبِّكَ إِذَآ أَخَذَ ٱلْقُرَىٰ وَهِىَ ظَٰلِمَةٌ ۚ إِنَّ أَخْذَهُۥٓ أَلِيمٌ شَدِيدٌ",i:"🔒",m:"أخذ مفاجئ وشديد للقرى الظالمة",g:"اقبضي قبضتك فجأة",d:"أخذ ربك: أليم شديد"},
-{t:"إِنَّ فِى ذَٰلِكَ لَءَايَةً لِّمَنْ خَافَ عَذَابَ ٱلْـَٔاخِرَةِ ۚ ذَٰلِكَ يَوْمٌ مَّجْمُوعٌ لَّهُ ٱلنَّاسُ وَذَٰلِكَ يَوْمٌ مَّشْهُودٌ",i:"👥",m:"يوم يجتمع فيه الناس ويشهدونه",g:"اجمعي يديك أمامك",d:"يومان: مجموع له الناس، ومشهود"},
-{t:"وَمَا نُؤَخِّرُهُۥٓ إِلَّا لِأَجَلٍ مَّعْدُودٍ",i:"📅",m:"تأخير إلى أجل معدود",g:"عدّي بأصابعك",d:"«معدود» تشبه «أمة معدودة» في الآية ٨"},
-{t:"يَوْمَ يَأْتِ لَا تَكَلَّمُ نَفْسٌ إِلَّا بِإِذْنِهِۦ ۚ فَمِنْهُمْ شَقِىٌّ وَسَعِيدٌ",i:"🤐",m:"يوم لا تتكلم فيه نفس إلا بإذنه",g:"ضعي إصبعك على فمك",d:"فمنهم شقي وسعيد"},
-{t:"فَأَمَّا ٱلَّذِينَ شَقُوا۟ فَفِى ٱلنَّارِ لَهُمْ فِيهَا زَفِيرٌ وَشَهِيقٌ",i:"😫",m:"زفير وشهيق في النار",g:"تنفسي شهيقا ثم زفيرا",d:"زفير وشهيق"},
-{t:"خَٰلِدِينَ فِيهَا مَا دَامَتِ ٱلسَّمَٰوَٰتُ وَٱلْأَرْضُ إِلَّا مَا شَآءَ رَبُّكَ ۚ إِنَّ رَبَّكَ فَعَّالٌ لِّمَا يُرِيدُ",i:"🌌",m:"مدة السماوات والأرض إلا ما شاء ربك",g:"ارفعي يدا للسماء وأخرى للأرض",d:"تتكرر «ما دامت السماوات والأرض إلا ما شاء ربك» في ١٠٨"},
-{h:"ربع الحزب ٢٤",t:"وَأَمَّا ٱلَّذِينَ سُعِدُوا۟ فَفِى ٱلْجَنَّةِ خَٰلِدِينَ فِيهَا مَا دَامَتِ ٱلسَّمَٰوَٰتُ وَٱلْأَرْضُ إِلَّا مَا شَآءَ رَبُّكَ ۖ عَطَآءً غَيْرَ مَجْذُوذٍ",i:"🌳",m:"جنة وعطاء غير مقطوع",g:"افتحي ذراعيك عطاء",d:"عطاء غير مجذوذ، وتقابل الآيتين ١٠٦ و١٠٧"},
-{t:"فَلَا تَكُ فِى مِرْيَةٍ مِّمَّا يَعْبُدُ هَٰٓؤُلَآءِ ۚ مَا يَعْبُدُونَ إِلَّا كَمَا يَعْبُدُ ءَابَآؤُهُم مِّن قَبْلُ ۚ وَإِنَّا لَمُوَفُّوهُمْ نَصِيبَهُمْ غَيْرَ مَنقُوصٍ",i:"🙅",m:"لا شك: يعبدون كما عبد آباؤهم",g:"حركي رأسك بالنفي",d:"فلا تك في مرية، ونصيبهم غير منقوص"},
-{t:"وَلَقَدْ ءَاتَيْنَا مُوسَى ٱلْكِتَٰبَ فَٱخْتُلِفَ فِيهِ ۚ وَلَوْلَا كَلِمَةٌ سَبَقَتْ مِن رَّبِّكَ لَقُضِىَ بَيْنَهُمْ ۚ وَإِنَّهُمْ لَفِى شَكٍّ مِّنْهُ مُرِيبٍ",i:"📚",m:"كتاب وقع الاختلاف فيه",g:"افتحي كفيك كالكتاب ثم باعديهما",d:"ولولا كلمة سبقت من ربك لقضي بينهم"},
-{t:"وَإِنَّ كُلًّا لَّمَّا لَيُوَفِّيَنَّهُمْ رَبُّكَ أَعْمَٰلَهُمْ ۚ إِنَّهُۥ بِمَا يَعْمَلُونَ خَبِيرٌ",i:"🧾",m:"كل يوفى عمله",g:"اكتبي بإصبعك في الهواء",d:"ليوفينهم أعمالهم، إنه بما يعملون خبير"},
-{t:"فَٱسْتَقِمْ كَمَآ أُمِرْتَ وَمَن تَابَ مَعَكَ وَلَا تَطْغَوْا۟ ۚ إِنَّهُۥ بِمَا تَعْمَلُونَ بَصِيرٌ",i:"🧍",m:"وقفة مستقيمة بلا ميل ولا طغيان",g:"قفي منتصبة ثم افردي ذراعيك",d:"أمر ثم نهي: استقم، ولا تطغوا"},
-{t:"وَلَا تَرْكَنُوٓا۟ إِلَى ٱلَّذِينَ ظَلَمُوا۟ فَتَمَسَّكُمُ ٱلنَّارُ وَمَا لَكُم مِّن دُونِ ٱللَّهِ مِنْ أَوْلِيَآءَ ثُمَّ لَا تُنصَرُونَ",i:"🚷",m:"ميل نحو الظالمين فتمسّ النار",g:"أميلي جسمك ثم اعتدلي",d:"نهي، ثم ثلاث نتائج: تمسكم النار، لا أولياء، لا تنصرون"},
-{t:"وَأَقِمِ ٱلصَّلَوٰةَ طَرَفَىِ ٱلنَّهَارِ وَزُلَفًا مِّنَ ٱلَّيْلِ ۚ إِنَّ ٱلْحَسَنَٰتِ يُذْهِبْنَ ٱلسَّيِّـَٔاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّٰكِرِينَ",i:"🌅",m:"طرفا النهار وساعات من الليل",g:"ارسمي نصف دائرة بيدك",d:"إن الحسنات يذهبن السيئات"},
-{t:"وَٱصْبِرْ فَإِنَّ ٱللَّهَ لَا يُضِيعُ أَجْرَ ٱلْمُحْسِنِينَ",i:"🪴",m:"زرع يُسقى بالصبر ولا يضيع",g:"اضغطي كفك للأسفل بثبات",d:"واصبر: لا يضيع أجر المحسنين"},
-{t:"فَلَوْلَا كَانَ مِنَ ٱلْقُرُونِ مِن قَبْلِكُمْ أُو۟لُوا۟ بَقِيَّةٍ يَنْهَوْنَ عَنِ ٱلْفَسَادِ فِى ٱلْأَرْضِ إِلَّا قَلِيلًا مِّمَّنْ أَنجَيْنَا مِنْهُمْ ۗ وَٱتَّبَعَ ٱلَّذِينَ ظَلَمُوا۟ مَآ أُتْرِفُوا۟ فِيهِ وَكَانُوا۟ مُجْرِمِينَ",i:"🧯",m:"قليل ينهون عن الفساد وكثير غارقون في الترف",g:"ارفعي كفا للنهي",d:"أولو بقية ينهون عن الفساد إلا قليلا"},
-{t:"وَمَا كَانَ رَبُّكَ لِيُهْلِكَ ٱلْقُرَىٰ بِظُلْمٍ وَأَهْلُهَا مُصْلِحُونَ",i:"🏘️",m:"قرى لا تهلك وأهلها مصلحون",g:"ارسمي بيوتا بيديك",d:"ما كان ربك ليهلك القرى بظلم وأهلها مصلحون"},
-{t:"وَلَوْ شَآءَ رَبُّكَ لَجَعَلَ ٱلنَّاسَ أُمَّةً وَٰحِدَةً ۖ وَلَا يَزَالُونَ مُخْتَلِفِينَ",i:"🌈",m:"أمة واحدة لكنهم مختلفون",g:"اجمعي أصابعك ثم فرقيها",d:"ولو شاء ربك لجعل الناس أمة واحدة"},
-{t:"إِلَّا مَن رَّحِمَ رَبُّكَ ۚ وَلِذَٰلِكَ خَلَقَهُمْ ۗ وَتَمَّتْ كَلِمَةُ رَبِّكَ لَأَمْلَأَنَّ جَهَنَّمَ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ أَجْمَعِينَ",i:"🤍",m:"من رحمه ربك، وكلمة تمت",g:"ضعي كفيك على صدرك",d:"إلا من رحم ربك، وتمت كلمة ربك"},
-{t:"وَكُلًّا نَّقُصُّ عَلَيْكَ مِنْ أَنۢبَآءِ ٱلرُّسُلِ مَا نُثَبِّتُ بِهِۦ فُؤَادَكَ ۚ وَجَآءَكَ فِى هَٰذِهِ ٱلْحَقُّ وَمَوْعِظَةٌ وَذِكْرَىٰ لِلْمُؤْمِنِينَ",i:"💎",m:"قصص تثبّت القلب",g:"ضعي يدك على قلبك",d:"ثلاثة في هذه السورة: الحق، وموعظة، وذكرى"},
-{t:"وَقُل لِّلَّذِينَ لَا يُؤْمِنُونَ ٱعْمَلُوا۟ عَلَىٰ مَكَانَتِكُمْ إِنَّا عَٰمِلُونَ",i:"💪",m:"اعملوا ونحن عاملون",g:"اضربي قبضتك على كفك",d:"تشبه الآية ٩٣"},
-{t:"وَٱنتَظِرُوٓا۟ إِنَّا مُنتَظِرُونَ",i:"⌛",m:"انتظار من الجانبين",g:"اعقدي ذراعيك وانتظري",d:"وانتظروا إنا منتظرون: تقابل الآية ١٢١"},
-{t:"وَلِلَّهِ غَيْبُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَإِلَيْهِ يُرْجَعُ ٱلْأَمْرُ كُلُّهُۥ فَٱعْبُدْهُ وَتَوَكَّلْ عَلَيْهِ ۚ وَمَا رَبُّكَ بِغَٰفِلٍ عَمَّا تَعْمَلُونَ",i:"🌟",m:"الأمر كله يرجع إليه، فعبادة وتوكل",g:"ارفعي يديك للسماء ثم ضعيهما على صدرك",d:"خاتمة السورة: فاعبده وتوكل عليه"}
-];
-const AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
-const LV=[["كامل",0],["ثلث",.33],["ثلثان",.66],["الكل",1]],BOX=[1,3,7,14,30],DAY=864e5;
-let S={mode:0,sel:0,lv:0,seed:1,query:""},R={};
-try{R=JSON.parse(localStorage.getItem("hd")||"{}")}catch(e){}
-const save=()=>{try{localStorage.setItem("hd",JSON.stringify(R))}catch(e){}};
-const hz=i=>V[i].h?`<div class="hz">۞ ${V[i].h}</div>`:"";
+'use strict';
+const $=id=>document.getElementById(id);
+const V=JSON.parse($('verses').textContent);
+const groups=JSON.parse($('comparisons').textContent);
+const words=V.map(v=>v.t.split(/ (?![ۖ-ۜ])/u));
+const arabic=x=>String(x).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const icon=id=>`<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+const button=(act,label,css='',more='')=>`<button type="button" data-act="${act}" class="${css}" ${more}>${label}</button>`;
+const pressed=on=>`aria-pressed="${on}"`;
+const tabs=[['learn','الحفظ','book'],['recall','التسميع','voice'],['similar','المتشابهات','compare']];
+const chapters=[[1,"مطلع السورة"],[25,"نوح وقومه"],[50,"هود وعاد"],[61,"صالح وثمود"],[69,"ضيوف إبراهيم"],[77,"لوط وقومه"],[84,"شعيب وأهل مدين"],[96,"موسى وفرعون"],[100,"العبرة من أخبار القرى"],[120,"ختام السورة"]];
+const types={same:'تطابق تامّ',opening:'تشابه في المطلع',ending:'تشابه في الختام',phrase:'تشابه لفظي',parallel:'مقابلة بين عبارتين',inside:'داخل الآية',meaning:'رابط معنوي'};
+const get=(key,alt)=>{try{return localStorage.getItem(key)??alt}catch{return alt}};
+function put(key,value){try{localStorage.setItem(key,value);return true}catch{return false}}
+function validProgress(r){
+ return r && typeof r==='object' && !Array.isArray(r) && Object.entries(r).every(([k,v])=>
+    /^(0|[1-9]\d{0,2})$/.test(k) && +k<V.length && v && Number.isInteger(v.b) && v.b>=0 && v.b<=4 && Number.isFinite(v.due));
+}
+let R={};
+try{const stored=JSON.parse(get('qsl-hud-v2',get('hd','{}')));if(validProgress(stored))R=stored}catch{}
 const due=i=>R[i]&&R[i].due<=Date.now();
-function words(i){
- const w=V[i].t.split(" "),idx=[...w.keys()];let s=S.seed*97+i*13+1;
- idx.sort(()=>((s=s*16807%2147483647)/2147483647)-.5);
- const H=new Set(idx.slice(0,Math.round(LV[S.lv][1]*w.length)));
- return w.map((x,j)=>`<span class="w${H.has(j)?" h":""}">${x}</span>`).join(" ");
+const last=+get('hud-last',0);
+const S={
+ n:Number.isInteger(last)&&last>=0&&last<V.length?last+1:1,
+ mode:'learn',step:-1,showAll:false,level:3,cumulative:false,seed:0,
+ group:0,testing:false
+};
+const verse=n=>V[n-1];
+const relevant=n=>groups.map((g,i)=>g.rows.some(r=>r[0]===n)?i:-1).filter(i=>i>=0);
+const textOf=(n,a,b)=>words[n-1].slice(a-1,b).join(' ');
+const quote=t=>`<span class="quote">«${t}»</span>`;
+function keyText(key,n){
+ return key.replace(/@(?:(\d+)\.)?(\d+)(?:-(\d+))?/g,(_,v,a,b)=>quote(textOf(v?+v:n,+a,+(b||a))));
 }
-function rate(q){
- const i=S.sel;let b=R[i]?R[i].b:0;
- if(q==2)b=Math.min(b+1,4);if(q==0)b=0;
- R[i]={b,due:Date.now()+BOX[b]*DAY};save();draw();
+const end=n=>`<span class="ayah-end">﴿${arabic(n)}﴾</span>`;
+const hizb=n=>verse(n).h?`<span class="hizb">۞ ${verse(n).h}</span>`:'';
+let timer;
+function toast(t){
+ $('toast').textContent=t;$('toast').hidden=false;
+ clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3200);
 }
-function draw(){
- modes.innerHTML=["آية آية","صفحة المصحف"].map((n,k)=>`<button class="${S.mode==k?"on":""}" onclick="S.mode=${k};draw()">${n}</button>`).join("");
- const filtered=V.map((v,i)=>({v,i})).filter(({v,i})=>!S.query||String(i+1).includes(S.query.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)))||v.t.includes(S.query));
- chips.innerHTML=filtered.map(({i})=>`<button class="chip ${S.sel==i?"on":""} ${due(i)?"due":""}" onclick="S.sel=${i};draw()">${AR(i+1)}</button>`).join("")||`<span class="notice">لم أعثر على آية مطابقة. جرّبي كلمة أخرى.</span>`;
- const learned=Object.values(R).filter(x=>x&&x.b>=2).length;
- const review=V.reduce((n,_,i)=>n+(due(i)?1:0),0);
- document.getElementById("memorizedCount").textContent=AR(learned);
- document.getElementById("reviewCount").textContent=AR(review);
- document.getElementById("progressPercent").textContent=AR(Math.round(learned/V.length*100))+"٪";
- lvs.innerHTML=LV.map((l,k)=>`<button class="${S.lv==k?"on":""}" onclick="S.lv=${k};draw()">${l[0]}</button>`).join("")+`<button onclick="S.seed++;draw()">تبديل الكلمات</button>`;
- const v=V[S.sel];
- if(S.mode==0){
-  app.innerHTML=`<div class="ic">${v.i}</div>${hz(S.sel)}<div class="page">${words(S.sel)}<span class="mk">﴿${AR(S.sel+1)}﴾</span></div>
-  <div class="box"><b>الصورة:</b> ${v.m}</div><div class="box"><b>الإشارة:</b> ${v.g}</div>${v.d?`<div class="box"><b>تدبر:</b> ${v.d}</div>`:""}
-  <div class="nt">${due(S.sel)?"حان موعد مراجعة هذه الآية. ":""}كيف كان حفظ الطالب؟</div>
-  <div class="rv"><button onclick="rate(0)">صعب</button><button onclick="rate(1)">متوسط</button><button onclick="rate(2)">سهل</button></div>`;
+function theme(value){
+ document.documentElement.dataset.theme=value;
+ $('theme').innerHTML=icon(value==='dark'?'sun':'moon');
+}
+function toolbar(comp=false){
+ const pos=comp?S.group+1:S.n, max=comp?groups.length:V.length;
+ const title=comp?`المجموعة ${arabic(pos)} من ${arabic(max)}`:`الآية ${arabic(pos)} من ١٢٣`;
+ return `<div class="toolbar">${button('prev',icon('prev')+'السابق','pager',pos===1?'disabled':'')}
+ ${button(comp?'groups':'index',icon(comp?'list':'search')+title+icon('down'),'jump',`aria-label="${title}، فتح فهرس ${comp?'المتشابهات':'الآيات'} والبحث"`)}
+ ${button('next','التالي'+icon('next'),'pager',pos===max?'disabled':'')}</div>`;
+}
+function paintTabs(){
+ $('count').textContent=arabic(Object.keys(R).length)+'/١٢٣';
+ $('tabs').innerHTML=tabs.map(([mode,t,id])=>button('tab:'+mode,icon(id)+t,S.mode===mode?'active':'',S.mode===mode?'aria-current="page"':'')).join('');
+}
+function hilite(n,ranges,hide=false){
+ return words[n-1].map((word,i)=>{
+  if(!ranges.some(([a,b=a])=>i+1>=a&&i+1<=b))return word;
+  return hide?blank(word,i):`<mark>${word}</mark>`;
+ }).join(' ');
+}
+function blank(word,i){
+ return `<button type="button" class="hidden-word" aria-label="أظهري الكلمة ${arabic(i+1)}" data-act="reveal">${word}</button>`;
+}
+function recitation(n){
+ const list=words[n-1];
+ let seed=(S.seed*109+n*947+37)%2147483647;
+ const ix=list.map((_,i)=>i);
+ for(let j=ix.length-1;j>0;j--){
+  seed=seed*16807%2147483647;
+  const m=seed%(j+1);
+  [ix[j],ix[m]]=[ix[m],ix[j]];
+ }
+ const masked=new Set(ix.slice(0,Math.round(S.level*list.length/3)));
+ return hizb(n)+list.map((w,i)=>masked.has(i)?blank(w,i):w).join(' ')+end(n);
+}
+function rangeAt(v,i){return [i?v.steps[i-1][0]+1:1,v.steps[i][0]]}
+function showVerse(){
+ const n=S.n,v=verse(n);
+ if(S.mode==='recall'){
+  $('verse').innerHTML=S.cumulative?V.slice(0,n).map(x=>recitation(x.n)).join(' '):recitation(n);
  }else{
-  app.innerHTML=`<div class="page">${V.slice(0,S.sel+1).map((_,i)=>hz(i)+words(i)+`<span class="mk">﴿${AR(i+1)}﴾</span>`).join(" ")}</div>
-  <div class="nt">يظهر النص من أول السورة حتى الآية المختارة. اختاري مستوى الإخفاء ليسمّع الطالب تراكميا، واضغطي الكلمة المخفية لتظهر.</div>`;
+  const text=S.step<0?v.t:hilite(n,[rangeAt(v,S.step)]);
+  $('verse').innerHTML=hizb(n)+text+end(n);
  }
 }
-document.addEventListener("click",e=>{const w=e.target.closest(".w.h");if(w)w.classList.remove("h")});
+function shortcut(){
+ const inRecall=S.mode==='recall', total=relevant(S.n).length;
+ const listen=button('listen',icon('play')+'استماع','action','id="listen"');
+ const related=total?button('related',icon('compare')+'مقارنة ('+arabic(total)+')','','aria-label="مقارنات هذه الآية"'):'';
+ $('quick').innerHTML=listen+(inRecall
+  ?button(S.level?'level:0':'level:3',icon('view')+(S.level?'كشف النصّ':'إخفاء النصّ'))+button('tab:learn','العودة للحفظ')
+  :button('tab:recall',icon('voice')+'تسميع')+related);
+ updateSound();
+}
+function learn(){
+ const v=verse(S.n);
+ $('body').innerHTML=`<div class="layout">
+ <section class="panel">
+  <div class="split">
+   <h2 class="subhead">${icon('view')}المشهد الذهني</h2>
+   ${button('all',S.showAll?'إخفاء المقاطع':'عرض المقاطع','compact',pressed(S.showAll))}
+  </div>
+  <h3 class="lesson-title">${v.title}</h3>
+  <p class="muted">اضغطي على خطوة لتمييز كلماتها في الآية.</p>
+  <ol class="steps">${v.steps.map(([_,scene],i)=>{
+   const excerpt=textOf(v.n,...rangeAt(v,i));
+   return `<li>${button('step:'+i,`<span class="num">${arabic(i+1)}</span><span>${scene}<span class="excerpt" ${S.showAll||S.step===i?'':'hidden'}>${excerpt}</span></span>`,'step',pressed(S.step===i))}</li>`;
+  }).join('')}</ol>
+ </section>
+ <aside class="context">
+  <section class="callout"><h2 class="subhead">${icon('sign')}الإشارة</h2><p>${v.sign}</p></section>
+  <section class="callout key"><h2 class="subhead">${icon('key')}مفتاح الحفظ</h2><p>${keyText(v.key,v.n)}</p></section>
+ </aside></div>`;
+}
+function selectStep(i){
+ S.step=S.step===i?-1:i;
+ showVerse();
+ document.querySelectorAll('.step').forEach((el,j)=>{
+  el.setAttribute('aria-pressed',String(j===S.step));
+  el.querySelector('.excerpt').hidden=!S.showAll&&j!==S.step;
+ });
+}
+function recall(){
+ const v=verse(S.n);
+ $('memory').innerHTML=`<section class="box">
+ <div class="split"><h2 class="subhead">${icon('voice')}التسميع الذاتي</h2>${button('quiz','آية عشوائية','compact')}</div>
+ <div class="quickrow stretch">${button('scope:0','آية واحدة','',pressed(!S.cumulative))}${button('scope:1','من البداية إلى '+arabic(S.n),'',pressed(S.cumulative))}</div>
+ <div class="quickrow stretch">${['النصّ كاملًا','إخفاء الثلث','إخفاء الثلثين','إخفاء الكلّ'].map((l,i)=>button('level:'+i,l,'',pressed(S.level===i))).join('')}</div>
+ <div class="quickrow">${S.level===1||S.level===2?button('shuffle','تبديل الكلمات','compact'):''}<span class="muted">${S.level?'سمّعي من الذاكرة واضغطي على الفراغ لكشف كلمة.':'قارني تسميعك بالنصّ ثم قيّمي حفظك.'}</span></div>
+ </section>`;
+ const hint=(title,content)=>`<details class="help"><summary>${title}</summary>${content}</details>`;
+ $('body').innerHTML=`<div class="box"><h3>تلميحات الآية ${arabic(v.n)}</h3>
+ ${hint('الإشارة',`<p>${v.sign}</p>`)}
+ ${hint('المشهد الذهني',`<ol>${v.steps.map(s=>`<li>${s[1]}</li>`).join('')}</ol>`)}
+ ${hint('مفتاح الحفظ',`<p>${keyText(v.key,v.n)}</p>`)}
+ </div>`;
+}
+function rating(){
+ const i=S.n-1;
+ const days=R[i]?Math.max(1,Math.ceil((R[i].due-Date.now())/86400000)):0;
+ const next=days===1?'غدًا':days===2?'بعد يومين':'بعد '+arabic(days)+(days<11?' أيام':' يومًا');
+ $('rating').innerHTML=`<section class="box"><div><h3>كيف كان حفظك للآية ${arabic(S.n)}؟</h3>
+ <div class="muted">${due(i)?'حان موعد المراجعة':R[i]?'المراجعة '+next:'تُحفظ النتيجة على هذا الجهاز'}</div></div>
+ <div class="quickrow">${['صعب','متوسط','سهل'].map((t,q)=>button('rate:'+q,t,'',pressed(R[i]?.q===q))).join('')}</div></section>`;
+}
+function rate(q){
+ const i=S.n-1;
+ const b=q===0?0:Math.min(4,(R[i]?.b||0)+(q===2?1:0));
+ R[i]={b,q,due:Date.now()+[1,3,7,14,30][b]*86400000};
+ const saved=put('qsl-hud-v2',JSON.stringify(R));
+ rating();paintTabs();
+ toast(saved?'حُفظ تقييم الآية '+arabic(S.n):'تعذّر الحفظ على الجهاز. احفظي نسخة من تقدّمك.');
+}
+function comparisons(){
+ const g=groups[S.group], identical=g.kind==='same';
+ const text=identical?'اقرئي النداء ثم استحضري أوّل خمس كلمات بعد كلّ موضع.':'استرجعي الكلمات المخفيّة، ثم قارني إجابتك بالنصّ.';
+ const rows=g.rows.map(([n,...ranges])=>{
+   const passage=identical?verse(n).t:hilite(n,ranges,S.testing);
+   let after='';
+   if(identical){
+    const first=words[n].slice(0,5);
+    after=`<div class="follow"><b>مطلع الآية ${arabic(n+1)}</b><span class="quote">${S.testing?first.map(blank).join(' '):first.join(' ')} …</span></div>`;
+   }
+   return `<section class="paper">
+    <div class="split"><h3>الآية ${arabic(n)}</h3>${button('study:'+n,'بطاقة الحفظ'+icon('next'),'navlink',`aria-label="بطاقة حفظ الآية ${arabic(n)}"`)}</div>
+    <div class="quran">${passage}${end(n)}</div>${after}
+   </section>`;
+ }).join('');
+ $('body').innerHTML=`<div class="comparison">
+  <div class="stack-head"><div><span class="tag">${types[g.kind]}</span><h2>${g.title}</h2></div>
+   <div class="quickrow">${button('test',icon('view')+(S.testing?'كشف الإجابة':identical?'اختبري ما بعدهما':'اختبري نفسك'),'action')}
+   ${button('groups',icon('list')+'الفهرس')}</div>
+  </div>
+  ${S.testing?`<p class="box">${text}</p>`:''}
+  ${rows}
+  ${S.testing?button('test','كشف الإجابة','action'):`<section class="callout key"><h3 class="subhead">${icon('key')}${identical?'كيف أميّز الموضعين؟':'مفتاح التمييز'}</h3><p>${keyText(g.note,g.rows[0][0])}</p></section>`}
+  </div>`;
+}
+function render(){
+ const comp=S.mode==='similar';
+ paintTabs();
+ $('lessonbar').innerHTML=toolbar(comp);
+ $('memory').replaceChildren();
+ $('versePanel').hidden=comp;
+ $('bottom').innerHTML=toolbar(comp);
+ $('source').href='https://quran.com/ar/hud/'+(comp?groups[S.group].rows[0][0]:S.n);
+ if(comp){
+  $('verse').replaceChildren();
+  $('quick').replaceChildren();
+  $('rating').replaceChildren();
+  comparisons();
+ }else{
+  put('hud-last',S.n-1);
+  showVerse();shortcut();
+  if(S.mode==='recall')recall();else learn();
+  rating();
+ }
+}
+function go(n,mode=S.mode){
+ if(!Number.isInteger(n)||n<1||n>V.length)return;
+ if($('picker').open)$('picker').close();
+ stopAudio();
+ S.n=n;S.mode=mode;S.step=-1;S.testing=false;
+ render();
+ window.scrollTo(0,0);
+}
+function showGroup(i){
+ if(!groups[i])return;
+ S.group=i;
+ go(S.n,'similar');
+}
+function tab(mode){
+ if(S.mode===mode){if(mode==='similar')groupIndex();return}
+ if(mode==='similar'){showGroup(relevant(S.n)[0]??0);return}
+ if(mode==='recall'){S.level=3;S.cumulative=false}
+ go(S.n,mode);
+}
+function normalize(s){
+ // Keep the original Uthmani display untouched. Search also accepts common keyboard spellings.
+ return s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+  .replace(/ىٰ/g,'ى').replace(/ٰ/g,'ا').replace(/ءَا/g,'ا')
+  .replace(/[أإآٱ]/g,'ا').replace(/[ىئ]/g,'ي').replace(/ؤ/g,'و')
+  .replace(/[\u064b-\u065f\u06d6-\u06edـ]/g,'').replace(/ءا/g,'ا')
+  .replace(/\s+/g,' ').trim();
+}
+const searchText=V.map(v=>normalize([v.t,v.title,v.sign,...v.steps.map(s=>s[1])].join(' ')));
+function dialog(title,body){
+ $('dialogTitle').textContent=title;
+ $('dialogBody').innerHTML=body;
+ if(!$('picker').open)$('picker').showModal();
+ $('dialogBody').scrollTop=0;
+}
+const searchInput=placeholder=>`<input type="search" id="filter" autocomplete="off" aria-label="${placeholder}" placeholder="${placeholder}">`;
+function index(){
+ dialog('فهرس سورة هود',searchInput('ابحثي برقم الآية أو كلمة')+
+ `<select id="chapter" aria-label="الانتقال إلى مقطع"><option value="">انتقلي إلى مقطع من السورة</option>${chapters.map(([n,title],j)=>`<option value="${n}">${arabic(n)}–${arabic((chapters[j+1]?.[0]||89)-1)} · ${title}</option>`).join('')}</select>
+ <div class="muted">النقطة الذهبية للمراجعة المستحقّة.</div><div id="choices"></div>`);
+ function update(){
+  const q=normalize($('filter').value);
+  if(!q){
+   $('choices').innerHTML=`<div class="grid">${V.map(({n})=>button('pick:'+n,arabic(n),due(n-1)?'due':'',pressed(n===S.n)+` aria-label="الآية ${arabic(n)}"`)).join('')}</div>`;
+  }else{
+   $('choices').innerHTML=V.filter(({n})=>/^\d+$/.test(q)?+q===n:searchText[n-1].includes(q))
+    .map(v=>button('pick:'+v.n,`<span class="meta">الآية ${arabic(v.n)}</span><span>${v.title}</span>`,'choice')).join('')||'<p>لا توجد نتيجة. جرّبي رقمًا من ١ إلى ١٢٣ أو كلمة أخرى.</p>';
+  }
+ }
+ $('filter').oninput=update;
+ $('chapter').onchange=e=>{if(e.target.value)go(+e.target.value)};
+ update();
+}
+function groupIndex(related=false){
+ dialog('فهرس المتشابهات',searchInput('ابحثي برقم الآية أو موضوع المقارنة')+
+  `<select id="type" aria-label="نوع المقارنة"><option value="">جميع المقارنات (${arabic(groups.length)})</option>${Object.entries(types).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select>
+  <p class="muted">مختارات من داخل السورة. التظليل يحدّد موضع التركيز في كلّ آية.</p><div id="choices"></div>`);
+ function update(){
+  const q=normalize($('filter').value),type=$('type').value;
+  $('choices').innerHTML=groups.map((g,i)=>{
+   const ns=g.rows.map(r=>r[0]);
+   if(type&&g.kind!==type)return '';
+   if(q&&(/^\d+$/.test(q)?!ns.includes(+q):!normalize(g.title+' '+g.note+' '+ns.map(n=>verse(n).t).join(' ')).includes(q)))return '';
+   return button('group:'+i,`<span>${g.title}<br><small>${types[g.kind]}</small></span><span class="meta">${ns.map(arabic).join(' · ')}</span>`,'choice'+(S.mode==='similar'&&S.group===i?' current':''));
+  }).join('')||'<p>لا توجد مقارنة مسجّلة لهذا البحث. امسحي البحث لعرض كلّ المجموعات.</p>';
+ }
+ if(related)$('filter').value=arabic(S.n);
+ $('filter').oninput=$('type').onchange=update;
+ update();
+}
+function progress(){
+ const done=Object.keys(R).length,mastered=Object.values(R).filter(x=>x.b>=2).length;
+ const left=V.filter(v=>due(v.n-1));
+ dialog('تقدّمي والمراجعة',`<h3>قيّمتِ ${arabic(done)} من ١٢٣ آية</h3><progress max="123" value="${done}" aria-label="الآيات المقيّمة"></progress>
+ <div class="split"><span>إتقان متقدّم · ${arabic(mastered)}</span><span>مستحقّة · ${arabic(left.length)}</span></div>
+ <div class="quickrow">${button('review','المراجعة المستحقّة','action',left.length?'':'disabled')}${button('quiz','اختبار عشوائي')}</div>
+ <div class="grid">${left.map(v=>button('due:'+v.n,arabic(v.n))).join('')}</div>
+ <div class="box"><h3>نسخة التقدّم</h3><p class="muted">يُحفَظ تقدّمك على هذا الجهاز والمتصفّح. انقلي النسخة لاستعادتها على جهاز آخر.</p>
+ <div class="quickrow">${button('backup','حفظ نسخة التقدّم')}${button('restore','استعادة التقدّم')}</div><p role="status" id="restoreStatus"></p></div>`);
+}
+function backup(){
+ const url=URL.createObjectURL(new Blob([JSON.stringify({surah:11,R})],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='hud-progress.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
+}
+$('restore').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const status=$('restoreStatus');
+ try{
+  const x=JSON.parse(await file.text());
+  if(x.surah!==11||!validProgress(x.R))throw Error();
+  if(Object.keys(R).length&&!confirm('استبدال التقدّم الحالي بالنسخة المختارة؟'))return;
+  R=x.R;const ok=put('qsl-hud-v2',JSON.stringify(R));
+  $('picker').close();render();toast(ok?'استُعيد التقدّم':'تمّت الاستعادة لهذه الجلسة فقط.');
+ }catch{status.textContent='تعذّرت الاستعادة. اختاري ملف تقدّم صالحًا لسورة هود.'}
+ finally{e.target.value=''}
+};
+const player=$('audio');
+let audioId=0;
+function updateSound(){
+ const btn=$('listen');
+ if(btn)btn.innerHTML=player.paused?icon('play')+'استماع':icon('pause')+'إيقاف';
+}
+function stopAudio(){
+ ++audioId;
+ player.pause();
+ if(player.hasAttribute('src')){player.removeAttribute('src');player.load()}
+ $('sound').hidden=true;
+ $('audioStatus').textContent='';
+ updateSound();
+}
+async function listen(){
+ if(!player.paused){player.pause();return}
+ const id=++audioId;
+ const key='011'+String(S.n).padStart(3,'0')+'.mp3';
+ const addresses=['https://everyayah.com','https://www.everyayah.com'].map(host=>host+'/data/Husary_128kbps/'+key);
+ $('sound').hidden=false;
+ $('directAudio').href=addresses[0];
+ $('audioStatus').textContent='جارٍ تحميل تلاوة الآية '+arabic(S.n)+'…';
+ for(const address of addresses){
+  if(id!==audioId)return;
+  try{
+   if(player.src!==address||player.error)player.src=address;
+   await player.play();return;
+  }catch(err){
+   if(id!==audioId||err.name==='AbortError')return;
+   if(err.name==='NotAllowedError'){$('audioStatus').textContent='اضغطي زرّ التشغيل داخل المشغّل.';return}
+  }
+ }
+ if(id===audioId){$('audioStatus').textContent='تعذّر تشغيل التلاوة. تحقّقي من الإنترنت أو افتحي الرابط.';updateSound()}
+}
+player.onplaying=()=>{
+ if(!$('sound').hidden)$('audioStatus').textContent='محمود خليل الحصري · الآية '+arabic(S.n);
+ updateSound();
+};
+player.onplay=player.onpause=player.onended=updateSound;
+function review(n){
+ if(!n)return;
+ S.level=3;S.cumulative=false;go(n,'recall');
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-act]');
+ if(!el||el.disabled)return;
+ const [act,arg]=el.dataset.act.split(':');
+ const k=Number(arg);
+ switch(act){
+  case 'theme':{
+   const value=document.documentElement.dataset.theme==='dark'?'light':'dark';
+   theme(value);put('hud-theme',value);break;
+  }
+  case 'close':$('picker').close();break;
+  case 'progress':progress();break;
+  case 'backup':backup();break;
+  case 'restore':$('restore').click();break;
+  case 'review':review(V.find(v=>due(v.n-1))?.n);break;
+  case 'due':review(k);break;
+  case 'quiz':review(Math.floor(Math.random()*V.length)+1);break;
+  case 'tab':tab(arg);break;
+  case 'index':index();break;
+  case 'pick':go(k);break;
+  case 'study':go(k,'learn');break;
+  case 'prev':case 'next':{
+   const delta=act==='prev'?-1:1;
+   if(S.mode==='similar')showGroup(S.group+delta);else go(S.n+delta);
+   break;
+  }
+  case 'related':{
+   const indices=relevant(S.n);
+   if(indices.length===1)showGroup(indices[0]);else groupIndex(true);
+   break;
+  }
+  case 'groups':groupIndex();break;
+  case 'group':showGroup(k);break;
+  case 'test':S.testing=!S.testing;comparisons();window.scrollTo(0,0);break;
+  case 'step':selectStep(k);break;
+  case 'all':S.showAll=!S.showAll;S.step=-1;showVerse();learn();break;
+  case 'level':S.level=k;render();break;
+  case 'scope':S.cumulative=!!k;render();break;
+  case 'shuffle':S.seed++;showVerse();break;
+  case 'reveal':el.replaceWith(document.createTextNode(el.textContent));break;
+  case 'listen':listen();break;
+  case 'rate':rate(k);break;
+ }
+});
+theme(get('hud-theme','light')==='dark'?'dark':'light');
+render();
 
-document.getElementById("verseSearch").addEventListener("input",e=>{S.query=e.target.value.trim();draw()});
-document.getElementById("clearSearch").addEventListener("click",()=>{S.query="";document.getElementById("verseSearch").value="";draw()});
-document.getElementById("quizBtn").addEventListener("click",()=>{
- S.sel=Math.floor(Math.random()*V.length);S.mode=0;S.lv=3;S.seed++;draw();
- document.getElementById("toolNotice").textContent="اختبار سريع: سمّعي الآية قبل إظهار الكلمات المخفية.";
-});
-document.getElementById("nextReviewBtn").addEventListener("click",()=>{
- const i=V.findIndex((_,k)=>due(k));
- if(i<0){document.getElementById("toolNotice").textContent="لا توجد مراجعة مستحقة الآن. أحسنتِ، تابعي الحفظ.";return;}
- S.sel=i;S.mode=0;draw();document.getElementById("toolNotice").textContent="هذه أول آية حان موعد مراجعتها.";
-});
-document.getElementById("themeBtn").addEventListener("click",()=>{
- const root=document.documentElement;const dark=root.getAttribute("data-theme")==="dark";
- root.setAttribute("data-theme",dark?"light":"dark");
- document.getElementById("toolNotice").textContent=dark?"تم تفعيل المظهر الفاتح.":"تم تفعيل المظهر الداكن.";
-});
-
-draw();
 </script>
 </body>
 </html>
