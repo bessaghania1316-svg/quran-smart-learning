@@ -250,7 +250,7 @@ progress{width:100%;accent-color:var(--green)}
   <div id="verse" class="quran"></div>
   <div class="actions" id="quick"></div>
   <div id="sound" hidden>
-   <audio id="audio" controls preload="none" aria-label="تلاوة مشاري العفاسي"></audio>
+   <audio id="audio" controls preload="none" aria-label="تلاوة محمود خليل الحصري"></audio>
    <div class="split"><span id="audioStatus" role="status"></span><a id="directAudio" target="_blank" rel="noopener">فتح التلاوة</a></div>
   </div>
  </article>
@@ -261,7 +261,7 @@ progress{width:100%;accent-color:var(--green)}
   <details id="about"><summary>عن المشاهد ومراجعة النص</summary>
    <p>المشاهد والإشارات والمفاتيح وسائل تعليمية لاسترجاع ترتيب الألفاظ. استحضري المعنى دون تمثيل الذات الإلهية أو تصوّر هيئة الأنبياء. تقسيم الخطوات للتذكّر، ولا يحدّد مواضع الوقف والابتداء.</p>
    <p>رُوجعت كلمات السورة في هذا الإصدار بالمقابلة مع <a href="https://quranenc.com/ar/browse/arabic_moyassar/28" target="_blank" rel="noopener">موسوعة القرآن الكريم والتفسير الميسّر</a> ونصّ <a href="https://tanzil.net/#28:1" target="_blank" rel="noopener">تنزيل</a> مع مراعاة اختلاف علامات الرسم والضبط. <a id="source" target="_blank" rel="noopener">مراجعة الآية في المصحف</a>.</p>
-   <p>المقارنات مختارات من داخل سورة القصص. التسميع والتقييم ذاتيّان، ولا يوجد تسجيل للصوت أو تصحيح آلي. التلاوة عبر الإنترنت بصوت مشاري العفاسي من EveryAyah.</p>
+   <p>المقارنات مختارات من داخل سورة القصص. التسميع والتقييم ذاتيّان، ولا يوجد تسجيل للصوت أو تصحيح آلي. التلاوة عبر الإنترنت بصوت محمود خليل الحصري من EveryAyah.</p>
   </details>
   <small>سورة القصص <span>◆</span> الحفظ والمراجعة</small>
  </footer>
@@ -727,7 +727,7 @@ async function listen(){
  if(!player.paused){player.pause();return}
  const id=++audioId;
  const key='028'+String(S.n).padStart(3,'0')+'.mp3';
- const addresses=['https://everyayah.com','https://www.everyayah.com'].map(host=>host+'/data/Alafasy_128kbps/'+key);
+ const addresses=['https://everyayah.com','https://www.everyayah.com'].map(host=>host+'/data/Husary_128kbps/'+key);
  $('sound').hidden=false;
  $('directAudio').href=addresses[0];
  $('audioStatus').textContent='جارٍ تحميل تلاوة الآية '+arabic(S.n)+'…';
@@ -744,7 +744,7 @@ async function listen(){
  if(id===audioId){$('audioStatus').textContent='تعذّر تشغيل التلاوة. تحقّقي من الإنترنت أو افتحي الرابط.';updateSound()}
 }
 player.onplaying=()=>{
- if(!$('sound').hidden)$('audioStatus').textContent='مشاري العفاسي · الآية '+arabic(S.n);
+ if(!$('sound').hidden)$('audioStatus').textContent='محمود خليل الحصري · الآية '+arabic(S.n);
  updateSound();
 };
 player.onplay=player.onpause=player.onended=updateSound;
