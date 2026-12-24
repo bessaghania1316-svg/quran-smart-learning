@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#154b3e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>سورة القصص • النسخة التجريبية الكاملة ١–٨٨</title>
+<title>سورة القصص • الحفظ الذكي ومعالجة التعثّر لكل آية</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Cairo:wght@500;700&amp;display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
@@ -221,6 +221,123 @@ progress{width:100%;accent-color:var(--green)}
 .pilot-score{font-size:30px;font-weight:700;color:var(--green);text-align:center;line-height:1.4}
 .pilot-quiz-link{margin:10px 0}
 @media(max-width:390px){.pilot-strip{gap:6px;padding:8px}.pilot-strip b{font-size:13px}.pilot-strip small{font-size:11px}.pilot-strip button{font-size:13px;padding:6px 8px}}
+.recovery-strip{background:var(--wash);border-color:var(--line)}
+.recovery-strip b{color:var(--green)}
+.recovery-list{list-style:none;padding:0;display:grid;gap:10px}
+.recovery-item{display:grid;width:100%;justify-items:start;text-align:start;gap:4px;padding:12px 14px}
+.recovery-item span,.recovery-item small,.recovery-note,.recovery-excerpt small{color:var(--soft);font-size:.86rem}
+.recovery-task{font-weight:700;font-size:1.05rem}
+.recovery-hints{display:grid;gap:10px;margin-block:12px}
+.recovery-hint{border:1px solid var(--line);background:var(--wash);border-radius:12px;padding:9px 12px}
+.recovery-hint h3{font-size:.9rem;color:var(--green);margin:0 0 4px}
+.recovery-hint p{margin:0}
+.recovery-excerpt .quran{font-size:clamp(1.3rem,4.4vw,1.7rem);text-align:start;line-height:2}
+.recovery-excerpt+.recovery-excerpt{border-block-start:1px solid var(--line);margin-block-start:6px;padding-block-start:6px}
+.recovery-hint .recovery-sources{margin-top:7px;font-size:.85rem}
+@media(max-width:370px){.recovery-strip{align-items:flex-start;flex-direction:column}}
+/* Transition practice — matches the application's existing light/dark palette. */
+.drift-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 13px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--wash)}
+.drift-strip b,.drift-strip small{display:block;line-height:1.7}
+.drift-strip button{flex-shrink:0}
+.drift-panel{direction:rtl;display:grid;gap:13px}
+.drift-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.drift-heading h3{font-size:19px}
+.drift-status{border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--wash);color:var(--green);border:1px solid var(--line)}
+.drift-status[data-state="review"]{background:var(--tint);color:var(--gold);border-color:var(--edge)}
+.drift-status[data-state="mastered"]{background:var(--green);color:var(--paper)}
+.drift-counters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.drift-count{border:1px solid var(--line);border-radius:12px;background:var(--paper);padding:9px 11px}
+.drift-count b,.drift-count span{display:block}
+.drift-count b{font-size:23px;color:var(--green);line-height:1.35}
+.drift-count span{font-size:12px;color:var(--soft)}
+.drift-warning{background:var(--tint);border:1px solid var(--edge);border-inline-start:4px solid var(--gold);border-radius:12px;padding:12px;color:var(--ink);font-size:14px}
+.drift-card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:12px}
+.drift-card h3{color:var(--green);margin-bottom:5px}
+.drift-tail{background:var(--wash);border-radius:14px;padding:10px 12px;text-align:center}
+.drift-tail .quran{padding:4px 0;font-size:clamp(23px,4.7vw,30px);overflow-wrap:anywhere}
+.drift-tail small{display:block}
+.drift-panel .quickrow{margin:0!important}
+.drift-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.drift-actions button{min-height:48px}
+.drift-actions .wide{grid-column:1/-1}
+.drift-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.drift-edge{display:flex;flex-direction:column;gap:3px;min-height:65px;line-height:1.4;padding:8px 3px}
+.drift-edge span{font-size:11px;color:var(--soft);font-weight:500}
+.drift-edge[data-state="mastered"]{border-color:var(--green);background:var(--wash)}
+.drift-edge[data-state="review"]{border-color:var(--gold);background:var(--tint)}
+.drift-steps{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.drift-steps span{background:var(--wash);border:1px solid var(--line);padding:8px;border-radius:9px;text-align:center;font-size:13px}
+.drift-panel .drift-meaning-options{display:grid;gap:8px}
+.drift-panel .drift-meaning-options button{text-align:right;justify-content:flex-start;line-height:1.65;min-height:48px}
+.drift-message{border:1px solid var(--line);background:var(--wash);padding:9px 12px;border-radius:12px;color:var(--ink);font-size:14px}
+.drift-reason{font-size:13px}
+@media(min-width:560px){.drift-counters{grid-template-columns:repeat(4,minmax(0,1fr))}.drift-map{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:390px){.drift-strip{padding:9px;gap:7px}.drift-strip b{font-size:13px}.drift-strip small{font-size:11px}.drift-strip button{font-size:13px;padding:8px}.drift-actions button{font-size:13px}}
+
+.smart-hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#123b32,#21624c);color:#fffdf1;border:1px solid #456b55;border-radius:20px;padding:18px;margin:0 0 14px;box-shadow:var(--shade)}
+.smart-hero h2{font-size:21px;color:#fffdf1}
+.smart-hero p{color:#d9ecdf;font-size:14px;margin:5px 0 13px}
+.smart-hero .smart-main-action{width:100%;min-height:49px;background:#a1e3bc;color:#123d32;border:0;font-size:17px}
+.smart-hero .smart-small-action{color:#d9ecdf;background:transparent;border-color:#98c7ac77;font-size:13px;margin-top:7px;width:100%;min-height:38px}
+.smart-panel{display:grid;gap:13px}
+.smart-head{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.smart-head h3{font-size:19px;color:var(--green)}
+.smart-tag{border:1px solid var(--line);color:var(--soft);background:var(--wash);border-radius:24px;padding:4px 10px;font-size:12px}
+.smart-card{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.smart-card h3{color:var(--green);margin-bottom:5px}
+.smart-text{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center}
+.smart-text .quran{padding:0;line-height:2.2;overflow-wrap:anywhere}
+.smart-hidden{padding:22px 15px;background:var(--wash);border:1px dashed var(--green);border-radius:14px;text-align:center}
+.smart-hidden svg{width:32px;height:32px;color:var(--green)}
+.smart-hidden strong{display:block;font-size:18px;color:var(--green)}
+.smart-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.smart-actions button{min-height:48px}
+.smart-actions .wide{grid-column:1/-1}
+.smart-panel .quickrow{margin:0!important}
+.smart-panel .smart-card details{border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.smart-panel details summary{color:var(--green);font-weight:700}
+.smart-panel .smart-steps{margin:8px 0;padding-inline-start:22px}
+.smart-panel .smart-steps li+li{margin-top:5px}
+.smart-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.smart-stat{background:var(--wash);border:1px solid var(--line);padding:10px 12px;line-height:1.5;border-radius:12px}
+.smart-stat b{display:block;color:var(--green);font-size:22px}
+.smart-stat small{font-size:12px}
+.smart-card .smart-metric{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;gap:8px}
+.smart-card .smart-metric:last-child{border-bottom:0}
+.smart-status{border-inline-start:4px solid var(--green);background:var(--wash);border-radius:10px;padding:10px 12px;font-size:14px}
+.smart-status.warn{border-color:var(--gold);background:var(--tint)}
+.smart-field{display:grid;grid-template-columns:1fr 1fr;gap:9px;align-items:start}
+.smart-field label{font-size:13px;color:var(--soft)}
+.smart-field select{margin:5px 0!important}
+.smart-card .smart-verse-small{font-size:23px;margin-top:7px}
+.smart-compare{background:var(--tint);border:1px solid var(--edge);padding:10px;border-radius:12px;margin:8px 0}
+.smart-compare small{color:var(--gold);font-weight:700}
+.smart-compare .quran{font-size:23px;padding:3px 0}
+.smart-panel audio{width:100%;display:block}
+@media(max-width:370px){.smart-hero{padding:14px}.smart-hero h2{font-size:18px}.smart-actions button{padding:7px;font-size:13px}}
+
+.verse-slip-strip{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--wash);border:1px solid var(--line);border-radius:14px;margin:12px 0;padding:12px}
+.verse-slip-strip b,.verse-slip-strip small{display:block;line-height:1.7}
+.verse-slip-strip button{flex-shrink:0}
+.smart-prealert{background:var(--tint);border:1px solid var(--edge);border-inline-start:4px solid var(--gold);border-radius:12px;padding:10px 12px;font-size:14px}
+.smart-prealert b{display:block;color:var(--gold);margin-bottom:2px}
+.smart-segments{display:grid;gap:8px}
+.smart-segment{display:block;text-align:right;width:100%;padding:9px 12px;background:var(--paper);border-color:var(--line);border-radius:12px}
+.smart-segment small{display:block;color:var(--green);font-weight:700}
+.smart-segment .quran{display:block;text-align:right;font-size:clamp(22px,4.6vw,28px);padding:2px 0;line-height:1.9}
+.smart-segment .smart-scene{display:block;font-size:13px;color:var(--soft)}
+.smart-focus{border:1px solid var(--edge);background:var(--tint);padding:12px;border-radius:13px}
+.smart-focus h3{color:var(--gold)}
+.smart-focus .quran{padding:3px 0;text-align:center}
+.verse-map-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.verse-map-cell{display:flex;flex-direction:column;gap:3px;min-height:64px;line-height:1.4;padding:7px 2px;overflow-wrap:anywhere}
+.verse-map-cell span{font-size:10px;color:var(--soft);font-weight:500}
+.verse-map-cell[data-state="review"]{border-color:var(--gold);background:var(--tint)}
+.verse-map-cell[data-state="due"]{border-color:var(--green);background:var(--wash)}
+.verse-map-cell[data-state="passed"]{border-color:var(--green)}
+@media(min-width:520px){.verse-map-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:370px){.verse-slip-strip{padding:8px;gap:7px}.verse-slip-strip b{font-size:13px}.verse-slip-strip small{font-size:11px}.verse-slip-strip button{font-size:12px;padding:6px 8px}.verse-map-cell span{font-size:9px}}
+
 </style>
 </head>
 <body>
@@ -261,7 +378,23 @@ progress{width:100%;accent-color:var(--green)}
 </header>
 <nav aria-label="أقسام التعلّم"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap">
+ <section class="smart-hero" aria-label="مسار الحفظ الذكي">
+   <h2>احفظي بذكاء، خطوة بخطوة</h2>
+   <p id="smartOverview">مسار واحد للفهم والتسميع والمراجعة حسب مستواكِ</p>
+   <button type="button" class="smart-main-action" data-act="smart-menu">ابدئي الحفظ الذكي</button>
+   <button type="button" class="smart-small-action" data-act="smart-dashboard">بصمة الحفظ الفردية</button>
+   <button type="button" class="smart-small-action" data-act="smart-verse-map">خريطة التعثّر للآيات ١–٨٨</button>
+ </section>
+
  <div class="pilot-strip"><div><b>نسخة تجريبية كاملة · الآيات ١–٨٨</b><small>متشابهات خارج السورة وتدريب جديد</small></div><button type="button" data-act="pilot-quiz" class="action">ابدئي التحدّي</button></div>
+ <section class="pilot-strip recovery-strip" aria-label="تدريب الاسترجاع">
+  <div><b>مساعدة عند التعثّر</b><small>تلميحات متدرّجة لثلاثة مواضع من الآيات ٧–١٣</small></div>
+  <button type="button" data-act="recovery-open" class="action">جرّبي التدريب</button>
+ </section>
+ <section class="drift-strip" aria-label="خريطة مواضع التعثّر">
+  <div><b>خريطة الانتقالات بين الآيات</b><small id="driftOverview">٨٧ انتقالًا بين الآيات</small></div>
+  <button type="button" data-act="drift-menu" class="action">الانتقالات</button>
+ </section>
  <div id="lessonbar"></div>
  <div id="memory"></div>
  <article id="versePanel" class="paper">
@@ -272,6 +405,7 @@ progress{width:100%;accent-color:var(--green)}
    <div class="split"><span id="audioStatus" role="status"></span><a id="directAudio" target="_blank" rel="noopener">فتح التلاوة</a></div>
   </div>
  </article>
+ <section class="verse-slip-strip" id="verseSlipPanel" aria-label="تدريب التعثّر في الآية الحالية"></section>
  <div id="body"></div>
  <div id="rating"></div>
  <div id="bottom"></div>
@@ -401,7 +535,7 @@ function shortcut(){
  const related=total?button('related',icon('compare')+'مقارنة ('+arabic(total)+')','','aria-label="مقارنات هذه الآية"'):'';
  $('quick').innerHTML=listen+(inRecall
   ?button(S.level?'level:0':'level:3',icon('view')+(S.level?'كشف النصّ':'إخفاء النصّ'))+button('tab:learn','العودة للحفظ')
-  :button('tab:recall',icon('voice')+'تسميع')+related);
+  :button('tab:recall',icon('voice')+'تسميع')+related)+(S.n<V.length?button('drift-start:'+S.n,'تدريب الانتقال'):'');
  updateSound();
 }
 function learn(){
@@ -511,6 +645,9 @@ function render(){
   if(S.mode==='recall')recall();else learn();
   rating();
  }
+ paintDriftStrip();
+ paintSmartHero();
+ paintVerseSlip();
 }
 function go(n,mode=S.mode){
  if(!Number.isInteger(n)||n<1||n>V.length)return;
@@ -639,11 +776,11 @@ function progress(){
  <div class="split"><span>إتقان متقدّم · ${arabic(mastered)}</span><span>مستحقّة · ${arabic(left.length)}</span></div>
  <div class="quickrow">${button('review','المراجعة المستحقّة','action',left.length?'':'disabled')}${button('quiz','اختبار عشوائي')}</div>
  <div class="grid">${left.map(v=>button('due:'+v.n,arabic(v.n))).join('')}</div>
- <div class="box"><h3>نسخة التقدّم</h3><p class="muted">يُحفَظ تقدّمك على هذا الجهاز والمتصفّح. انقلي النسخة لاستعادتها على جهاز آخر.</p>
+ <div class="box"><h3>نسخة التقدّم</h3><p class="muted">يُحفَظ تقدّمك على هذا الجهاز والمتصفّح. تضمّ النسخة تقييم الآيات وخريطة التعثّر وبصمة الحفظ، ويمكن استعادتها على جهاز آخر.</p>
  <div class="quickrow">${button('backup','حفظ نسخة التقدّم')}${button('restore','استعادة التقدّم')}</div><p role="status" id="restoreStatus"></p></div>`);
 }
 function backup(){
- const url=URL.createObjectURL(new Blob([JSON.stringify({surah:28,R})],{type:'application/json'}));
+ const url=URL.createObjectURL(new Blob([JSON.stringify({surah:28,R,drift:driftLog,smart:smartLog})],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='qasas-progress.json';a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
@@ -653,8 +790,16 @@ $('restore').onchange=async e=>{
  try{
   const x=JSON.parse(await file.text());
   if(x.surah!==28||!validProgress(x.R))throw Error();
-  if(Object.keys(R).length&&!confirm('استبدال التقدّم الحالي بالنسخة المختارة؟'))return;
-  R=x.R;const ok=put('qsl-qasas-v2',JSON.stringify(R));
+  const importedDrift=Object.hasOwn(x,'drift')?readDrift(x.drift):undefined;
+  if(importedDrift===null)throw Error();
+  const importedSmart=Object.hasOwn(x,'smart')?smartRead(x.smart):undefined;
+  if(importedSmart===null)throw Error();
+
+
+  if((Object.keys(R).length||(importedDrift!==undefined&&Object.keys(driftLog).length)||(importedSmart!==undefined&&Object.keys(smartLog.records).length))&&!confirm('استبدال التقدّم الحالي بالنسخة المختارة؟'))return;
+  R=x.R;let ok=put('qsl-qasas-v2',JSON.stringify(R));
+  if(importedDrift!==undefined){driftLog=importedDrift;const driftSaved=put(DRIFT_STORAGE,JSON.stringify(driftLog));ok=ok&&driftSaved;}
+  if(importedSmart!==undefined){smartLog=importedSmart;const smartSaved=put(SMART_STORAGE,JSON.stringify(smartLog));ok=ok&&smartSaved;}
   $('picker').close();render();toast(ok?'استُعيد التقدّم':'تمّت الاستعادة لهذه الجلسة فقط.');
  }catch{status.textContent='تعذّرت الاستعادة. اختاري ملف تقدّم صالحًا لسورة القصص.'}
  finally{e.target.value=''}
@@ -702,6 +847,631 @@ function review(n){
  if(!n)return;
  S.level=3;S.cumulative=false;go(n,'recall');
 }
+const recoveryCases = [
+ {
+  title: 'ترتيب أجزاء الآية',
+  refs: 'القصص · الآية ٧',
+  task: 'سمّعي الآية ٧ كاملة. ركّزي على ترتيب ما يأتي بعد ذكر اليمّ.',
+  cue: 'تخيّلي مجموعتين بعد ذكر اليمّ. ارفعي إصبعين للمجموعة الأولى، ثم إصبعين للثانية.',
+  link: 'نهيٌ عن الخوف ثم الحزن، وبعدهما وعد الردّ ثم الوعد بجعله من المرسلين.',
+  opening: [[7,13,14]],
+  answer: [[7,1,22]],
+  source: [7]
+ },
+ {
+  title: 'تمييز خاتمتين متشابهتين',
+  refs: 'القصص · الآيتان ٩ و١١',
+  task: 'كلتا الآيتين تنتهي بـ «وَهُمْ لَا يَشْعُرُونَ». استرجعي ما قبل هذه الخاتمة في كل موضع.',
+  cue: 'استحضري يدًا قرب العين للمشهد الأول، ومسارًا جانبيًا للمشهد الثاني.',
+  link: 'في الآية ٩ تتحدّث امرأة فرعون عن اتخاذه ولدًا، وفي الآية ١١ تتبّعته أخته من جانب.',
+  opening: [[9,13,13],[11,6,6]],
+  answer: [[9,13,18],[11,6,10]],
+  source: [9,11]
+ },
+ {
+  title: 'الانتقال إلى الآية التالية',
+  refs: 'القصص · من الآية ١٢ إلى الآية ١٣',
+  task: 'سمّعي ختام الآية ١٢، ثم حاولي البدء من الآية ١٣ ومواصلة تسميعها.',
+  cue: 'ارسمي في ذهنك باب بيت، ثم سهمًا يعود إلى نقطة البداية.',
+  link: 'بعد عرض الكفالة يأتي ردّ موسى إلى أمّه، وفيه يتحقّق وعد الآية ٧.',
+  opening: [[13,1,1]],
+  answer: [[12,14,16],[13,1,17]],
+  source: [7,12,13]
+ }
+];
+const recoveryKey = 'qsl-qasas-recovery-v1';
+const recoveryLabels = ['بلا تلميح','بعد الإشارة','بعد الربط بالمعنى','بعد ظهور بداية الموضع','بعد كشف النصّ','تحتاج إلى إعادة'];
+const recoveryHints = ['الإشارة الذهنية','الربط بالمعنى','بداية الموضع','النص للمقارنة'];
+const dayMs = 86400000;
+let recoveryLog = {};
+try {
+ const saved = JSON.parse(get(recoveryKey, '{}'));
+ if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+  for (const [index, attempt] of Object.entries(saved)) {
+   if (/^[0-2]$/.test(index) && attempt && Number.isInteger(attempt.level) &&
+       attempt.level >= 0 && attempt.level < recoveryLabels.length &&
+       Number.isInteger(attempt.streak) && attempt.streak >= 0 && attempt.streak <= 3 &&
+       Number.isFinite(attempt.due) && Math.abs(attempt.due) < 8640000000000000) {
+    recoveryLog[index] = attempt;
+   }
+  }
+ }
+} catch {}
+let recovery;
+
+function focusRecovery(selector) {
+ $('dialogBody').querySelector(selector)?.focus({preventScroll:true});
+}
+function recoveryDate(attempt) {
+ if (!attempt) return 'لم تجرّبيها بعد';
+ if (attempt.due <= Date.now()) return 'جاهزة للمراجعة الآن';
+ if (attempt.due - Date.now() <= dayMs) return 'المراجعة خلال ٢٤ ساعة';
+ return 'المراجعة بعد ' + arabic(Math.ceil((attempt.due - Date.now()) / dayMs)) + ' أيام';
+}
+function recoveryMenu(message = '') {
+ recovery = null;
+ const now = Date.now();
+ const due = recoveryCases.reduce((n, _, i) => n + Number(Boolean(recoveryLog[i] && recoveryLog[i].due <= now)), 0);
+ const ready = due ? 'مواضع حان موعدها الآن: ' + arabic(due) : '';
+ dialog('مساعدة عند التعثّر', `
+  <p class="muted">اختاري أين يتوقّف تسميعك. ابدئي من الذاكرة، ثم افتحي تلميحًا واحدًا عند الحاجة.</p>
+  ${message ? `<p class="pilot-feedback" role="status">${message}</p>` : ''}
+  ${ready ? `<p class="muted">${ready}</p>` : ''}
+  <ul class="recovery-list">${recoveryCases.map((item, i) => {
+   const attempt = recoveryLog[i];
+   return `<li>${button('recovery-start:'+i,
+     `<strong>${item.title}</strong><small>${item.refs}</small><span>${attempt ? recoveryLabels[attempt.level]+' · ' : ''}${recoveryDate(attempt)}</span>`,
+     'recovery-item')}</li>`;
+  }).join('')}</ul>
+  <p class="muted recovery-note">تقييم ذاتي. نتائج هذا التدريب محفوظة في هذا المتصفّح على جهازك.</p>`);
+ focusRecovery('.recovery-item');
+}
+function recoveryExcerpts(ranges) {
+ return ranges.map(([n, a, b]) =>
+  `<div class="recovery-excerpt"><small>الآية ${arabic(n)}</small><p class="quran">${textOf(n,a,b)}</p></div>`
+ ).join('');
+}
+function paintRecovery(focus) {
+ const item = recoveryCases[recovery.index];
+ const levels = [
+  () => `<p>${item.cue}</p>`,
+  () => `<p>${item.link}</p>`,
+  () => recoveryExcerpts(item.opening),
+  () => recoveryExcerpts(item.answer) + `<p class="recovery-sources">راجعي في المصحف ${item.source.map(n => `<a href="https://quran.com/ar/al-qasas/${n}" target="_blank" rel="noopener">الآية ${arabic(n)}</a>`).join(' · ')}</p>`
+ ];
+ const last = recovery.level === levels.length;
+ dialog(item.title, `
+  <section class="recovery-exercise">
+   <p class="muted">${item.refs}</p>
+   <p class="recovery-task" tabindex="-1">${item.task}</p>
+   <div class="recovery-hints" aria-live="polite">${levels.slice(0, recovery.level).map((draw,i) =>
+    `<section class="recovery-hint"><h3>${recoveryHints[i]}</h3>${draw()}</section>`
+   ).join('')}</div>
+   <div class="quickrow">
+    ${last ? '' : button('recovery-hint', 'أحتاج تلميحًا')}
+    ${button('recovery-solved', last ? 'راجعت النصّ' : 'استرجعت الموضع', 'action')}
+    ${button('recovery-repeat', 'أحتاج إعادة التدريب')}
+   </div>
+   ${button('recovery-open', 'العودة إلى أنواع التعثّر', 'compact')}
+  </section>`);
+ if (focus) focusRecovery(focus);
+}
+function startRecovery(index) {
+ if (!recoveryCases[index]) return;
+ recovery = {index, level:0};
+ paintRecovery('.recovery-task');
+}
+function finishRecovery(needsRepeat) {
+ if (!recovery) return;
+ const {index, level} = recovery;
+ const previous = recoveryLog[index];
+ const now = Date.now();
+ const streak = needsRepeat || level > 0 ? 0 : Math.min(3, (previous?.streak || 0) + Number(!previous || previous.due <= now));
+ const interval = needsRepeat ? 0 : level >= 3 ? 1 : level > 0 ? 2 : [1,3,7,14][streak];
+ const due = !needsRepeat && level === 0 && previous?.level === 0 && previous.due > now ? previous.due : now + interval * dayMs;
+ recoveryLog[index] = {level:needsRepeat ? 5 : level, streak, due};
+ const saved = put(recoveryKey, JSON.stringify(recoveryLog));
+ const message = needsRepeat ? 'يمكنك إعادة هذا التدريب الآن.' : 'سُجّلت المحاولة. '+recoveryDate(recoveryLog[index])+'.';
+ recoveryMenu(saved ? message : 'سُجّلت المحاولة لهذه الجلسة. تعذّر حفظها في المتصفّح.');
+}
+
+// Transition practice: source text and links come from the app's original 88-verse data.
+// This is self-assessment, not speech recognition, clinical diagnosis, or a tafsir.
+const DRIFT_STORAGE='qasas_cognitive_drift_v1';
+const DRIFT_SPACING=12*60*60*1000;
+const DRIFT_REASONS={
+ lexical:{label:'لفظ أو ترتيب',advice:'راجعي الكلمات الأخيرة وبداية الآية التالية، ثم أعيدي الانتقال من الذاكرة.'},
+ overlap:{label:'متشابهات',advice:'راجعي المواضع المشابهة في تبويب المتشابهات وميّزي بداية الآية التالية.'},
+ breath_pause:{label:'نَفَس أو وقف',advice:'راجعي موضع الوقف والابتداء مع معلمة متقنة؛ تقسيم التدريب ليس حكمًا للوقف.'},
+ semantic_gap:{label:'فجوة الربط بالمعنى',advice:'استخدمي رابط المعنى بين الآيتين ثم استرجعي بدايتهما دون كشف النص.'}
+};
+const DRIFT_EDGES=V.slice(0,-1).map(v=>({n:v.n,id:v.n+'_'+(v.n+1),hint:v.next||'',title:v.title,nextTitle:verse(v.n+1).title}));
+const driftAscii=n=>Number.isInteger(n)&&n>=1&&n<=DRIFT_EDGES.length;
+function freshEdge(){return {drift_counts:{lexical:0,overlap:0,breath_pause:0,semantic_gap:0},last_drift_at:null,last_pass_at:null,passes_spaced:0,last_practice_at:null,last_reason:null}}
+function goodDate(v){return v===null||(typeof v==='number'&&Number.isFinite(v)&&v>=0&&v<=8640000000000000)}
+function readDrift(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))return null;
+ const out={};
+ for(const [id,x] of Object.entries(raw)){
+   if(!DRIFT_EDGES.some(e=>e.id===id)||!x||typeof x!=='object')return null;
+   const y=freshEdge();
+   if(!x.drift_counts||Object.keys(DRIFT_REASONS).some(k=>!Number.isSafeInteger(x.drift_counts[k])||x.drift_counts[k]<0))return null;
+   for(const k of Object.keys(DRIFT_REASONS))y.drift_counts[k]=x.drift_counts[k];
+   // Accept the ISO dates used by the supplied prototype as well as epoch milliseconds.
+   for(const k of ['last_drift_at','last_pass_at','last_practice_at']){
+    const value=x[k]??null;
+    y[k]=typeof value==='string'?Date.parse(value):value;
+    if(!goodDate(y[k]))return null;
+   }
+   if(!Number.isInteger(x.passes_spaced)||x.passes_spaced<0||x.passes_spaced>2)return null;
+   y.passes_spaced=x.passes_spaced;
+   y.last_reason=Object.hasOwn(DRIFT_REASONS,x.last_reason)?x.last_reason:null;
+   // A previous error invalidates earlier passes. Old prototype kept last_pass_at after a slip.
+   if(y.passes_spaced>0&&(y.last_pass_at===null||(y.last_drift_at!==null&&y.last_pass_at<y.last_drift_at)))y.passes_spaced=0;
+   if(y.passes_spaced===0)y.last_pass_at=null;
+   out[id]=y;
+ }
+ return out;
+}
+let driftLog={};
+try{const loaded=readDrift(JSON.parse(get(DRIFT_STORAGE,'{}')));if(loaded)driftLog=loaded}catch{}
+const driftState=n=>driftLog[DRIFT_EDGES[n-1].id]||freshEdge();
+const driftSlips=s=>Object.values(s.drift_counts).reduce((a,b)=>a+b,0);
+function driftStatus(s,now=Date.now()){
+ if(s.passes_spaced>=2)return 'mastered';
+ if(s.passes_spaced===1)return now-s.last_pass_at>=DRIFT_SPACING?'ready':'waiting';
+ if(driftSlips(s)>0||s.last_practice_at!==null)return 'review';
+ return 'new';
+}
+const driftLabels={mastered:'مُتقَن ذاتيًا',ready:'حان موعد الاجتياز الثاني',waiting:'موعد لاحق',review:'بحاجة إلى تدريب',new:'لم يُختبر'};
+function driftTransition(s,event,now=Date.now()){
+ const y={...s,drift_counts:{...s.drift_counts}};
+ if(event.type==='slip'&&Object.hasOwn(DRIFT_REASONS,event.reason)){
+   y.drift_counts[event.reason]=Math.min(Number.MAX_SAFE_INTEGER,y.drift_counts[event.reason]+1);
+   y.last_drift_at=now;y.last_practice_at=now;y.last_pass_at=null;y.passes_spaced=0;y.last_reason=event.reason;
+   return {state:y,result:'slip'};
+ }
+ if(event.type==='assisted'){y.last_practice_at=now;return {state:y,result:'assisted'}}
+ if(event.type!=='pass')return {state:y,result:'invalid'};
+ y.last_practice_at=now;
+ if(y.passes_spaced>=2)return {state:y,result:'already'};
+ if(y.passes_spaced===0){y.passes_spaced=1;y.last_pass_at=now;return {state:y,result:'first'}}
+ if(now-y.last_pass_at<DRIFT_SPACING)return {state:y,result:'waiting'};
+ y.passes_spaced=2;y.last_pass_at=now;
+ return {state:y,result:'mastered'};
+}
+function driftDate(s,now=Date.now()){
+ const remaining=Math.max(0,DRIFT_SPACING-(now-s.last_pass_at));
+ const minutes=Math.ceil(remaining/60000);
+ return minutes>=60?arabic(Math.ceil(minutes/60))+' ساعة':arabic(minutes)+' دقيقة';
+}
+function driftSave(n,state){
+ driftLog[DRIFT_EDGES[n-1].id]=state;
+ return put(DRIFT_STORAGE,JSON.stringify(driftLog));
+}
+const driftEdgeLabel=n=>'الانتقال من '+arabic(n)+' إلى '+arabic(n+1);
+const driftBadge=s=>'<span class="drift-status" data-state="'+driftStatus(s)+'">'+driftLabels[driftStatus(s)]+'</span>';
+function driftSummary(now=Date.now()){
+ const s={new:0,review:0,ready:0,waiting:0,mastered:0};
+ for(const e of DRIFT_EDGES)s[driftStatus(driftState(e.n),now)]++;
+ return s;
+}
+function paintDriftStrip(){
+ const el=$('driftOverview');if(!el)return;
+ const c=driftSummary();el.textContent='٨٧ انتقالًا · '+arabic(c.mastered)+' مُتقَن ذاتيًا · '+arabic(c.review+c.ready)+' جاهز للتدريب';
+}
+let driftAttempt=null,driftFilter='all';
+function driftMenu(filter='all'){
+ driftAttempt=null;
+ driftFilter=['all','review','ready','waiting','mastered','new'].includes(filter)?filter:'all';
+ const c=driftSummary();
+ const visible=DRIFT_EDGES.filter(e=>driftFilter==='all'||driftStatus(driftState(e.n))===driftFilter);
+ const due=DRIFT_EDGES.filter(e=>['review','ready'].includes(driftStatus(driftState(e.n)))).sort((a,b)=>driftSlips(driftState(b.n))-driftSlips(driftState(a.n))||a.n-b.n);
+ const filters=[['all','الكلّ',87],['review','تحتاج تدريبًا',c.review],['ready','اجتياز ثانٍ',c.ready],['waiting','موعد لاحق',c.waiting],['mastered','مُتقَنة',c.mastered],['new','لم تُختبر',c.new]];
+ const card=(name,num)=>'<div class="drift-count"><b>'+arabic(num)+'</b><span>'+name+'</span></div>';
+ dialog('خريطة مواضع التعثّر',`<section class="drift-panel">
+  <p class="muted">تدرّبي على الانتقال بين كل آيتين متتاليتين. الإتقان هنا تقييم ذاتي يحتاج اجتيازين دون تلميح وبينهما ١٢ ساعة على الأقل.</p>
+  <div class="drift-counters">${card('مُتقَنة ذاتيًا',c.mastered)}${card('جاهزة للتدريب',c.review+c.ready)}${card('موعد لاحق',c.waiting)}${card('لم تُختبر',c.new)}</div>
+  <div class="drift-actions">${button('drift-start:'+Math.min(S.n,87),S.n===88?'تدريب الانتقال إلى ٨٨':'تدريب الانتقال الحالي','action')}${button('drift-start:'+(due[0]?.n||visible[0]?.n||1),due.length?'ابدئي بالمستحقّ':'لا مراجعة مستحقّة','',due.length?'':'disabled')}</div>
+  <div class="quickrow" aria-label="تصفية الانتقالات">${filters.map(([k,label,count])=>button('drift-filter:'+k,label+' ('+arabic(count)+')','compact',pressed(k===driftFilter))).join('')}</div>
+  ${visible.length?`<div class="drift-map">${visible.map(e=>{const s=driftState(e.n);return button('drift-start:'+e.n,'<b>'+arabic(e.n)+' إلى '+arabic(e.n+1)+'</b><span>'+driftLabels[driftStatus(s)]+'</span>','drift-edge','data-state="'+driftStatus(s)+'" aria-label="'+driftEdgeLabel(e.n)+'، '+driftLabels[driftStatus(s)]+'"')}).join('')}</div>`:'<p class="drift-message">لا توجد انتقالات بهذه الحالة الآن.</p>'}
+  <p class="muted">التقييم محفوظ على جهازكِ؛ لا يستمع التطبيق إلى صوتكِ ولا يحكم على تلاوتكِ.</p>
+ </section>`);
+}
+function driftStart(n){
+ if(!driftAscii(n))return;
+ driftAttempt={n,level:0,diagnosing:false,assessed:false,message:'',meaning:false,meaningAnswer:null};
+ driftPaint();
+}
+function driftPaint(){
+ if(!driftAttempt)return;
+ const a=driftAttempt,n=a.n,e=DRIFT_EDGES[n-1],s=driftState(n),status=driftStatus(s);
+ const tail=textOf(n,Math.max(1,words[n-1].length-3),words[n-1].length);
+ const opening=textOf(n+1,1,Math.min(3,words[n].length));
+ const recent=s.last_drift_at!==null&&Date.now()-s.last_drift_at>=0&&Date.now()-s.last_drift_at<=7*86400000;
+ const hint=recent&&s.last_reason?'<div class="drift-warning"><b>تنبيه من محاولاتكِ السابقة</b><p>'+DRIFT_REASONS[s.last_reason].advice+'</p></div>':'';
+ const counters=Object.entries(DRIFT_REASONS).map(([k,v])=>'<span>'+v.label+' · <b>'+arabic(s.drift_counts[k])+'</b></span>').join('');
+ const levelLabels=['إشارة الربط','بداية الآية التالية','كشف النص للمقارنة'];
+ const practiceText=a.assessed?'لقد سُجِّلت نتيجة المحاولة. يمكنكِ مراجعة الرابط أو الانتقال إلى اختبار المعنى.':'اقرئي خاتمة الآية، ثم سمّعي الآية التالية غيبًا. لا تفتحي التلميح إلا عند الحاجة.';
+ const action= a.assessed
+  ?`<div class="drift-actions">${button('drift-meaning','اختبار الربط بالمعنى','action')}${button('drift-start:'+n,'محاولة جديدة')}</div>`
+  :`<div class="drift-actions">${a.level===0?button('drift-pass','استرجعتُ دون تلميح','action'):button('drift-assisted','راجعتُ بمساعدة','action')}${button('drift-slip','تعثّرتُ هنا','drift-reason')}${a.level<3?button('drift-hint','أحتاج '+levelLabels[a.level],'wide'):''}</div>`;
+ const diagnosis=a.diagnosing&&!a.assessed?`<div class="drift-card"><h3>ما سبب التعثّر؟</h3><div class="drift-actions">${Object.entries(DRIFT_REASONS).map(([k,v])=>button('drift-reason:'+k,v.label,'drift-reason')).join('')}</div>${button('drift-cancel-diagnosis','إلغاء','compact')}</div>`:'';
+ const hints=`${a.level>=1?`<div class="drift-card"><h3>رابط الحفظ (اجتهاد تعليمي)</h3><p>${e.hint}</p></div>`:''}${a.level>=2?`<div class="drift-tail"><small>بداية الآية ${arabic(n+1)}</small><div class="quran">${opening}</div></div>`:''}${a.level>=3?`<div class="drift-tail"><small>الآية ${arabic(n+1)} للمقارنة</small><div class="quran">${verse(n+1).t}${end(n+1)}</div><a href="https://quran.com/ar/al-qasas/${n+1}" target="_blank" rel="noopener">راجعي الآية في المصحف</a></div>`:''}`;
+ const meaning=a.meaning?driftMeaningHtml(a):'';
+ dialog('تدريب الانتقال',`<section class="drift-panel">
+ <div class="drift-heading"><h3>${driftEdgeLabel(n)}</h3>${driftBadge(s)}</div>
+ <p class="muted">${practiceText}</p>
+ ${hint}
+ <div class="drift-tail"><small>خاتمة الآية ${arabic(n)} · نقطة الانطلاق</small><div class="quran">${tail}${end(n)}</div></div>
+ ${a.message?`<p class="drift-message" role="status">${a.message}</p>`:''}
+ ${action}${diagnosis}
+ ${a.assessed&&a.level<3?button('drift-hint','عرض '+levelLabels[a.level],'compact'):''}
+ ${hints}${meaning}
+ <div class="drift-card"><h3>محاولات الإتقان</h3><progress max="2" value="${s.passes_spaced}" aria-label="عدد الاجتيازات المتباعدة"></progress><p class="muted">اجتيازات بلا تلميح: ${arabic(s.passes_spaced)} من ٢${status==='waiting'?' · الاجتياز الثاني بعد نحو '+driftDate(s):''}</p></div>
+ <div class="drift-card"><h3>خريطة أسباب التعثّر</h3><div class="drift-steps">${counters}</div></div>
+ <div class="drift-actions">${button('drift-start:'+(n-1),'الانتقال السابق','',n===1?'disabled':'')}${button('drift-start:'+(n+1),'الانتقال التالي','',n===87?'disabled':'')}${smartLinkActive&&smartActive()?button('smart-resume','عودة إلى مسار الحفظ الذكي','action wide'):''}${button('drift-menu','العودة إلى الخريطة','wide')}</div>
+ </section>`);
+}
+function driftRecord(type,reason){
+ if(!driftAttempt||driftAttempt.assessed)return;
+ const a=driftAttempt;
+ if(type==='pass'&&a.level>0)return;
+ if(type==='slip'&&!Object.hasOwn(DRIFT_REASONS,reason))return;
+ const {state,result}=driftTransition(driftState(a.n),{type,reason});
+ if(result==='invalid')return;
+ const saved=driftSave(a.n,state);
+ const messages={
+  first:'أحسنتِ! سُجّل الاجتياز الأول بلا تلميح. أعيدي الاختبار بعد ١٢ ساعة على الأقل.',
+  waiting:'أحسنتِ! هذه المحاولة تدريب مفيد، لكن لا يُحتسب الاجتياز الثاني قبل مرور ١٢ ساعة على الاجتياز الأول.',
+  mastered:'أُكمل الاجتيازان المتباعدان بلا تلميح. استمرّي في المراجعة الدورية.',
+  already:'هذه العتبة مُتقَنة وفق تقييمكِ السابق. سُجّلت المراجعة.',
+  slip:'سُجّل سبب التعثّر. عودي إلى الرابط وابدئي تدريبًا جديدًا. أعيد احتساب الاجتيازين من البداية.',
+  assisted:'سُجّلت مراجعة بمساعدة. لا تُحتسب ضمن الاجتيازين المستقلَّين.'
+ };
+ a.assessed=true;a.diagnosing=false;a.message=messages[result]+(saved?'':' تعذّر الحفظ المحلي؛ النتيجة لهذه الجلسة فقط.');
+ paintDriftStrip();driftPaint();
+}
+function driftMeaningOptions(n){
+ const correct=verse(n+1).title;
+ const candidates=[...V.slice(n+1,n+5),...V.slice(Math.max(0,n-4),n),...V].map(x=>x.title).filter(t=>t!==correct);
+ const other=[...new Set(candidates)].slice(0,2);
+ const answerIndex=n%3;
+ other.splice(answerIndex,0,correct);
+ return {options:other,answerIndex};
+}
+function driftMeaningHtml(a){
+ const n=a.n,{options,answerIndex}=driftMeaningOptions(n);
+ const chosen=a.meaningAnswer;
+ const answer=chosen===null?'':`<p class="drift-message" role="status">${chosen===answerIndex?'أحسنتِ! الرابط صحيح.':'راجعي موضوع الآية التالية.'} الموضوع: ${options[answerIndex]}.</p><p class="muted">${DRIFT_EDGES[n-1].hint}</p>`;
+ return `<div class="drift-card"><h3>الضبط بالمعنى</h3><p>ما موضوع الآية التالية بحسب بطاقة الحفظ؟</p><div class="drift-meaning-options">${options.map((t,i)=>button('drift-meaning-answer:'+i,t,'',chosen!==null?'disabled '+pressed(chosen===i):'')).join('')}</div>${answer}<p class="muted">سؤال ربط تعليمي منفصل عن تقييم الحفظ.</p></div>`;
+}
+
+// A local, self-assessed tutor. Review intervals are prototype heuristics, not guarantees.
+const SMART_STORAGE='qsl-qasas-smart-v1';
+const SMART_DAY=86400000;
+const SMART_INTERVALS=[1,3,7,14,30];
+const SMART_REASON={
+ lexical:'لفظ أو ترتيب',overlap:'متشابهات',breath_pause:'نَفَس أو وقف',semantic_gap:'ربط بالمعنى'
+};
+const SMART_HINTS=['بلا تلميح','إشارة ذهنية','مفتاح الحفظ','بداية الآية','النص الكامل'];
+const smartDateValid=v=>Number.isFinite(v)&&v>=0&&v<=8640000000000000;
+const smartN=n=>Number.isInteger(n)&&n>=1&&n<=V.length;
+function smartFresh(){
+ return {attempts:0,passes:0,assisted:0,errors:0,seconds:0,level:0,due:null,last:null,lastResult:null,
+ reasons:{lexical:0,overlap:0,breath_pause:0,semantic_gap:0},hints:[0,0,0,0,0],segments:{},lastStep:null,lastReason:null,lastSlipAt:null};
+}
+function smartFreshLog(){return {records:{},history:[]}}
+const smartAllowedResults=['pass','assisted','slip'];
+function smartRead(raw){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||!raw.records||typeof raw.records!=='object'||Array.isArray(raw.records)||!Array.isArray(raw.history)||raw.history.length>1000)return null;
+ const out=smartFreshLog();
+ const count=v=>Number.isSafeInteger(v)&&v>=0;
+ for(const [k,v] of Object.entries(raw.records)){
+  if(!/^([1-9]|[1-8][0-9])$/.test(k)||!smartN(+k)||!v||typeof v!=='object')return null;
+  if(!['attempts','passes','assisted','errors','seconds','level'].every(f=>count(v[f]))||v.level>5||
+      v.attempts!==v.passes+v.assisted+v.errors||!(v.last===null||smartDateValid(v.last))||
+      !(v.due===null||smartDateValid(v.due))||!(v.lastResult===null||smartAllowedResults.includes(v.lastResult))||
+      !v.reasons||!Object.keys(SMART_REASON).every(k=>count(v.reasons[k]))||
+      !Array.isArray(v.hints)||v.hints.length!==5||!v.hints.every(count))return null;
+  out.records[k]={...smartFresh(),attempts:v.attempts,passes:v.passes,assisted:v.assisted,errors:v.errors,seconds:v.seconds,level:v.level,due:v.due,last:v.last,lastResult:v.lastResult,
+   reasons:Object.fromEntries(Object.keys(SMART_REASON).map(k=>[k,v.reasons[k]])),hints:v.hints.slice()};
+  const segments=v.segments??{};
+  if(!segments||typeof segments!=='object'||Array.isArray(segments)||Object.entries(segments).some(([i,n])=>!/^\d$/.test(i)||+i>=verse(+k).steps.length||!count(n)))return null;
+  const lastStep=v.lastStep??null,lastReason=v.lastReason??null,lastSlipAt=v.lastSlipAt??null;
+  if(lastStep!==null&&(!Number.isInteger(lastStep)||lastStep<0||lastStep>=verse(+k).steps.length))return null;
+  if(lastReason!==null&&!Object.hasOwn(SMART_REASON,lastReason))return null;
+  if(lastSlipAt!==null&&!smartDateValid(lastSlipAt))return null;
+  out.records[k].segments={...segments};out.records[k].lastStep=lastStep;out.records[k].lastReason=lastReason;out.records[k].lastSlipAt=lastSlipAt;
+ }
+ for(const x of raw.history){
+  if(!x||!smartN(x.n)||!smartDateValid(x.at)||!count(x.seconds)||x.seconds>7200||!smartAllowedResults.includes(x.result)||!Number.isInteger(x.hint)||x.hint<0||x.hint>4)return null;
+  out.history.push({n:x.n,at:x.at,seconds:x.seconds,result:x.result,hint:x.hint});
+ }
+ return out;
+}
+let smartLog=smartFreshLog();
+try{const t=smartRead(JSON.parse(get(SMART_STORAGE,'null')));if(t)smartLog=t}catch{}
+const smartRec=n=>smartLog.records[n]||smartFresh();
+const smartDue=n=>smartRec(n).due!==null&&smartRec(n).due<=Date.now();
+const smartDueList=()=>V.map(v=>v.n).filter(smartDue).sort((a,b)=>smartRec(a).due-smartRec(b).due||smartRec(b).errors-smartRec(a).errors||a-b);
+function smartAdvance(r,result,reason,hint,seconds,now=Date.now(),step=null){
+ const s={...r,reasons:{...r.reasons},hints:r.hints.slice(),segments:{...r.segments}};
+ s.attempts++;s.seconds+=seconds;s.last=now;s.lastResult=result;s.hints[hint]++;
+ if(result==='pass'){
+  s.passes++;
+  if(s.level===0||s.due===null||s.due<=now){
+   s.level=Math.min(5,s.level+1);s.due=now+SMART_INTERVALS[s.level-1]*SMART_DAY;
+  }
+ }else{
+  if(result==='assisted')s.assisted++;
+  if(result==='slip'){s.errors++;if(Object.hasOwn(SMART_REASON,reason))s.reasons[reason]++;s.lastReason=Object.hasOwn(SMART_REASON,reason)?reason:null;s.lastStep=Number.isInteger(step)&&step>=0?step:null;s.lastSlipAt=now;if(s.lastStep!==null)s.segments[s.lastStep]=(s.segments[s.lastStep]||0)+1}
+  s.level=0;s.due=now;
+ }
+ return s;
+}
+function smartSave(n,result,reason,hint,seconds,step=null){
+ const now=Date.now();
+ smartLog.records[n]=smartAdvance(smartRec(n),result,reason,hint,seconds,now,step);
+ smartLog.history.push({n,at:now,seconds,result,hint});
+ smartLog.history=smartLog.history.slice(-1000);
+ return put(SMART_STORAGE,JSON.stringify(smartLog));
+}
+function smartTotals(now=Date.now()){
+ const rows=Object.values(smartLog.records), recent=smartLog.history.filter(x=>x.at>=now-7*SMART_DAY&&x.at<=now);
+ const sums=(a,k)=>a.reduce((t,x)=>t+(x[k]||0),0);
+ const reasons=Object.fromEntries(Object.keys(SMART_REASON).map(k=>[k,rows.reduce((t,x)=>t+x.reasons[k],0)]));
+ const recentPass=recent.filter(x=>x.result==='pass').length;
+ return {verses:rows.filter(r=>r.passes>0).length,due:smartDueList().length,attempts:sums(rows,'attempts'),
+  totalSeconds:sums(rows,'seconds'),passes:sums(rows,'passes'),assisted:sums(rows,'assisted'),reasons,recentSeconds:sums(recent,'seconds'),recentAttempts:recent.length,recentPass,
+  hints:SMART_HINTS.map((_,i)=>rows.reduce((t,x)=>t+x.hints[i],0))};
+}
+function smartDuration(seconds){return seconds<60?arabic(seconds)+' ث':arabic(Math.floor(seconds/60))+' د '+(seconds%60?arabic(seconds%60)+' ث':'')}
+function paintSmartHero(){
+ const e=$('smartOverview');if(!e)return;
+ const c=smartTotals();
+ e.textContent=c.attempts?'مراجعة بحسب أدائكِ · '+arabic(c.due)+' مستحقّة الآن':'مسار واحد للفهم والتسميع والمراجعة حسب مستواكِ';
+}
+let smartPlan=null,smartAttempt=null,smartClock=null,smartLinkActive=false;
+function smartActive(){return smartPlan&&smartAttempt}
+function smartPause(){
+ if(smartClock!==null&&smartAttempt&&!smartAttempt.saved){
+  smartAttempt.ms+=Math.min(300000,Math.max(0,Date.now()-smartClock));
+ }
+ smartClock=null;
+ const a=$('smartAudio');if(a&&!a.paused)a.pause();
+}
+function smartClockBegin(){
+ if(smartAttempt&&!smartAttempt.saved&&document.visibilityState!=='hidden')smartClock=Date.now();
+}
+function smartStat(label,value){return '<div class="smart-stat"><b>'+value+'</b><small>'+label+'</small></div>'}
+function smartDashboard(){
+ smartPause();
+ const t=smartTotals();
+ const kind=Object.entries(t.reasons).sort((a,b)=>b[1]-a[1]);
+ dialog('بصمة الحفظ الفردية',`<section class="smart-panel">
+ <p class="muted">ملف تعلّم شخصي محفوظ على هذا الجهاز. جميع النتائج مبنيّة على تقييمكِ الذاتي، لا على تصحيح الصوت.</p>
+ <div class="smart-stats">${smartStat('آيات اجتزتِ اختبارها بلا تلميح',arabic(t.verses))}${smartStat('آيات مستحقّة الآن',arabic(t.due))}${smartStat('محاولات مسجّلة',arabic(t.attempts))}${smartStat('وقت التدريب التقريبي',smartDuration(t.totalSeconds))}</div>
+ <div class="smart-card"><h3>خلال آخر ٧ أيام</h3><div class="smart-metric"><span>وقت المحاولات المكتملة</span><b>${smartDuration(t.recentSeconds)}</b></div><div class="smart-metric"><span>محاولات بلا تلميح وبلا خطأ</span><b>${arabic(t.recentPass)} من ${arabic(t.recentAttempts)}</b></div></div>
+ <div class="smart-card"><h3>أسباب التعثّر المسجّلة</h3>${kind.map(([k,v])=>'<div class="smart-metric"><span>'+SMART_REASON[k]+'</span><b>'+arabic(v)+'</b></div>').join('')}</div>
+ <div class="smart-card"><h3>أقصى تلميح احتجتِ إليه</h3>${SMART_HINTS.map((x,i)=>'<div class="smart-metric"><span>'+x+'</span><b>'+arabic(t.hints[i])+'</b></div>').join('')}<p class="muted">يُحسب أعلى مستوى ظهر في كل محاولة مكتملة، وليس تشخيصًا لقدرات الذاكرة.</p></div>
+ <div class="smart-actions">${button('smart-menu','العودة للحفظ','action')}${button('smart-due','مراجعة المستحقّة','',t.due?'':'disabled')}${button('smart-verse-map','خريطة التعثّر للآيات ١–٨٨','wide')}</div>
+ </section>`);
+}
+function smartMenu(){
+ smartPause();smartLinkActive=false;
+ const t=smartTotals();
+ const initial=S.n;
+ dialog('الحفظ الذكي التكيّفي',`<section class="smart-panel">
+ <p class="muted">ابدئي من آية واحدة أو مقطع قصير. جرّبي التسميع قبل كشف الإجابة، وراجعي فقط ما يحتاج إلى تدريب.</p>
+ ${smartActive()?'<div class="smart-card"><h3>لديكِ جلسة مفتوحة</h3>'+button('smart-resume','استأنفي جلسة الآية '+arabic(smartAttempt.n),'action')+'</div>':''}
+ ${t.due?`<div class="smart-status"><b>${arabic(t.due)} آية مستحقّة للمراجعة.</b> نبدأ بالأقرب استحقاقًا.</div>${button('smart-due','ابدئي المراجعة المستحقّة','action')}`:''}
+ <div class="smart-card">
+ <h3>ابدئي مقطعًا جديدًا</h3>
+ <div class="smart-field"><label for="smartFrom">من الآية<select id="smartFrom">${V.map(v=>'<option value="'+v.n+'" '+(v.n===initial?'selected':'')+'>'+arabic(v.n)+'</option>').join('')}</select></label>
+ <label for="smartCount">عدد الآيات<select id="smartCount"><option value="1" selected>آية واحدة</option><option value="3">٣ آيات</option><option value="5">٥ آيات</option></select></label></div>
+ ${button('smart-begin','ابدئي الحفظ','action wide')}
+ <p class="muted">المسار يتوقّف عند نهاية السورة ولا يفرض عليكِ كمية حفظ محدّدة.</p></div>
+ ${button('smart-dashboard','بصمة الحفظ الفردية')}
+ </section>`);
+}
+function smartLaunch(queue,review=false){
+ smartPause();
+ queue=[...new Set(queue.filter(smartN))];if(!queue.length)return;
+ smartPlan={queue,index:0,review,finished:0,passed:0,deferred:0};
+ smartBeginAttempt(queue[0],review);
+}
+function smartBeginAttempt(n,review=false,forceRecall=false){
+ if(!smartN(n))return;
+ smartPause();smartLinkActive=false;
+ const r=smartRec(n);
+ const phase=forceRecall||review||r.passes>0?'recall':'study';
+ smartAttempt={n,phase,hint:0,seenText:false,ms:0,saved:false,result:null,reason:null,step:null,micro:null,message:''};
+ smartRender();smartClockBegin();
+}
+function smartVerseText(n){
+ return '<div class="smart-text"><small>الآية '+arabic(n)+'</small><div class="quran">'+verse(n).t+end(n)+'</div></div>';
+}
+function smartStudyCard(v){
+ return `<div class="smart-card"><h3>${v.title}</h3><ol class="smart-steps">${v.steps.map(s=>'<li>'+s[1]+'</li>').join('')}</ol><details><summary>الإشارة ومفتاح الحفظ</summary><p>${v.sign}</p><p>${keyText(v.key,v.n)}</p></details>${v.n>1?`<details><summary>الرابط من الآية السابقة</summary><p>${verse(v.n-1).next}</p></details>`:''}</div>`;
+}
+function smartHintCard(a){
+ const v=verse(a.n);
+ if(a.hint===0)return '';
+ let cards='<div class="smart-card"><h3>إشارة ذهنية</h3><p>'+v.sign+'</p></div>';
+ if(a.hint>=2)cards+='<div class="smart-card"><h3>مفتاح الحفظ</h3><p>'+keyText(v.key,a.n)+'</p></div>';
+ if(a.hint>=3)cards+='<div class="smart-text"><small>بداية الآية</small><div class="quran">'+textOf(a.n,1,Math.min(3,words[a.n-1].length))+'</div></div>';
+ if(a.hint>=4)cards+=smartVerseText(a.n);
+ return cards;
+}
+function smartRepair(a){
+ const v=verse(a.n);let body='';
+ if(a.reason==='overlap'){
+  const out=(v.outside||[]).slice(0,2);
+  const inside=relevant(a.n).slice(0,2).map(i=>groups[i]);
+  body='<p>قارني المواضع مع الانتباه للكلمة المختلفة قبل إعادة التسميع.</p>';
+  if(out.length)body+=out.map(x=>'<div class="smart-compare"><small>'+x.name+' · '+arabic(x.ref.split(':')[1])+'</small><div class="quran">'+x.text+'</div><p>'+x.diff+'</p></div>').join('');
+  if(inside.length)body+=inside.map(g=>'<div class="smart-compare"><small>'+g.title+'</small><p>'+keyText(g.note,g.rows[0][0])+'</p></div>').join('');
+  if(!out.length&&!inside.length)body+='<p>لا توجد مقارنة محفوظة لهذه الآية في التطبيق. راجعيها مع معلمتكِ.</p>';
+ }else if(a.reason==='semantic_gap'){
+  body='<p>استحضري ترتيب المعنى في عنوان الآية ومشهدها.</p>';
+  if(a.n>1)body+='<div class="smart-compare"><small>الرابط من الآية السابقة</small><p>'+verse(a.n-1).next+'</p></div>';
+  if(v.next)body+='<div class="smart-compare"><small>الرابط بالآية التالية</small><p>'+v.next+'</p></div>';
+ }else if(a.reason==='breath_pause'){
+  body='<p>استمعي إلى التلاوة، وراجعي مواضع الوقف والابتداء مع معلّمة متقنة. لا يحدّد التطبيق أحكام الوقف آليًا.</p>';
+ }else if(a.reason==='lexical'){
+  body='<p>راجعي ترتيب العبارات، وركّزي على الجزء الذي تغيّر عند التسميع.</p>'+(a.step===null?smartStudyCard(v):'');
+ }else{
+  body='<p>راجعي الرابط ومفتاح الحفظ، ثم أعيدي تسميع الآية دون تلميح.</p><p>'+keyText(v.key,a.n)+'</p>';
+ }
+ return smartSegmentFocus(a)+'<div class="smart-card"><h3>تمرينكِ الآن</h3>'+body+'</div>';
+}
+function smartRender(){
+ if(!smartActive())return;
+ smartPause();
+ const a=smartAttempt,v=verse(a.n),r=smartRec(a.n);
+ const header=`<div class="smart-head"><h3>الآية ${arabic(a.n)}</h3><span class="smart-tag">المقطع ${arabic(smartPlan.index+1)} من ${arabic(smartPlan.queue.length)}</span></div><progress max="${smartPlan.queue.length}" value="${smartPlan.finished}" aria-label="تقدّم الجلسة"></progress>`;
+ let body='';
+ if(a.phase==='study'){
+  body=`<p><b>١. افهمي الآية واحفظيها.</b> اقرئي النصّ واتبعي المشهد الذهني.</p>${smartVerseText(a.n)}
+   ${button('smart-listen','استماع للحصري','compact')}<audio id="smartAudio" controls preload="none" hidden></audio>${smartStudyCard(v)}
+   ${button('smart-recall','جاهزة للتسميع من الذاكرة','action')}`;
+ }else if(a.phase==='recall'){
+  body=`<p><b>٢. استرجعي من ذاكرتكِ.</b> سمّعي الآية غيبًا، ثم قارني بعد الانتهاء.</p>${smartPrealert(a.n)}<div class="smart-hidden">${icon('view')}<strong>النص مخفي</strong><small>سمّعي الآية ${arabic(a.n)} الآن</small></div>
+    ${smartHintCard(a)}<div class="smart-actions">${button('smart-compare','انتهيتُ من التسميع','action wide')}${a.hint<4?button('smart-hint','أحتاج تلميحًا'):''}${button('smart-diagnose','تعثّرتُ')}</div>`;
+ }else if(a.phase==='compare'){
+  body=`<p><b>٣. قارني تسميعكِ بالنص.</b> هل استرجعتِ الآية كاملة دون خطأ؟</p>${smartVerseText(a.n)}
+   ${a.hint>0?'<p class="smart-status warn">استخدمتِ تلميحًا، لذا ستكون هذه مراجعة بمساعدة وليست اجتيازًا مستقلًا.</p>':''}
+   <div class="smart-actions">${button('smart-correct',a.hint?'راجعتُ بنجاح بمساعدة':'سمّعتُها دون خطأ','action wide')}${button('smart-diagnose','وجدتُ خطأ','wide')}</div>`;
+ }else if(a.phase==='diagnose'){
+  body=`<p><b>٤. حدّدي سبب التعثّر.</b> سيختار التطبيق التمرين الموافق لإجابتكِ، دون تشخيص آلي.</p><div class="smart-actions">${Object.entries(SMART_REASON).map(([k,x])=>button('smart-reason:'+k,x)).join('')}</div>${button('smart-reason:unknown','لستُ متأكدة','compact')}`;
+ }else if(a.phase==='locate'){
+  body=smartLocateHtml(a);
+ }else if(a.phase==='result'&&a.micro){
+  body=smartMicroHtml(a);
+ }else if(a.phase==='result'){
+  const success=a.result==='pass';
+  body=`<div class="smart-status ${success?'':'warn'}" role="status"><b>${a.message}</b></div>
+   ${success?`<div class="smart-card"><h3>المراجعة القادمة</h3><p>${r.due>Date.now()?'بعد نحو '+arabic(Math.max(1,Math.ceil((r.due-Date.now())/SMART_DAY)))+' يوم/أيام.':'حان وقت المراجعة.'}</p><p class="muted">هذا اجتياز ذاتي؛ ثبات الحفظ يحتاج إلى مراجعات متباعدة وتصحيح لدى معلّمة.</p></div>`:smartVerseText(a.n)+smartRepair(a)}
+   <div class="smart-actions">${success?button('smart-next',smartPlan.index+1===smartPlan.queue.length?'إنهاء الجلسة':'انتقلي للآية التالية','action wide'):button('smart-retry','أعيد التسميع بلا تلميح','action wide')}
+   ${!success?button('smart-defer','تأجيلها للمراجعة'):''}${success&&a.n>1?button('smart-link','تدريب الربط من الآية السابقة','wide'):''}</div>`;
+ }
+ dialog('الحفظ الذكي',`<section class="smart-panel">${header}${body}${button('smart-menu','العودة إلى الخطة','compact')}</section>`);
+ smartClockBegin();
+}
+function smartPhase(phase){
+ if(!smartActive()||smartAttempt.saved)return;
+ smartAttempt.phase=phase;smartRender();
+}
+function smartFinish(result,reason){
+ if(!smartActive()||smartAttempt.saved)return;
+ const a=smartAttempt;
+ if(result==='pass'&&a.hint>0)result='assisted';
+ if(result==='pass'||result==='assisted'){if(a.phase!=='compare')return}
+ if(result==='slip'&&a.phase!=='locate')return;
+ smartPause();
+ a.result=result;a.reason=Object.hasOwn(SMART_REASON,reason)?reason:null;a.saved=true;
+ const saved=smartSave(a.n,result,a.reason,a.hint,Math.min(7200,Math.max(0,Math.round(a.ms/1000))),a.step);
+ a.message=(result==='pass'?'أحسنتِ! سجّلتِ اجتيازًا بلا تلميح.':result==='assisted'?'أحسنتِ على المراجعة! التلميح مفيد، وأعيدي الاسترجاع بلا مساعدة.':'سُجّل التعثّر. إليكِ تمرينًا يناسب السبب المختار.')+(saved?'':' تعذّر الحفظ على الجهاز؛ النتيجة لهذه الجلسة فقط.');
+ a.phase='result';paintSmartHero();paintVerseSlip();smartRender();
+}
+function smartNext(deferred=false){
+ if(!smartActive()||!smartAttempt.saved)return;
+ if(!deferred&&smartAttempt.result!=='pass')return;
+ smartPause();smartPlan.finished++;if(smartAttempt.result==='pass')smartPlan.passed++;else smartPlan.deferred++;
+ smartPlan.index++;
+ if(smartPlan.index<smartPlan.queue.length){smartBeginAttempt(smartPlan.queue[smartPlan.index],smartPlan.review);return}
+ const p=smartPlan;smartPlan=null;smartAttempt=null;smartLinkActive=false;
+ dialog('أحسنتِ، أتممتِ الجلسة',`<section class="smart-panel"><p>انتهى المقطع المختار. تابعي المراجعات المستحقّة في موعدها.</p><div class="smart-stats">${smartStat('اجتيازات بلا تلميح',arabic(p.passed))}${smartStat('تحتاج مراجعة إضافية',arabic(p.deferred))}</div>${button('smart-menu','جلسة أخرى','action')}${button('smart-dashboard','عرض بصمة الحفظ')}</section>`);
+}
+function smartListen(){
+ if(!smartActive()||smartAttempt.phase!=='study')return;
+ const audio=$('smartAudio');if(!audio)return;
+ audio.hidden=false;
+ if(!audio.getAttribute('src'))audio.src='https://everyayah.com/data/Husary_128kbps/028'+String(smartAttempt.n).padStart(3,'0')+'.mp3';
+ audio.play().catch(()=>{toast('اضغطي تشغيل في مشغّل التلاوة، وتحقّقي من الإنترنت.');});
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden')smartPause();
+ else if($('picker').open&&smartAttempt&&!smartAttempt.saved&&$('dialogTitle').textContent==='الحفظ الذكي')smartClockBegin();
+});
+$('picker').addEventListener('close',()=>smartPause());
+
+// Per-verse difficulty map and anticipatory, non-answer-revealing prompts.
+// Only a student's self-reported history is used; no inferred diagnosis.
+const SMART_PRECAUTIONS={
+ lexical:'انتبهي إلى ترتيب الكلمات، خاصة الموضع الذي سجّلتِ فيه تعثّرًا.',
+ overlap:'استحضري سياق الآية وميّزي موضعها عن الآيات المشابهة.',
+ breath_pause:'لا تستعجلي. راجعي الوقف والابتداء مع معلّمة متقنة عند الحاجة.',
+ semantic_gap:'استحضري تسلسل المعنى قبل التسميع، من غير كشف النص.'
+};
+function smartPriorReason(r){
+ if(r.lastReason&&Object.hasOwn(SMART_REASON,r.lastReason))return r.lastReason;
+ return Object.entries(r.reasons).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1])[0]?.[0]||null;
+}
+function smartPriorStep(n,r){
+ if(Number.isInteger(r.lastStep)&&r.lastStep>=0&&r.lastStep<verse(n).steps.length)return r.lastStep;
+ const entries=Object.entries(r.segments||{}).filter(([k,v])=>Number.isInteger(+k)&&+k>=0&&+k<verse(n).steps.length&&v>0).sort((a,b)=>b[1]-a[1]);
+ return entries.length?+entries[0][0]:null;
+}
+function smartPrealert(n){
+ const r=smartRec(n);
+ if(!r.errors)return '';
+ const reason=smartPriorReason(r),step=smartPriorStep(n,r);
+ return '<div class="smart-prealert"><b>تنبيه من سجل تعثّراتكِ السابقة'+(step===null?'':' · المقطع '+arabic(step+1))+'</b><p>'+(reason?SMART_PRECAUTIONS[reason]:'راجعي موضع التعثّر السابق عند الحاجة. لا يُعرف السبب دون تقييمكِ.')+'</p><small>لا يكشف نص الآية، ولا يُعدّ تشخيصًا آليًا.</small></div>';
+}
+function smartSegmentRange(n,i){return rangeAt(verse(n),i)}
+function smartSegmentText(n,i){return textOf(n,...smartSegmentRange(n,i))}
+function smartSegmentFocus(a){
+ if(!Number.isInteger(a.step)||a.step<0||a.step>=verse(a.n).steps.length)return '';
+ const v=verse(a.n);
+ return '<div class="smart-focus"><h3>ركّزي على المقطع '+arabic(a.step+1)+'</h3><div class="quran">'+smartSegmentText(a.n,a.step)+'</div><p>'+v.steps[a.step][1]+'</p>'+button('smart-micro','تدريب المقطع وحده','action')+'</div>';
+}
+function smartLocateHtml(a){
+ const v=verse(a.n);
+ return '<p><b>حدّدي المقطع الذي تعثّرتِ فيه.</b> هذا يساعد في تدريب الجزء المطلوب بدل إعادة الآية كلها.</p><div class="smart-segments">'+v.steps.map((s,i)=>button('smart-segment:'+i,'<small>المقطع '+arabic(i+1)+'</small><span class="quran">'+smartSegmentText(a.n,i)+'</span><span class="smart-scene">'+s[1]+'</span>','smart-segment')).join('')+'</div>'+button('smart-segment:all','الآية كاملة / لم أحدّد الموضع');
+}
+function smartMicroHtml(a){
+ const v=verse(a.n),i=a.step;
+ const [start]=smartSegmentRange(a.n,i);
+ const prev=start>1?textOf(a.n,Math.max(1,start-3),start-1):'';
+ return '<div class="smart-head"><h3>تدريب المقطع '+arabic(i+1)+'</h3><span class="smart-tag">الآية '+arabic(a.n)+'</span></div>'+
+ (prev?'<div class="smart-text"><small>نقطة الانطلاق قبل المقطع</small><div class="quran">'+prev+'</div></div>':'')+
+ (a.micro==='hidden'?'<div class="smart-hidden"><strong>المقطع مخفي</strong><p>حاولي استرجاعه من ذاكرتكِ، ثم قارني.</p></div>'+button('smart-micro-reveal','كشف المقطع للمقارنة','action'):
+ '<div class="smart-focus"><h3>المقطع للمقارنة</h3><div class="quran">'+smartSegmentText(a.n,i)+'</div><p>'+v.steps[i][1]+'</p></div>'+button('smart-micro','أعيد تدريب المقطع'))+
+ '<p class="muted">تدريب الجزء وحده لا يُحتسب اجتيازًا للآية. بعده أعيدي التسميع الكامل.</p><div class="smart-actions">'+button('smart-retry','إعادة تسميع الآية كاملة','action wide')+button('smart-micro-back','العودة إلى التمرين','wide')+'</div>';
+}
+const VERSE_MAP_STATES={all:'الكلّ',review:'تحتاج تدريبًا',due:'مراجعة مستحقّة',passed:'اجتازت ذاتيًا',new:'لم تُختبر'};
+function smartVerseState(n,now=Date.now()){
+ const r=smartRec(n);
+ if(r.attempts===0)return 'new';
+ if(r.lastResult!=='pass')return 'review';
+ return r.due!==null&&r.due<=now?'due':'passed';
+}
+let verseMapFilter='all';
+function smartVerseMap(filter='all'){
+ smartPause();
+ verseMapFilter=Object.hasOwn(VERSE_MAP_STATES,filter)?filter:'all';
+ const counts={all:V.length,review:0,due:0,passed:0,new:0};
+ for(const v of V)counts[smartVerseState(v.n)]++;
+ const visible=V.filter(v=>verseMapFilter==='all'||smartVerseState(v.n)===verseMapFilter);
+ dialog('خريطة التعثّر · ٨٨ آية',`<section class="smart-panel">
+ <p class="muted">اختاري أي آية لاختبارها أو تسجيل موضع التعثّر. تعتمد الحالات على تقييمكِ الذاتي.</p>
+ <div class="smart-stats">${smartStat('تحتاج تدريبًا',arabic(counts.review))}${smartStat('مراجعة مستحقّة',arabic(counts.due))}${smartStat('اجتازت ذاتيًا',arabic(counts.passed))}${smartStat('لم تُختبر',arabic(counts.new))}</div>
+ <div class="quickrow">${Object.entries(VERSE_MAP_STATES).map(([k,title])=>button('smart-verse-filter:'+k,title+' ('+arabic(counts[k])+')','compact',pressed(verseMapFilter===k))).join('')}</div>
+ ${visible.length?`<div class="verse-map-grid">${visible.map(v=>{const state=smartVerseState(v.n);return button('smart-verse-test:'+v.n,'<b>'+arabic(v.n)+'</b><span>'+VERSE_MAP_STATES[state]+'</span>','verse-map-cell','data-state="'+state+'" aria-label="الآية '+arabic(v.n)+'، '+VERSE_MAP_STATES[state]+'"')}).join('')}</div>`:'<p class="smart-status">لا توجد آيات بهذه الحالة الآن.</p>'}
+ ${button('smart-slip-current:'+S.n,'تسجيل تعثّر في الآية الحالية','action')}${button('drift-menu','تدريب الانتقالات بين الآيات')}${button('smart-menu','العودة إلى الحفظ الذكي','compact')}
+ </section>`);
+}
+function paintVerseSlip(){
+ const panel=$('verseSlipPanel');if(!panel)return;
+ panel.hidden=S.mode==='similar';
+ if(panel.hidden){panel.innerHTML='';return}
+ const r=smartRec(S.n),step=smartPriorStep(S.n,r);
+ const info=r.errors?'سجّلتِ '+arabic(r.errors)+' تعثّرًا'+(step===null?'':' · الموضع المسجّل: المقطع '+arabic(step+1)):'حدّدي موضع التعثّر إذا لم تسترجعي الآية.';
+ panel.innerHTML='<div><b>تدريب التعثّر · الآية '+arabic(S.n)+'</b><small>'+info+'</small></div>'+button('smart-slip-current:'+S.n,'تعثّرتُ هنا','action');
+}
+
 document.addEventListener('click',e=>{
  const el=e.target.closest('button[data-act]');
  if(!el||el.disabled)return;
@@ -713,6 +1483,61 @@ document.addEventListener('click',e=>{
    theme(value);put('qasas-theme',value);break;
   }
   case 'close':$('picker').close();break;
+  case 'smart-menu':smartMenu();break;
+  case 'smart-dashboard':smartDashboard();break;
+  case 'smart-begin':{
+   const n=Number($('smartFrom').value),c=Number($('smartCount').value);
+   if(smartN(n)&&[1,3,5].includes(c))smartLaunch(Array.from({length:Math.min(c,V.length-n+1)},(_,i)=>n+i));
+   break;
+  }
+  case 'smart-due':smartLaunch(smartDueList().slice(0,5),true);break;
+  case 'smart-resume':if(smartActive()){smartLinkActive=false;smartRender()}else smartMenu();break;
+  case 'smart-recall':if(smartAttempt?.phase==='study')smartPhase('recall');break;
+  case 'smart-hint':if(smartAttempt?.phase==='recall'&&smartAttempt.hint<4){smartAttempt.hint++;smartRender()}break;
+  case 'smart-compare':if(smartAttempt?.phase==='recall')smartPhase('compare');break;
+  case 'smart-diagnose':if(['recall','compare'].includes(smartAttempt?.phase))smartPhase('diagnose');break;
+  case 'smart-correct':smartFinish(smartAttempt?.hint?'assisted':'pass');break;
+  case 'smart-reason':if(smartAttempt?.phase==='diagnose'){smartAttempt.reason=Object.hasOwn(SMART_REASON,arg)?arg:null;smartPhase('locate')}break;
+  case 'smart-segment':
+   if(smartAttempt?.phase==='locate'&&(arg==='all'||(Number.isInteger(k)&&k>=0&&k<verse(smartAttempt.n).steps.length))){
+    smartAttempt.step=arg==='all'?null:k;smartFinish('slip',smartAttempt.reason);
+   }break;
+  case 'smart-micro':
+   if(smartAttempt?.saved&&smartAttempt.result==='slip'&&Number.isInteger(smartAttempt.step)){smartAttempt.micro='hidden';smartRender()}break;
+  case 'smart-micro-reveal':
+   if(smartAttempt?.micro==='hidden'){smartAttempt.micro='shown';smartRender()}break;
+  case 'smart-micro-back':
+   if(smartAttempt?.micro){smartAttempt.micro=null;smartRender()}break;
+  case 'smart-verse-map':smartVerseMap(verseMapFilter);break;
+  case 'smart-verse-filter':smartVerseMap(arg);break;
+  case 'smart-verse-test':if(smartN(k))smartLaunch([k],true);break;
+  case 'smart-slip-current':if(smartN(k)){smartLaunch([k],true);smartPhase('diagnose')}break;
+  case 'smart-retry':if(smartAttempt?.saved&&smartAttempt.result!=='pass')smartBeginAttempt(smartAttempt.n,false,true);break;
+  case 'smart-next':smartNext(false);break;
+  case 'smart-defer':if(smartAttempt?.result!=='pass')smartNext(true);break;
+  case 'smart-link':if(smartAttempt?.saved&&smartAttempt.n>1){smartPause();smartLinkActive=true;driftStart(smartAttempt.n-1)}break;
+  case 'smart-listen':smartListen();break;
+  case 'drift-menu':driftMenu(driftFilter);break;
+  case 'drift-filter':driftMenu(arg);break;
+  case 'drift-start':driftStart(k);break;
+  case 'drift-hint':if(driftAttempt&&driftAttempt.level<3){driftAttempt.level++;driftPaint()}break;
+  case 'drift-slip':if(driftAttempt&&!driftAttempt.assessed){driftAttempt.diagnosing=true;driftPaint()}break;
+  case 'drift-cancel-diagnosis':if(driftAttempt){driftAttempt.diagnosing=false;driftPaint()}break;
+  case 'drift-pass':driftRecord('pass');break;
+  case 'drift-assisted':driftRecord('assisted');break;
+  case 'drift-reason':driftRecord('slip',arg);break;
+  case 'drift-meaning':if(driftAttempt&&driftAttempt.assessed){driftAttempt.meaning=true;driftPaint()}break;
+  case 'drift-meaning-answer':if(driftAttempt?.meaning&&driftAttempt.meaningAnswer===null&&Number.isInteger(k)&&k>=0&&k<3){driftAttempt.meaningAnswer=k;driftPaint()}break;
+  case 'recovery-open':recoveryMenu();break;
+  case 'recovery-start':startRecovery(k);break;
+  case 'recovery-hint':
+   if(recovery && recovery.level<4){
+    recovery.level++;
+    paintRecovery(recovery.level===4?'[data-act="recovery-solved"]':'[data-act="recovery-hint"]');
+   }
+   break;
+  case 'recovery-solved':finishRecovery(false);break;
+  case 'recovery-repeat':finishRecovery(true);break;
   case 'progress':progress();break;
   case 'pilot-out':pilotOutside(k);break;
   case 'pilot-quiz':startPilot();break;
