@@ -17,7 +17,12 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
   if (request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   if (request.mode === 'navigate' && (url.pathname === scope.pathname || url.pathname === scope.pathname + 'index.html')) {
-    event.respondWith(fetch(request).catch(() => caches.open(CACHE).then(cache => cache.match(shell))));
+    event.respondWith(fetch(request).then(async response => {
+      if (response.ok) {
+        try { await (await caches.open(CACHE)).put(shell, response.clone()); } catch {}
+      }
+      return response;
+    }).catch(() => caches.open(CACHE).then(cache => cache.match(shell))));
     return;
   }
   const path = url.pathname.slice(scope.pathname.length);
