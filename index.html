@@ -1,1 +1,984 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>بالقرآن نحيا</title><style>body{font:18px system-ui;background:#f5f2e8;color:#174b3c;max-width:650px;margin:auto;padding:20px}header,section{padding:22px;border-radius:18px;margin:15px 0;background:white}header{background:#174b3c;color:#f2dca0;text-align:center}button{background:#17634f;color:white;border:0;border-radius:10px;padding:12px;margin:5px;font:inherit}textarea{width:95%;font:inherit}#verse{font-size:30px;line-height:2}small{color:#52655e}</style></head><body><header><h1>بالقرآن نحيا</h1>Quran Smart Learning</header><section><h2>سورة الإخلاص</h2><small>نموذج أولي — نص إملائي</small><p id="verse"></p><p id="hint"></p><button onclick="move(-1)">السابق</button><button onclick="move(1)">التالي</button><button onclick="hide=!hide;render()">إخفاء / إظهار</button></section><section><h2>التسميع والمراجعة الذاتية</h2><p>أخفِ الآية وسمّعها من الذاكرة ثم قارن إجابتك بالنص.</p><textarea id="recall" rows="3" placeholder="اكتب من الذاكرة"></textarea><button onclick="hide=false;render()">إظهار للمقارنة</button><button onclick="mark()">تمت المراجعة</button><p id="progress"></p><small>لا يتضمن النموذج تصحيحًا صوتيًا أو تجويديًا آليًا.</small></section><script>const verses=['قُلْ هُوَ اللَّهُ أَحَدٌ','اللَّهُ الصَّمَدُ','لَمْ يَلِدْ وَلَمْ يُولَدْ','وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ'],hints=['التوحيد','افتقار الخلق إلى الله','تنزيه الله عن الولادة والولد','تنزيه الله عن المماثلة'];let i=0,hide=false,done=[];try{done=JSON.parse(localStorage.getItem('qsl-reviewed')||'[]')}catch(e){}function render(){document.getElementById('verse').textContent=hide?'•••':verses[i];document.getElementById('hint').textContent='الآية '+(i+1)+' — مفتاح المعنى: '+hints[i];document.getElementById('progress').textContent='الآيات التي راجعتها: '+done.length+' / 4'}function move(n){i=(i+n+4)%4;document.getElementById('recall').value='';render()}function mark(){if(!done.includes(i))done.push(i);try{localStorage.setItem('qsl-reviewed',JSON.stringify(done))}catch(e){}render()}render()</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#154b3e">
+  <meta name="description" content="المشهد الذهني — منصة ذكية لحفظ القرآن الكريم بالمشهد الذهني والإشارة ومفتاح الحفظ والتسميع الذاتي والمراجعة المتباعدة.">
+  <title>المشهد الذهني • بالقرآن نحيا</title>
+  <link rel="icon" type="image/png" href="app-icon-192.png">
+  <link rel="apple-touch-icon" href="app-icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #f5f5ee;
+      --paper: #fffefa;
+      --ink: #1e362f;
+      --soft: #546962;
+      --green: #12604b;
+      --green-hover: #0e4c3b;
+      --deep: #154b3e;
+      --line: #d9e1d9;
+      --wash: #e7f2ec;
+      --gold: #8c5f1e;
+      --gold-soft: #f5d593;
+      --tint: #fcf4dd;
+      --edge: #e4d4ab;
+      --shade: 0 6px 22px rgba(18, 61, 50, 0.065);
+      --shade-hover: 0 12px 30px rgba(18, 61, 50, 0.11);
+      --q: "Amiri Quran", "Noto Naskh Arabic", "Traditional Arabic", serif;
+      --display: "Noto Naskh Arabic", "Amiri Quran", serif;
+      color-scheme: light;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0c1f1b;
+      --paper: #16302a;
+      --ink: #edf6ef;
+      --soft: #b2cbc0;
+      --green: #8ee0ba;
+      --green-hover: #a8ebd0;
+      --deep: #092c24;
+      --line: #2d4d44;
+      --wash: #1f4339;
+      --gold: #f2d38c;
+      --gold-soft: #f5d593;
+      --tint: #353020;
+      --edge: #6a5936;
+      --shade: 0 6px 22px rgba(0, 0, 0, 0.2);
+      --shade-hover: 0 12px 30px rgba(0, 0, 0, 0.32);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 500 16px/1.85 "Cairo", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+      padding-bottom: max(24px, env(safe-area-inset-bottom));
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    :focus-visible {
+      outline: 3px solid #cc9539;
+      outline-offset: 3px;
+    }
+    [hidden] { display: none !important; }
+    svg.icon {
+      width: 20px;
+      height: 20px;
+      flex: none;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.8;
+    }
+
+    .wrap {
+      max-width: 1000px;
+      width: calc(100% - 36px);
+      margin-inline: auto;
+    }
+
+    /* Header / Hero */
+    .hero {
+      position: relative;
+      background: linear-gradient(118deg, #0b3930 0%, #165443 60%, #1d6450 100%);
+      color: #fffdf4;
+      overflow: hidden;
+      padding-top: env(safe-area-inset-top);
+      border-bottom: 1px solid rgba(245, 213, 147, 0.25);
+    }
+    .weave {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 68%;
+      height: 100%;
+      opacity: 0.18;
+      mask-image: linear-gradient(to right, black, transparent);
+      -webkit-mask-image: linear-gradient(to right, black, transparent);
+      pointer-events: none;
+    }
+    .topbar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 0 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .seal {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      flex: none;
+      color: var(--gold-soft);
+    }
+    .seal::before, .seal::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 1.35px solid currentColor;
+      border-radius: 7px;
+      opacity: 0.9;
+    }
+    .seal::after { transform: rotate(45deg); }
+    .seal svg { width: 24px; height: 24px; }
+    .brand-text strong {
+      display: block;
+      font: 700 20px/1.35 var(--display);
+      letter-spacing: 0;
+      color: #fffdf4;
+    }
+    .brand-text span {
+      display: block;
+      font-size: 12.5px;
+      color: #dce9df;
+    }
+    .top-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 42px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(11, 52, 43, 0.58);
+      color: #fffdf4;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background 0.18s ease, transform 0.15s ease;
+    }
+    .tool-btn:hover { background: rgba(11, 52, 43, 0.85); }
+    .tool-btn:active { transform: translateY(1px); }
+    .tool-icon { width: 42px; padding: 0; }
+
+    .hero-body {
+      position: relative;
+      padding: 26px 0 38px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-copy h1 {
+      font: 700 clamp(30px, 4.6vw, 44px)/1.35 var(--display);
+      color: #fffdf4;
+      margin-bottom: 12px;
+    }
+    .hero-copy p {
+      font-size: clamp(15px, 2vw, 17px);
+      line-height: 1.9;
+      color: #e4efe6;
+      max-width: 52ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 20px;
+      border-radius: 13px;
+      font-size: 15px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-primary {
+      background: #f3d288;
+      color: #133b31;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    }
+    .btn-primary:hover { background: #fae0a5; transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fffdf4;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* Live Progress Panel inside hero */
+    .summary-card {
+      background: rgba(255, 254, 250, 0.1);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(245, 213, 147, 0.3);
+      border-radius: 20px;
+      padding: 20px 22px;
+      color: #fffdf4;
+    }
+    .summary-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .summary-head h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fae0a5;
+    }
+    .summary-head small {
+      color: #d6e6da;
+      font-size: 13px;
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stat {
+      background: rgba(9, 44, 36, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      line-height: 1.25;
+      color: #fffdf4;
+      font-weight: 800;
+    }
+    .stat span {
+      display: block;
+      font-size: 12px;
+      color: #d1e2d6;
+    }
+    .stat.due-active strong { color: #f7cf77; }
+    .meter {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #e7be6a, #f8e2ad);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .summary-note {
+      font-size: 13.5px;
+      color: #e4efe6;
+      line-height: 1.7;
+    }
+
+    /* Main Content */
+    main { flex: 1; padding: 34px 0 28px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font: 700 clamp(22px, 3vw, 27px)/1.4 var(--display);
+      color: var(--ink);
+    }
+    .section-head p {
+      font-size: 14.5px;
+      color: var(--soft);
+    }
+
+    /* Surah Cards Grid */
+    .surah-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+    .surah-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 20px;
+      padding: 22px 20px 20px;
+      box-shadow: var(--shade);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .surah-card::before, .surah-card::after {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .surah-card::before {
+      top: 9px;
+      right: 9px;
+      border-top: 2px solid var(--edge);
+      border-right: 2px solid var(--edge);
+      border-radius: 0 8px 0 0;
+    }
+    .surah-card::after {
+      bottom: 9px;
+      left: 9px;
+      border-bottom: 2px solid var(--edge);
+      border-left: 2px solid var(--edge);
+      border-radius: 0 0 0 8px;
+    }
+    @media (hover: hover) {
+      .surah-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shade-hover);
+        border-color: var(--gold);
+      }
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .surah-num {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--wash);
+      color: var(--green);
+      font: 700 18px/1 var(--display);
+      flex: none;
+      border: 1px solid var(--line);
+    }
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--wash);
+      color: var(--green);
+      border: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    .tag-due {
+      background: var(--tint);
+      color: var(--gold);
+      border-color: var(--edge);
+    }
+    .surah-card h3 {
+      font: 700 25px/1.35 var(--display);
+      color: var(--ink);
+    }
+    .surah-meta {
+      font-size: 13.5px;
+      color: var(--soft);
+      margin-top: -10px;
+    }
+    .surah-desc {
+      font-size: 14.5px;
+      color: var(--soft);
+      line-height: 1.75;
+    }
+    .features-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .features-list li {
+      font-size: 12.5px;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 2px 9px;
+    }
+    .card-progress {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: var(--soft);
+      margin-bottom: 7px;
+    }
+    .progress-row b { color: var(--green); font-weight: 700; }
+    .card-meter {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--wash);
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .card-meter span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--green);
+      border-radius: inherit;
+      transition: width 0.5s ease;
+    }
+    .open-btn {
+      width: 100%;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 12px;
+      background: var(--green);
+      color: #fffdf4;
+      font-size: 15px;
+      font-weight: 700;
+      border: 0;
+      transition: background 0.16s ease, transform 0.14s ease;
+    }
+    :root[data-theme="dark"] .open-btn { color: #092922; }
+    .open-btn:hover { background: var(--green-hover); }
+    .open-btn:active { transform: translateY(1px); }
+
+    /* Method section */
+    .method-section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px clamp(18px, 3vw, 32px);
+      box-shadow: var(--shade);
+      margin-bottom: 24px;
+    }
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .method-step {
+      padding: 14px 12px;
+      border-radius: 14px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .step-index {
+      display: inline-grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--tint);
+      color: var(--gold);
+      border: 1px solid var(--edge);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .method-step h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .method-step p {
+      font-size: 13.5px;
+      color: var(--soft);
+      line-height: 1.7;
+    }
+
+    /* Install hint banner */
+    .install-hint {
+      background: var(--tint);
+      border: 1px solid var(--edge);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .install-hint button {
+      background: transparent;
+      border: 1px solid var(--edge);
+      border-radius: 10px;
+      padding: 4px 12px;
+      min-height: 36px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold);
+      flex: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 12px;
+      color: var(--soft);
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: var(--green);
+      font-weight: 600;
+    }
+    .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .dot { color: var(--gold); font-size: 9px; margin-inline: 6px; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-body { grid-template-columns: 1fr; gap: 20px; padding: 20px 0 28px; }
+      .surah-grid { grid-template-columns: 1fr; gap: 14px; }
+      .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 26px); }
+      .brand-text strong { font-size: 18px; }
+      .seal { width: 40px; height: 40px; }
+      .tool-btn span { display: none; }
+      .tool-btn { width: 42px; padding: 0; }
+      .method-grid { grid-template-columns: 1fr; gap: 10px; }
+      .summary-card { padding: 16px; }
+      .stat strong { font-size: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <pattern id="tile" width="72" height="72" patternUnits="userSpaceOnUse">
+        <g fill="none" stroke="#edd8a1" stroke-width=".95">
+          <path d="M36 0 47 9H63V25L72 36 63 47V63H47L36 72 25 63H9V47L0 36 9 25V9H25Z"/>
+          <path d="M36 10 44 28 62 36 44 44 36 62 28 44 10 36 28 28Z M9 9 28 15 44 15 63 9 57 28 57 44 63 63 44 57 28 57 9 63 15 44 15 28Z"/>
+          <path d="m36 25 11 11-11 11-11-11Z"/>
+        </g>
+      </pattern>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2m12-12 2-2"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></symbol>
+      <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="hero">
+    <svg aria-hidden="true" class="weave"><rect width="100%" height="100%" fill="url(#tile)"/></svg>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="brand">
+          <div class="seal" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></div>
+          <div class="brand-text">
+            <strong>المشهد الذهني</strong>
+            <span>بالقرآن نحيا · الأستاذة غنية بسة</span>
+          </div>
+        </div>
+        <div class="top-tools">
+          <button type="button" class="tool-btn" id="installBtn" aria-label="تثبيت التطبيق على الجوال">
+            <svg class="icon"><use href="#i-download"/></svg>
+            <span>تثبيت التطبيق</span>
+          </button>
+          <button type="button" class="tool-btn tool-icon" id="themeBtn" aria-label="تبديل المظهر"></button>
+        </div>
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-copy">
+          <h1>احفظي القرآن بالمشهد الذهني، خطوةً بخطوة</h1>
+          <p>حوّلي الآيات إلى مشاهد ذهنية واضحة ومفاتيح حفظ مترابطة، مع تلاوة الشيخ محمود خليل الحصري، وتنبيه المتشابهات، ونظام مراجعة ذكي يتابع معكِ كل يوم.</p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#surahs">
+              <span>اختاري سورتكِ وابدئي</span>
+              <svg class="icon"><use href="#i-arrow-left"/></svg>
+            </a>
+            <a class="btn-secondary" href="#method">كيف تعمل الطريقة؟</a>
+          </div>
+        </div>
+
+        <aside class="summary-card" aria-label="ملخص تقدّمكِ في الحفظ">
+          <div class="summary-head">
+            <h2>ملخّص رحلتكِ</h2>
+            <small id="totalPercent">٠٪</small>
+          </div>
+          <div class="summary-stats">
+            <div class="stat">
+              <strong id="statDone">٠</strong>
+              <span>آية مقيّمة</span>
+            </div>
+            <div class="stat">
+              <strong id="statMastered">٠</strong>
+              <span>إتقان متقدّم</span>
+            </div>
+            <div class="stat" id="dueStatBox">
+              <strong id="statDue">٠</strong>
+              <span>مستحقّة اليوم</span>
+            </div>
+          </div>
+          <div class="meter" role="progressbar" aria-label="نسبة التقدّم الإجمالي" aria-valuemin="0" aria-valuemax="497" aria-valuenow="0" id="totalBarWrap">
+            <div class="meter-fill" id="totalBar"></div>
+          </div>
+          <p class="summary-note" id="summaryNote">ابدئي بأوّل آية في إحدى السور الثلاث، وسيُحفظ تقدّمكِ تلقائياً على جهازكِ.</p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="installHint" class="install-hint" hidden role="status">
+      <span id="installHintText"></span>
+      <button type="button" id="closeHint">حسناً</button>
+    </div>
+
+    <section id="surahs" aria-labelledby="surahs-title">
+      <div class="section-head">
+        <h2 id="surahs-title">السور المتاحة الآن</h2>
+        <p>٤٩٧ آية مهيّأة بالمشهد الذهني · رواية حفص عن عاصم</p>
+      </div>
+
+      <div class="surah-grid">
+        <!-- Al-Baqarah -->
+        <article class="surah-card" data-key="qsl-baqara-v2" data-last="baqara-last" data-total="286">
+          <div class="card-top">
+            <div class="surah-num" aria-hidden="true">٢</div>
+            <div class="card-badges">
+              <span class="tag">مدنية</span>
+              <span class="tag tag-due" data-due-badge hidden></span>
+            </div>
+          </div>
+          <div>
+            <h3>سورة البقرة</h3>
+            <p class="surah-meta">٢٨٦ آية · صفحات المصحف ٢–٤٩</p>
+          </div>
+          <p class="surah-desc">رفيقكِ الكامل لسورة البقرة مع صور صفحات مصحف مجمع الملك فهد، وتلاوة الحصري، وتدريب ذكي على مواضع التعثّر.</p>
+          <ul class="features-list">
+            <li>صفحات المصحف</li>
+            <li>المشهد الذهني</li>
+            <li>تلاوة الحصري</li>
+            <li>المتشابهات</li>
+          </ul>
+          <div class="card-progress">
+            <div class="progress-row">
+              <span data-progress-label>لم تبدئي بعد</span>
+              <b data-progress-num>٠/٢٨٦</b>
+            </div>
+            <div class="card-meter"><span data-progress-bar></span></div>
+            <a class="open-btn" href="./baqara/" data-open-btn>
+              <span data-open-text>ابدئي سورة البقرة</span>
+              <svg class="icon"><use href="#i-arrow-left"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Al-Qasas -->
+        <article class="surah-card" data-key="qsl-qasas-v2" data-last="qasas-last" data-total="88">
+          <div class="card-top">
+            <div class="surah-num" aria-hidden="true">٢٨</div>
+            <div class="card-badges">
+              <span class="tag">مكية</span>
+              <span class="tag tag-due" data-due-badge hidden></span>
+            </div>
+          </div>
+          <div>
+            <h3>سورة القصص</h3>
+            <p class="surah-meta">٨٨ آية · متدرّجة لكل آية</p>
+          </div>
+          <p class="surah-desc">تسلسل قصصي ماتع يربط كل آية بما بعدها، مع معالجة التعثّر ومقارنة المتشابهات خارج السورة والتسميع الذاتي.</p>
+          <ul class="features-list">
+            <li>الربط بين الآيات</li>
+            <li>مفتاح الحفظ</li>
+            <li>متشابهات خارجية</li>
+            <li>التسميع الذاتي</li>
+          </ul>
+          <div class="card-progress">
+            <div class="progress-row">
+              <span data-progress-label>لم تبدئي بعد</span>
+              <b data-progress-num>٠/٨٨</b>
+            </div>
+            <div class="card-meter"><span data-progress-bar></span></div>
+            <a class="open-btn" href="./qasas-audio.html" data-open-btn>
+              <span data-open-text>ابدئي سورة القصص</span>
+              <svg class="icon"><use href="#i-arrow-left"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <!-- Hud -->
+        <article class="surah-card" data-key="qsl-hud-v2" data-last="hud-last" data-total="123">
+          <div class="card-top">
+            <div class="surah-num" aria-hidden="true">١١</div>
+            <div class="card-badges">
+              <span class="tag">مكية</span>
+              <span class="tag tag-due" data-due-badge hidden></span>
+            </div>
+          </div>
+          <div>
+            <h3>سورة هود</h3>
+            <p class="surah-meta">١٢٣ آية · حفظ ومراجعة ومتشابهات</p>
+          </div>
+          <p class="surah-desc">رحلة واضحة في قصص الأنبياء عليهم السلام، مع إشارات ومفاتيح لتمييز المتشابهات الداخلية وتثبيت الترتيب.</p>
+          <ul class="features-list">
+            <li>المشهد الذهني</li>
+            <li>متشابهات داخلية</li>
+            <li>تلاوة الحصري</li>
+            <li>المراجعة الذكية</li>
+          </ul>
+          <div class="card-progress">
+            <div class="progress-row">
+              <span data-progress-label>لم تبدئي بعد</span>
+              <b data-progress-num>٠/١٢٣</b>
+            </div>
+            <div class="card-meter"><span data-progress-bar></span></div>
+            <a class="open-btn" href="./hud.html" data-open-btn>
+              <span data-open-text>ابدئي سورة هود</span>
+              <svg class="icon"><use href="#i-arrow-left"/></svg>
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="method" class="method-section" aria-labelledby="method-title">
+      <div class="section-head" style="margin-bottom:4px">
+        <h2 id="method-title">كيف تعمل طريقة المشهد الذهني؟</h2>
+        <p>أربع خطوات بسيطة تجعل الحفظ أثبت وأيسر</p>
+      </div>
+      <div class="method-grid">
+        <div class="method-step">
+          <span class="step-index">١</span>
+          <h3>المشهد الذهني</h3>
+          <p>استحضار المعنى العام للآية وترابط أحداثها دون تمثيل الذات الإلهية أو تصوّر هيئة الأنبياء.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-index">٢</span>
+          <h3>الإشارة ومفتاح الحفظ</h3>
+          <p>كلمة أو لقطة سريعة تُنبّه الذاكرة لبداية الآية وترتيب ألفاظها بدقة.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-index">٣</span>
+          <h3>الربط والمتشابهات</h3>
+          <p>إبراز الفروق الدقيقة بين الآيات المتشابهة وربط ختام كل آية ببداية التي تليها.</p>
+        </div>
+        <div class="method-step">
+          <span class="step-index">٤</span>
+          <h3>التسميع والمراجعة الذكية</h3>
+          <p>تسميع ذاتي متدرّج وتقييم يجدول موعد المراجعة القادمة تلقائياً (١، ٣، ٧، ١٤، ٣٠ يوماً).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div>
+        <strong>المشهد الذهني</strong>
+        <span class="dot">◆</span>
+        <span>الأستاذة غنية بسة</span>
+        <span class="dot">◆</span>
+        <span>تقدّمكِ محفوظ محلياً على جهازكِ</span>
+      </div>
+      <div class="footer-links">
+        <a href="./baqara/">البقرة</a>
+        <a href="./qasas-audio.html">القصص</a>
+        <a href="./hud.html">هود</a>
+        <a href="./ikhlas.html" title="النموذج الأولي السابق">نموذج الإخلاص</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const arabic = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+      const get = (k, alt = '') => { try { return localStorage.getItem(k) ?? alt; } catch { return alt; } };
+      const put = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+
+      // Theme sync across homepage + all 3 apps
+      const themeBtn = document.getElementById('themeBtn');
+      function applyTheme(val) {
+        document.documentElement.dataset.theme = val;
+        themeBtn.innerHTML = val === 'dark'
+          ? '<svg class="icon"><use href="#i-sun"/></svg>'
+          : '<svg class="icon"><use href="#i-moon"/></svg>';
+        themeBtn.setAttribute('aria-label', val === 'dark' ? 'التبديل إلى المظهر الفاتح' : 'التبديل إلى المظهر الداكن');
+      }
+      const initialTheme = get('qsl-theme', get('baqara-theme', get('qasas-theme', get('hud-theme', 'light'))));
+      applyTheme(initialTheme === 'dark' ? 'dark' : 'light');
+      themeBtn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        put('qsl-theme', next);
+        put('baqara-theme', next);
+        put('qasas-theme', next);
+        put('hud-theme', next);
+      });
+
+      // Live real progress aggregation from the 3 apps
+      const now = Date.now();
+      let grandDone = 0, grandMastered = 0, grandDue = 0;
+      const GRAND_TOTAL = 497;
+
+      document.querySelectorAll('.surah-card').forEach(card => {
+        const key = card.dataset.key;
+        const lastKey = card.dataset.last;
+        const total = Number(card.dataset.total);
+        let data = {};
+        try {
+          const parsed = JSON.parse(get(key, key === 'qsl-hud-v2' ? get('hd', '{}') : '{}'));
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) data = parsed;
+        } catch {}
+
+        const entries = Object.values(data).filter(x => x && typeof x === 'object');
+        const done = Math.min(total, entries.length);
+        const mastered = entries.filter(x => Number(x.b) >= 3).length;
+        const due = entries.filter(x => typeof x.due === 'number' && x.due <= now).length;
+        const lastRaw = Number(get(lastKey, -1));
+        const hasLast = Number.isInteger(lastRaw) && lastRaw >= 0 && lastRaw < total;
+        const pct = total ? Math.round((done / total) * 100) : 0;
+
+        grandDone += done;
+        grandMastered += mastered;
+        grandDue += due;
+
+        card.querySelector('[data-progress-num]').textContent = `${arabic(done)}/${arabic(total)}`;
+        card.querySelector('[data-progress-bar]').style.width = `${pct}%`;
+
+        const label = card.querySelector('[data-progress-label]');
+        if (done === 0) {
+          label.textContent = hasLast && lastRaw > 0 ? `وصلتِ إلى الآية ${arabic(lastRaw + 1)}` : 'لم تبدئي بعد';
+        } else if (done >= total) {
+          label.textContent = `مكتملة · ${arabic(mastered)} بإتقان متقدّم`;
+        } else {
+          label.textContent = `${arabic(pct)}٪ · ${arabic(mastered)} بإتقان متقدّم`;
+        }
+
+        const dueBadge = card.querySelector('[data-due-badge]');
+        if (due > 0) {
+          dueBadge.hidden = false;
+          dueBadge.textContent = `${arabic(due)} للمراجعة`;
+        }
+
+        const openText = card.querySelector('[data-open-text]');
+        if (hasLast && (done > 0 || lastRaw > 0)) {
+          openText.textContent = `تابعي من الآية ${arabic(lastRaw + 1)}`;
+        }
+      });
+
+      const grandPct = Math.round((grandDone / GRAND_TOTAL) * 100);
+      document.getElementById('statDone').textContent = arabic(grandDone);
+      document.getElementById('statMastered').textContent = arabic(grandMastered);
+      document.getElementById('statDue').textContent = arabic(grandDue);
+      document.getElementById('totalPercent').textContent = `${arabic(grandPct)}٪`;
+      document.getElementById('totalBar').style.width = `${grandPct}%`;
+      document.getElementById('totalBarWrap').setAttribute('aria-valuenow', String(grandDone));
+
+      if (grandDue > 0) {
+        document.getElementById('dueStatBox').classList.add('due-active');
+        document.getElementById('summaryNote').textContent = `لديكِ اليوم ${arabic(grandDue)} آية مستحقّة للمراجعة. ابدئي بها لتثبيت الحفظ!`;
+      } else if (grandDone > 0) {
+        document.getElementById('summaryNote').textContent = `أحسنتِ! راجعتِ حتى الآن ${arabic(grandDone)} من أصل ٤٩٧ آية. استمري بوتيرتكِ الجميلة.`;
+      }
+
+      // PWA install + Service Worker
+      const installBtn = document.getElementById('installBtn');
+      const installHint = document.getElementById('installHint');
+      const installHintText = document.getElementById('installHintText');
+      document.getElementById('closeHint').addEventListener('click', () => { installHint.hidden = true; });
+
+      if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) {
+        installBtn.hidden = true;
+      }
+      let pendingPrompt;
+      window.addEventListener('beforeinstallprompt', e => {
+        e.preventDefault();
+        pendingPrompt = e;
+      });
+      window.addEventListener('appinstalled', () => {
+        pendingPrompt = undefined;
+        installBtn.hidden = true;
+        installHint.hidden = true;
+      });
+      installBtn.addEventListener('click', async () => {
+        if (pendingPrompt) {
+          const p = pendingPrompt;
+          pendingPrompt = undefined;
+          try { await p.prompt(); } catch {}
+        } else {
+          const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+          installHintText.textContent = isIOS
+            ? 'على iPhone/iPad: اضغطي زر المشاركة (Share) ثم اختاري «إضافة إلى الشاشة الرئيسية».'
+            : 'في Chrome: افتحي قائمة ⋮ أعلى المتصفّح واختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+          installHint.hidden = false;
+        }
+      });
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./quran-app-sw.js', { scope: './' }).catch(() => {});
+      }
+    })();
+  </script>
+</body>
+</html>

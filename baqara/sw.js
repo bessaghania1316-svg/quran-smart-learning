@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'qsl-baqara-app-v1';
+const CACHE = 'qsl-baqara-app-v2';
 const scope = new URL(self.registration.scope);
 const shell = new URL('./', scope).href;
 const allowed = new Set(['manifest.webmanifest', 'install.js', 'icon-192.png', 'icon-512.png']

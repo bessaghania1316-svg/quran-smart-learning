@@ -475,6 +475,42 @@ main:has(.only) #lessonbar{order:-2}main:has(.only) #versePanel{order:-1}
 #baqara-install-area[hidden] {display:none}
 @media (display-mode: standalone) {#baqara-install-area {display:none}}
 </style>
+
+<style id="qsl-unified">
+/* === Al-Mashhad Al-Dhihni Unified Enhancements === */
+html,body{overflow-x:clip}
+.home-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 12px;border-radius:24px;border:1px solid #ffffff42;background:#0d3f35c4;color:#fffdf4;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;flex:none;transition:background .16s ease}
+.home-link:hover,.tools button:hover{background:#093129e6!important;color:#ffe0a1!important}
+.home-link svg{width:18px;height:18px}
+.tools .progress-btn{position:relative}
+.qsl-due-dot{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#f3d288;color:#123b31;font-size:11.5px;font-weight:800;line-height:1}
+.qsl-due-dot[hidden]{display:none!important}
+.qsl-strip{height:4px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
+.qsl-strip span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e5bc66,#fae5b2);transition:width .45s ease}
+.qsl-footer-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin-top:10px;font-size:13.5px}
+.qsl-footer-nav a{color:var(--green);font-weight:700;text-decoration:none}
+.qsl-footer-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.qsl-footer-nav a[aria-current="page"]{color:var(--gold);pointer-events:none}
+@media(max-width:720px){
+ .home-link span{display:none}
+ .home-link{width:39px;min-height:39px;padding:0}
+ .tools .progress-btn{min-height:39px}
+ #theme{width:39px;min-height:39px}
+}
+@media(max-width:390px){
+ .banner{gap:6px}
+ .brand{gap:9px}
+ h1{font-size:25px}
+ .home-link,#theme{width:36px;min-height:36px}
+ .tools .progress-btn{min-height:36px;padding:3px 7px;gap:4px}
+ .qsl-due-dot{min-width:18px;height:18px;font-size:11px;padding:0 4px}
+ .brand small{font-size:10.5px;white-space:nowrap}
+ .brand small span{margin:0 3px}
+}
+#baqara-install-area{background:var(--tint)!important;border-bottom:1px solid var(--edge)!important;padding:6px 12px!important;font-size:13.5px!important}
+#baqara-install-btn{min-height:36px!important;padding:4px 14px!important;font-size:13.5px!important;background:var(--green)!important;color:#fffdf4!important;border:0!important;border-radius:10px!important}
+:root[data-theme="dark"] #baqara-install-btn{color:#092922!important}
+</style>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -482,6 +518,7 @@ main:has(.only) #lessonbar{order:-2}main:has(.only) #versePanel{order:-1}
   <pattern id="tile" width="72" height="72" patternUnits="userSpaceOnUse">
    <g fill="none" stroke="#edd8a1" stroke-width=".95"><path d="M36 0 47 9H63V25L72 36 63 47V63H47L36 72 25 63H9V47L0 36 9 25V9H25Z"/><path d="M36 10 44 28 62 36 44 44 36 62 28 44 10 36 28 28Z M9 9 28 15 44 15 63 9 57 28 57 44 63 63 44 57 28 57 9 63 15 44 15 28Z"/><path d="m36 25 11 11-11 11-11-11Z"/></g>
   </pattern>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
@@ -514,10 +551,12 @@ main:has(.only) #lessonbar{order:-2}main:has(.only) #versePanel{order:-1}
  <div class="wrap banner">
   <div class="brand"><div class="seal"><svg aria-hidden="true"><use href="#book"/></svg></div><div><h1>سورة البقرة</h1><small>٢٨٦ آية <span>◆</span> رواية حفص عن عاصم</small></div></div>
   <div class="tools">
-   <button type="button" data-act="progress" aria-label="تقدّمي والمراجعة" class="progress-btn"><svg aria-hidden="true"><use href="#rate"/></svg><span>تقدّمي</span><b id="count"></b></button>
+   <a href="../index.html" class="home-link" aria-label="العودة إلى الرئيسية — المشهد الذهني" title="المشهد الذهني"><svg aria-hidden="true"><use href="#home"/></svg><span>الرئيسية</span></a>
+   <button type="button" data-act="progress" aria-label="تقدّمي والمراجعة" class="progress-btn"><svg aria-hidden="true"><use href="#rate"/></svg><span>تقدّمي</span><b id="count"></b><em id="qslDueBadge" class="qsl-due-dot" hidden aria-label="آيات مستحقّة للمراجعة"></em></button>
    <button type="button" data-act="theme" aria-label="تبديل المظهر" id="theme"></button>
   </div>
  </div>
+ <div class="qsl-strip" aria-hidden="true"><span id="qslProgressStrip"></span></div>
 </header>
 <nav aria-label="أقسام التعلّم"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap">
@@ -562,6 +601,7 @@ main:has(.only) #lessonbar{order:-2}main:has(.only) #versePanel{order:-1}
 <p>صفحات المصحف من <a href="https://www.nourelquran.com/quranforall/fahd/source-pdf/002.pdf" target="_blank" rel="noopener">نسخة مجمع الملك فهد على نور القرآن</a>. تلاوة الشيخ محمود خليل الحصري من <a target="_blank" rel="noopener" href="https://everyayah.com/data/Husary_128kbps/">EveryAyah</a>، مع مصدر احتياطي للقارئ نفسه. يلزم اتصال بالإنترنت لتشغيل التلاوة في نسخة الويب. المقارنات مختارات من داخل السورة ومع سورة القصص. روابط الانتقال والصور الرمزية وسائل تذكّر تعليمية، وليست تفسيرًا مستقلًا للآيات. اجتياز الحفظ والانتقالات تقييم ذاتي. التدبّر والإشارات أدوات تعليمية، وللتفسير رابط لكل آية.</p>
 <p>التسميع ذاتيّ. أخفي النص وسمّعي، ثم قارني بتلاوة الحصري. لا يُسجَّل صوتك ولا يجري تصحيحه تلقائيًا. تبقى التقييمات في هذا المتصفّح، ويمكنكِ حفظ نسخة منها من «تقدّمي».</p>
 </details><small>الأستاذة غنية بسة <span>◆</span> سورة البقرة · الحفظ والتسميع</small>
+  <div class="qsl-footer-nav" aria-label="التنقل بين السور"><a href="../index.html">المشهد الذهني</a><span>◆</span><a href="./" aria-current="page">البقرة</a><a href="../qasas-audio.html">القصص</a><a href="../hud.html">هود</a></div>
 </footer>
 </main>
 <dialog id="picker" aria-labelledby="dialogTitle">
@@ -779,6 +819,8 @@ function toolbar(comp=false){
 function paintTabs(){
  $('count').textContent=arabic(Object.keys(R).length)+'/٢٨٦';
  $('tabs').innerHTML=tabs.map(([mode,t,id])=>button('tab:'+mode,icon(id)+t,S.mode===mode?'active':'',S.mode===mode?'aria-current="page"':'')).join('');
+ const _strip=$('qslProgressStrip');if(_strip)_strip.style.width=Math.min(100,Math.round((Object.keys(R).length/286)*100))+'%';
+ const _db=$('qslDueBadge');if(_db){const _dc=V.filter(v=>due(v.n-1)).length;_db.hidden=!_dc;_db.textContent=_dc?arabic(_dc):'';}
 }
 function hilite(n,ranges,hide=false){
  return words[n-1].map((word,i)=>{
@@ -1794,7 +1836,7 @@ document.addEventListener('click',e=>{
  switch(act){
   case 'theme':{
    const value=document.documentElement.dataset.theme==='dark'?'light':'dark';
-   theme(value);put('baqara-theme',value);break;
+   theme(value);put('baqara-theme',value);put('qsl-theme',value);break;
   }
   case 'close':$('picker').close();break;
   case 'smart-menu':if(A)stopAudio();smartMenu();break;
@@ -1885,10 +1927,19 @@ document.addEventListener('click',e=>{
   default:otherClicks(act,k);
  }
 });
-theme(get('baqara-theme','light')==='dark'?'dark':'light');
+theme(get('qsl-theme',get('baqara-theme','light'))==='dark'?'dark':'light');
 render();
 
 </script>
 <script src="./install.js" defer></script>
+<script>
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||document.querySelector('dialog[open]'))return;
+  if(e.key==='ArrowLeft'){const b=document.querySelector('.toolbar button[data-act="next"]');if(b&&!b.disabled){e.preventDefault();b.click();}}
+  else if(e.key==='ArrowRight'){const b=document.querySelector('.toolbar button[data-act="prev"]');if(b&&!b.disabled){e.preventDefault();b.click();}}
+});
+</script>
 </body>
 </html>

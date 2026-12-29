@@ -1,1 +1,55 @@
-const CACHE="quran-pwa-v1";const FILES=["hud-app.webmanifest", "qasas-app.webmanifest", "qasas-icon-512.png", "hud-icon-512.png", "qasas-app.html", "qasas-icon-192.png", "hud-icon-192.png", "hud-app.html", "hud.html", "qasas-audio.html"];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!FILES.some(p=>new URL(p,self.location.href).href===e.request.url))return;e.respondWith(fetch(e.request).then(async r=>{if(r.ok){const c=await caches.open(CACHE);await c.put(e.request,r.clone())}return r}).catch(()=>caches.match(e.request)))});
+'use strict';
+const CACHE = 'quran-pwa-v3';
+const FILES = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'app-icon-192.png',
+  'app-icon-512.png',
+  'qasas-audio.html',
+  'qasas-app.webmanifest',
+  'qasas-icon-192.png',
+  'qasas-icon-512.png',
+  'hud.html',
+  'hud-app.webmanifest',
+  'hud-icon-192.png',
+  'hud-icon-512.png'
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then(cache => cache.addAll(FILES))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(
+        keys
+          .filter(key => key.startsWith('quran-pwa-') && key !== CACHE)
+          .map(key => caches.delete(key))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const isCached = FILES.some(path => new URL(path, self.location.href).href === request.url);
+  if (!isCached) return;
+  event.respondWith(
+    fetch(request).then(async response => {
+      if (response.ok) {
+        try {
+          const cache = await caches.open(CACHE);
+          await cache.put(request, response.clone());
+        } catch {}
+      }
+      return response;
+    }).catch(() => caches.match(request))
+  );
+});

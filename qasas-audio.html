@@ -345,7 +345,104 @@ progress{width:100%;accent-color:var(--green)}
 @media(min-width:520px){.verse-map-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:370px){.verse-slip-strip{padding:8px;gap:7px}.verse-slip-strip b{font-size:13px}.verse-slip-strip small{font-size:11px}.verse-slip-strip button{font-size:12px;padding:6px 8px}.verse-map-cell span{font-size:9px}}
 
+
+/* === Al-Mashhad Al-Dhihni Unified Enhancements === */
+html,body{overflow-x:clip}
+.home-link{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;padding:0 12px;border-radius:24px;border:1px solid #ffffff42;background:#0d3f35c4;color:#fffdf4;text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap;flex:none;transition:background .16s ease}
+.home-link:hover,.tools button:hover{background:#093129e6!important;color:#ffe0a1!important}
+.home-link svg{width:18px;height:18px}
+.tools .progress-btn{position:relative}
+.qsl-due-dot{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#f3d288;color:#123b31;font-size:11.5px;font-weight:800;line-height:1}
+.qsl-due-dot[hidden]{display:none!important}
+.qsl-strip{height:4px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
+.qsl-strip span{display:block;height:100%;width:0;background:linear-gradient(90deg,#e5bc66,#fae5b2);transition:width .45s ease}
+.qsl-install{text-align:center;padding:8px 14px;background:var(--tint);color:var(--ink);border-bottom:1px solid var(--edge);font-size:13.5px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px}
+.qsl-install[hidden]{display:none!important}
+.qsl-install button{min-height:36px;padding:4px 14px;border-radius:10px;background:var(--green);color:#fffdf4;border:0;font-size:13.5px;font-weight:700}
+:root[data-theme="dark"] .qsl-install button{color:#092922}
+@media (display-mode: standalone){.qsl-install{display:none!important}}
+.qsl-footer-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 16px;margin-top:10px;font-size:13.5px}
+.qsl-footer-nav a{color:var(--green);font-weight:700;text-decoration:none}
+.qsl-footer-nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.qsl-footer-nav a[aria-current="page"]{color:var(--gold);pointer-events:none}
+@media(max-width:720px){
+ .home-link span{display:none}
+ .home-link{width:39px;min-height:39px;padding:0}
+ .tools .progress-btn{min-height:39px}
+ #theme{width:39px;min-height:39px}
+}
+@media(max-width:390px){
+ .banner{gap:6px}
+ .brand{gap:9px}
+ h1{font-size:25px}
+ .home-link,#theme{width:36px;min-height:36px}
+ .tools .progress-btn{min-height:36px;padding:3px 7px;gap:4px}
+ .qsl-due-dot{min-width:18px;height:18px;font-size:11px;padding:0 4px}
+ .brand small{font-size:10.5px;white-space:nowrap}
+ .brand small span{margin:0 3px}
+}
+
+
+/* === Teacher Card, Simplified Onboarding & Circle Registration === */
+body{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+.teacher-card{display:flex;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--edge);border-radius:18px;padding:13px 16px;margin:0 0 14px;box-shadow:var(--shade)}
+.teacher-seal{width:44px;height:44px;flex:none;border-radius:14px;background:linear-gradient(135deg,#0f4a3c,#1a6652);color:#f5d593;display:grid;place-items:center;border:1px solid var(--edge)}
+.teacher-seal svg{width:24px;height:24px}
+.teacher-card-body{min-width:0}
+.teacher-card-body strong{display:block;font-size:15.5px;line-height:1.65;color:var(--green);font-weight:700}
+.teacher-card-body span{display:block;font-size:13.5px;line-height:1.65;color:var(--soft)}
+.smart-hero .first-step-hint{font-size:14.5px;color:#edf7f0;margin:6px 0 14px;line-height:1.75}
+.smart-secondary-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.smart-secondary-item{display:flex;flex-direction:column;gap:4px}
+.smart-hero .smart-secondary-item .smart-small-action{margin-top:0;min-height:42px;font-weight:700;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28)}
+.smart-hero .smart-secondary-item .smart-small-action:hover{background:rgba(255,255,255,.14)}
+.smart-term-note{font-size:12px;line-height:1.6;color:#d6e9dd;padding-inline:4px}
+.more-tools-fold{margin:0 0 14px;border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden}
+.more-tools-fold>summary{cursor:pointer;list-style:none;padding:12px 16px;font-size:14.5px;font-weight:700;color:var(--green);display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:46px}
+.more-tools-fold>summary::-webkit-details-marker{display:none}
+.more-tools-fold>summary::after{content:"▾";font-size:16px;transition:transform .2s ease}
+.more-tools-fold[open]>summary::after{transform:rotate(180deg)}
+.more-tools-body{padding:0 12px 12px;display:grid;gap:10px}
+.more-tools-body .pilot-strip,.more-tools-body .drift-strip{margin:0}
+.teacher-cta-card{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--tint);border:1px solid var(--edge);display:grid;gap:9px;text-align:start}
+.teacher-cta-card p{margin:0;font-size:14.5px;line-height:1.75;color:var(--ink)}
+.teacher-cta-card strong{color:var(--green)}
+.teacher-cta-card button{width:100%;min-height:44px;background:var(--green);color:#fffdf4;border:0;border-radius:12px;font-size:14.5px;font-weight:700}
+:root[data-theme="dark"] .teacher-cta-card button{color:#092922}
+.enroll-bar{position:fixed;inset:auto 0 0 0;z-index:45;background:linear-gradient(180deg,rgba(245,245,238,0) 0%,var(--bg) 28%);padding:12px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;pointer-events:none}
+.enroll-btn{pointer-events:auto;width:min(100%,520px);min-height:50px;border:1px solid #d5b470;border-radius:999px;background:linear-gradient(115deg,#0f4739,#195f4c);color:#fffdf4;font-size:16px;font-weight:700;box-shadow:0 8px 24px rgba(13,62,53,.32);display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:8px 22px;transition:transform .15s ease,box-shadow .18s ease}
+.enroll-btn:hover{transform:translateY(-1px);box-shadow:0 12px 28px rgba(13,62,53,.4)}
+.enroll-btn:active{transform:translateY(1px)}
+.enroll-btn .dot-gold{width:9px;height:9px;border-radius:50%;background:#f3d288;flex:none}
+.enroll-dialog{display:grid;gap:12px;text-align:start}
+.enroll-lead{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.enroll-lead strong{display:block;color:var(--green);font-size:15.5px}
+.enroll-lead span{display:block;font-size:13.5px;color:var(--soft)}
+.enroll-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.enroll-list li{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font-size:14.5px;line-height:1.7}
+.enroll-list li b{color:var(--green)}
+.enroll-price{background:var(--tint);border:1px solid var(--edge);border-radius:14px;padding:13px 14px;text-align:center}
+.enroll-price strong{display:block;font-size:21px;color:var(--green);line-height:1.45}
+.enroll-price span{display:block;font-size:13.5px;color:var(--gold);font-weight:700}
+.enroll-comment{border:1px dashed var(--green);border-radius:14px;padding:12px 14px;text-align:center;background:var(--wash)}
+.enroll-comment p{font-size:15px;line-height:1.8;margin:0 0 10px;color:var(--ink)}
+.enroll-comment .keyword{display:inline-block;padding:1px 10px;border-radius:8px;background:#f3d288;color:#123b31;font-weight:800}
+.enroll-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.enroll-actions button{min-height:44px;flex:1;min-width:140px}
+.enroll-actions .copy-kw{background:var(--green);color:#fffdf4;border:0}
+:root[data-theme="dark"] .enroll-actions .copy-kw{color:#092922}
+@media(max-width:600px){
+ .smart-secondary-grid{grid-template-columns:1fr;gap:10px}
+ .teacher-card{padding:11px 13px;gap:11px}
+ .teacher-card-body strong{font-size:14.5px}
+ .teacher-card-body span{font-size:13px}
+ .enroll-btn{font-size:15px;min-height:48px}
+}
+
 </style>
+  <link rel="manifest" href="./qasas-app.webmanifest">
+  <link rel="icon" type="image/png" href="./qasas-icon-192.png">
+  <link rel="apple-touch-icon" href="./qasas-icon-192.png">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0" style="position:absolute">
@@ -353,6 +450,7 @@ progress{width:100%;accent-color:var(--green)}
   <pattern id="tile" width="72" height="72" patternUnits="userSpaceOnUse">
    <g fill="none" stroke="#edd8a1" stroke-width=".95"><path d="M36 0 47 9H63V25L72 36 63 47V63H47L36 72 25 63H9V47L0 36 9 25V9H25Z"/><path d="M36 10 44 28 62 36 44 44 36 62 28 44 10 36 28 28Z M9 9 28 15 44 15 63 9 57 28 57 44 63 63 44 57 28 57 9 63 15 44 15 28Z"/><path d="m36 25 11 11-11 11-11-11Z"/></g>
   </pattern>
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5M5 9.5V20h5v-6h4v6h5V9.5"/></symbol>
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 2v14M6 8l3 1m-3 3 3 1m6-4 3-1m-3 5 3-1"/></symbol>
   <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13a9 9 0 1 1-10-10A8 8 0 0 0 21 13Z"/></symbol>
   <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
@@ -378,30 +476,55 @@ progress{width:100%;accent-color:var(--green)}
  <div class="wrap banner">
   <div class="brand"><div class="seal"><svg aria-hidden="true"><use href="#book"/></svg></div><div><h1>سورة القصص</h1><small>٨٨ آية <span>◆</span> رواية حفص عن عاصم</small></div></div>
   <div class="tools">
-   <button type="button" data-act="progress" aria-label="تقدّمي والمراجعة" class="progress-btn"><svg aria-hidden="true"><use href="#rate"/></svg><span>تقدّمي</span><b id="count"></b></button>
+   <a href="./index.html" class="home-link" aria-label="العودة إلى الرئيسية — المشهد الذهني" title="المشهد الذهني"><svg aria-hidden="true"><use href="#home"/></svg><span>الرئيسية</span></a>
+   <button type="button" data-act="progress" aria-label="تقدّمي والمراجعة" class="progress-btn"><svg aria-hidden="true"><use href="#rate"/></svg><span>تقدّمي</span><b id="count"></b><em id="qslDueBadge" class="qsl-due-dot" hidden aria-label="آيات مستحقّة للمراجعة"></em></button>
    <button type="button" data-act="theme" aria-label="تبديل المظهر" id="theme"></button>
   </div>
  </div>
+ <div class="qsl-strip" aria-hidden="true"><span id="qslProgressStrip"></span></div>
 </header>
+<aside id="qsl-install-bar" class="qsl-install" hidden aria-label="تثبيت التطبيق"><span>ثبّتي التطبيق للوصول السريع والعمل دون إنترنت</span><button type="button" id="qsl-install-btn">تثبيت التطبيق</button><span id="qsl-install-hint" role="status"></span></aside>
 <nav aria-label="أقسام التعلّم"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap">
- <section class="smart-hero" aria-label="مسار الحفظ الذكي">
-   <h2>احفظي بذكاء، خطوة بخطوة</h2>
-   <p id="smartOverview">مسار واحد للفهم والتسميع والمراجعة حسب مستواكِ</p>
-   <button type="button" class="smart-main-action" data-act="smart-menu">ابدئي الحفظ الذكي</button>
-   <button type="button" class="smart-small-action" data-act="smart-dashboard">بصمة الحفظ الفردية</button>
-   <button type="button" class="smart-small-action" data-act="smart-verse-map">خريطة التعثّر للآيات ١–٨٨</button>
+ <section class="teacher-card" aria-label="التعريف بالمعلّمة">
+  <div class="teacher-seal" aria-hidden="true"><svg><use href="#book"/></svg></div>
+  <div class="teacher-card-body">
+   <strong>الأستاذة غنية بسة</strong>
+   <span>أستاذة لغة عربية ومدربة تحفيظ قرآن كريم ومعلّمة أحكام تجويد</span>
+  </div>
  </section>
 
- <div class="pilot-strip"><div><b>نسخة تجريبية كاملة · الآيات ١–٨٨</b><small>متشابهات خارج السورة وتدريب جديد</small></div><button type="button" data-act="pilot-quiz" class="action">ابدئي التحدّي</button></div>
- <section class="pilot-strip recovery-strip" aria-label="تدريب الاسترجاع">
-  <div><b>مساعدة عند التعثّر</b><small>تلميحات متدرّجة لثلاثة مواضع من الآيات ٧–١٣</small></div>
-  <button type="button" data-act="recovery-open" class="action">جرّبي التدريب</button>
+ <section class="smart-hero" aria-label="مسار الحفظ الذكي">
+   <h2>احفظي سورة القصص، خطوةً بخطوة</h2>
+   <p class="first-step-hint">الخطوة الأولى: اضغطي الزر لبدء أوّل آية بالمشهد الذهني والصوت والتسميع.</p>
+   <p id="smartOverview" style="margin-top:-6px">مسار واحد للفهم والتسميع والمراجعة حسب مستواكِ</p>
+   <button type="button" class="smart-main-action" data-act="smart-menu">ابدئي الحفظ الذكي</button>
+   <div class="smart-secondary-grid">
+     <div class="smart-secondary-item">
+       <button type="button" class="smart-small-action" data-act="smart-dashboard">بصمة الحفظ الفردية</button>
+       <small class="smart-term-note">ملخّص بسيط يُظهر الآيات التي أتقنتِها والتي تحتاج مراجعة.</small>
+     </div>
+     <div class="smart-secondary-item">
+       <button type="button" class="smart-small-action" data-act="smart-verse-map">خريطة التعثّر للآيات 1–88</button>
+       <small class="smart-term-note">جدول يوضّح أين تتوقّفين في السورة لتركّزي عليه بسهولة.</small>
+     </div>
+   </div>
  </section>
- <section class="drift-strip" aria-label="خريطة مواضع التعثّر">
-  <div><b>خريطة الانتقالات بين الآيات</b><small id="driftOverview">٨٧ انتقالًا بين الآيات</small></div>
-  <button type="button" data-act="drift-menu" class="action">الانتقالات</button>
- </section>
+
+ <details class="more-tools-fold">
+  <summary>أدوات وتدريبات إضافية (اختيارية) — الآيات 1–88 متاحة للتجربة</summary>
+  <div class="more-tools-body">
+   <div class="pilot-strip"><div><b>الآيات 1–88 متاحة للتجربة</b><small>متشابهات خارج السورة وتحدّي مراجعة</small></div><button type="button" data-act="pilot-quiz" class="action">ابدئي التحدّي</button></div>
+   <section class="pilot-strip recovery-strip" aria-label="تدريب الاسترجاع">
+    <div><b>مساعدة عند التعثّر</b><small>تلميحات متدرّجة لثلاثة مواضع من الآيات ٧–١٣</small></div>
+    <button type="button" data-act="recovery-open" class="action">جرّبي التدريب</button>
+   </section>
+   <section class="drift-strip" aria-label="خريطة مواضع التعثّر">
+    <div><b>خريطة الانتقالات بين الآيات</b><small id="driftOverview">٨٧ انتقالًا بين الآيات</small></div>
+    <button type="button" data-act="drift-menu" class="action">الانتقالات</button>
+   </section>
+  </div>
+ </details>
  <div id="lessonbar"></div>
  <div id="memory"></div>
  <article id="versePanel" class="paper">
@@ -423,11 +546,19 @@ progress{width:100%;accent-color:var(--green)}
    <p>رُوجعت كلمات السورة في هذا الإصدار بالمقابلة مع <a href="https://quranenc.com/ar/browse/arabic_moyassar/28" target="_blank" rel="noopener">موسوعة القرآن الكريم والتفسير الميسّر</a> ونصّ <a href="https://tanzil.net/#28:1" target="_blank" rel="noopener">تنزيل</a> مع مراعاة اختلاف علامات الرسم والضبط. <a id="source" target="_blank" rel="noopener">مراجعة الآية في المصحف</a>.</p>
    <p>مصادر التعديلات التفسيرية: <a href="https://quran.ksu.edu.sa/tafseer/tabary/sura28-aya8.html" target="_blank" rel="noopener">الطبري (٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya6.html" target="_blank" rel="noopener">السعدي (٦)</a>، <a href="https://quran.ksu.edu.sa/tafseer/katheer/sura28-aya10.html" target="_blank" rel="noopener">ابن كثير (١٠)</a>، <a href="https://quran.ksu.edu.sa/tafseer/tabary/sura28-aya9.html" target="_blank" rel="noopener">الطبري (٩)</a>. المشاهد والإشارات والروابط اجتهاد تعليمي. مراجعة الآيات ١١–٢٠ بالاستناد إلى <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya11.html" target="_blank" rel="noopener">تفسير السعدي</a> و<a href="https://quran.ksu.edu.sa/tafseer/katheer/sura28-aya18.html" target="_blank" rel="noopener">ابن كثير (١٨)</a>. مراجعة ٢١–٣٠: <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya21.html" target="_blank" rel="noopener">تفسير السعدي للقصص</a>، مع مقابلة مواضع المتشابهات بمصادرها المرتبطة. مراجعة ٣١–٤٠: <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya31.html" target="_blank" rel="noopener">تفسير السعدي</a>، ومواضع المتشابهات المشار إليها في كل بطاقة.</p>
    <p>مراجعة ٤١–٥٠: <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya42.html" target="_blank" rel="noopener">السعدي (٤٢)</a>، <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya43.html" target="_blank" rel="noopener">السعدي (٤٣)</a>، <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya46.html" target="_blank" rel="noopener">السعدي (٤٦)</a>، <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya48.html" target="_blank" rel="noopener">السعدي (٤٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/saadi/sura28-aya49.html" target="_blank" rel="noopener">السعدي (٤٩)</a>، <a href="https://quran.ksu.edu.sa/tafseer/qortobi/sura28-aya11.html" target="_blank" rel="noopener">القرطبي (١١)</a>. المشاهد والمفاتيح اجتهاد تعليمي، وطُبقت توصيات المراجعة التالية بحذر؛ الصياغات التعليمية قابلة للمراجعة البشرية.</p>
-   <p>تم توسيع المتشابهات والروابط والتدريبات إلى الآية ٨٨ بالاستناد إلى تقارير المراجعة المشتركة والمصحف الإلكتروني بجامعة الملك سعود. مراجعة المعاني: <a href="https://quran.ksu.edu.sa/tafseer/katheer/sura28-aya35.html" target="_blank" rel="noopener">ابن كثير (٣٥)</a>، <a href="https://quran.ksu.edu.sa/tafseer/qortobi/sura28-aya48.html" target="_blank" rel="noopener">القرطبي (٤٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/qortobi/sura28-aya58.html" target="_blank" rel="noopener">القرطبي (٥٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/katheer/sura28-aya68.html" target="_blank" rel="noopener">ابن كثير (٦٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/qortobi/sura28-aya78.html" target="_blank" rel="noopener">القرطبي (٧٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/tabary/sura28-aya76.html" target="_blank" rel="noopener">الطبري (٧٦)</a>. هذه نسخة تعليمية تجريبية، لا تغني عن تصحيح التلاوة لدى معلمة متقنة.</p>
-   <p>المقارنات الأصلية داخل السورة، وأضيفت مختارات تعليمية خارجها للآيات ١–٨٨. المقتطفات الخارجية معروضة بإملاء مُشكّل للتدريب مع رابط للآية كاملة؛ لم تُقابل جميع علامات ضبطها بمصحف المدينة. لم يُعدّل نص أيّ آية من السورة في النسخة التجريبية. التسميع والتقييم ذاتيّان، ولا يوجد تسجيل للصوت أو تصحيح آلي. التلاوة عبر الإنترنت بصوت محمود خليل الحصري من EveryAyah.</p>
+   <p>تم توسيع المتشابهات والروابط والتدريبات إلى الآية ٨٨ بالاستناد إلى تقارير المراجعة المشتركة والمصحف الإلكتروني بجامعة الملك سعود. مراجعة المعاني: <a href="https://quran.ksu.edu.sa/tafseer/katheer/sura28-aya35.html" target="_blank" rel="noopener">ابن كثير (٣٥)</a>، <a href="https://quran.ksu.edu.sa/tafseer/qortobi/sura28-aya48.html" target="_blank" rel="noopener">القرطبي (٤٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/qortobi/sura28-aya58.html" target="_blank" rel="noopener">القرطبي (٥٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/katheer/sura28-aya68.html" target="_blank" rel="noopener">ابن كثير (٦٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/qortobi/sura28-aya78.html" target="_blank" rel="noopener">القرطبي (٧٨)</a>، <a href="https://quran.ksu.edu.sa/tafseer/tabary/sura28-aya76.html" target="_blank" rel="noopener">الطبري (٧٦)</a>. الآيات 1–88 متاحة للتجربة، ولا تغني عن تصحيح التلاوة لدى معلّمة متقنة (الأستاذة غنية بسة).</p>
+   <p>المقارنات الأصلية داخل السورة، وأضيفت مختارات تعليمية خارجها للآيات ١–٨٨. المقتطفات الخارجية معروضة بإملاء مُشكّل للتدريب مع رابط للآية كاملة؛ لم تُقابل جميع علامات ضبطها بمصحف المدينة. لم يُعدّل نص أيّ آية من السورة، والآيات 1–88 متاحة للتجربة. التسميع والتقييم ذاتيّان، ولا يوجد تسجيل للصوت أو تصحيح آلي. التلاوة عبر الإنترنت بصوت محمود خليل الحصري من EveryAyah.</p>
   </details>
-  <small>سورة القصص <span>◆</span> الحفظ والمراجعة</small>
+  <small>الأستاذة غنية بسة <span>◆</span> سورة القصص · الحفظ والمراجعة</small>
+  <div class="qsl-footer-nav" aria-label="التنقل بين السور"><a href="./index.html">المشهد الذهني</a><span>◆</span><a href="./baqara/">البقرة</a><a href="./qasas-audio.html" aria-current="page">القصص</a><a href="./hud.html">هود</a></div>
  </footer>
+<div class="enroll-bar" role="region" aria-label="التسجيل في حلقة الحفظ">
+ <button type="button" class="enroll-btn" data-act="circle-info">
+  <span class="dot-gold" aria-hidden="true"></span>
+  <span>سجّلي في حلقة الحفظ</span>
+ </button>
+</div>
+
 </main>
 <dialog id="picker" aria-labelledby="dialogTitle">
  <div class="dialogHead split"><h2 id="dialogTitle"></h2><button aria-label="إغلاق" data-act="close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
@@ -514,6 +645,8 @@ function toolbar(comp=false){
 function paintTabs(){
  $('count').textContent=arabic(Object.keys(R).length)+'/٨٨';
  $('tabs').innerHTML=tabs.map(([mode,t,id])=>button('tab:'+mode,icon(id)+t,S.mode===mode?'active':'',S.mode===mode?'aria-current="page"':'')).join('');
+ const _strip=$('qslProgressStrip');if(_strip)_strip.style.width=Math.min(100,Math.round((Object.keys(R).length/88)*100))+'%';
+ const _db=$('qslDueBadge');if(_db){const _dc=V.filter(v=>due(v.n-1)).length;_db.hidden=!_dc;_db.textContent=_dc?arabic(_dc):'';}
 }
 function hilite(n,ranges,hide=false){
  return words[n-1].map((word,i)=>{
@@ -612,9 +745,16 @@ function rating(){
  const i=S.n-1;
  const days=R[i]?Math.max(1,Math.ceil((R[i].due-Date.now())/86400000)):0;
  const next=days===1?'غدًا':days===2?'بعد يومين':'بعد '+arabic(days)+(days<11?' أيام':' يومًا');
+ const showCta=R[i]&&(R[i].q===2||R[i].q===0);
+ const ctaMsg=R[i]?.q===0
+  ?'لا بأس بالتعثّر في البداية؛ التصحيح المباشر يختصر عليكِ الكثير.'
+  :'أحسنتِ في التسميع! لتثبيت التلاوة وضبط الأحكام:';
+ const ctaHtml=showCta
+  ?`<div class="teacher-cta-card" role="status"><p>${ctaMsg} <strong>أرسلي تسميعك إلى المعلّمة للتصحيح</strong>.</p><button type="button" data-act="circle-info">أرسلي تسميعك إلى المعلّمة للتصحيح</button></div>`
+  :'';
  $('rating').innerHTML=`<section class="box"><div><h3>كيف كان حفظك للآية ${arabic(S.n)}؟</h3>
  <div class="muted">${due(i)?'حان موعد المراجعة':R[i]?'المراجعة '+next:'تُحفظ النتيجة على هذا الجهاز'}</div></div>
- <div class="quickrow">${['صعب','متوسط','سهل'].map((t,q)=>button('rate:'+q,t,'',pressed(R[i]?.q===q))).join('')}</div></section>`;
+ <div class="quickrow">${['صعب','متوسط','سهل'].map((t,q)=>button('rate:'+q,t,'',pressed(R[i]?.q===q))).join('')}</div>${ctaHtml}</section>`;
 }
 function rate(q){
  const i=S.n-1;
@@ -1275,7 +1415,7 @@ function smartDashboard(){
  const t=smartTotals();
  const kind=Object.entries(t.reasons).sort((a,b)=>b[1]-a[1]);
  dialog('بصمة الحفظ الفردية',`<section class="smart-panel">
- <p class="muted">ملف تعلّم شخصي محفوظ على هذا الجهاز. جميع النتائج مبنيّة على تقييمكِ الذاتي، لا على تصحيح الصوت.</p>
+ <p class="muted"><strong>ما هي بصمة الحفظ؟</strong> ملخّص بسيط يُظهر الآيات التي أتقنتِها والتي تحتاج مراجعة، محفوظ على جهازكِ حسب تقييمكِ الذاتي.</p>
  <div class="smart-stats">${smartStat('آيات اجتزتِ اختبارها بلا تلميح',arabic(t.verses))}${smartStat('آيات مستحقّة الآن',arabic(t.due))}${smartStat('محاولات مسجّلة',arabic(t.attempts))}${smartStat('وقت التدريب التقريبي',smartDuration(t.totalSeconds))}</div>
  <div class="smart-card"><h3>خلال آخر ٧ أيام</h3><div class="smart-metric"><span>وقت المحاولات المكتملة</span><b>${smartDuration(t.recentSeconds)}</b></div><div class="smart-metric"><span>محاولات بلا تلميح وبلا خطأ</span><b>${arabic(t.recentPass)} من ${arabic(t.recentAttempts)}</b></div></div>
  <div class="smart-card"><h3>أسباب التعثّر المسجّلة</h3>${kind.map(([k,v])=>'<div class="smart-metric"><span>'+SMART_REASON[k]+'</span><b>'+arabic(v)+'</b></div>').join('')}</div>
@@ -1407,7 +1547,7 @@ function smartNext(deferred=false){
  smartPlan.index++;
  if(smartPlan.index<smartPlan.queue.length){smartBeginAttempt(smartPlan.queue[smartPlan.index],smartPlan.review);return}
  const p=smartPlan;smartPlan=null;smartAttempt=null;smartLinkActive=false;
- dialog('أحسنتِ، أتممتِ الجلسة',`<section class="smart-panel"><p>انتهى المقطع المختار. تابعي المراجعات المستحقّة في موعدها.</p><div class="smart-stats">${smartStat('اجتيازات بلا تلميح',arabic(p.passed))}${smartStat('تحتاج مراجعة إضافية',arabic(p.deferred))}</div>${button('smart-menu','جلسة أخرى','action')}${button('smart-dashboard','عرض بصمة الحفظ')}</section>`);
+ dialog('أحسنتِ، أتممتِ الجلسة',`<section class="smart-panel"><p>انتهى المقطع المختار. تابعي المراجعات المستحقّة في موعدها.</p><div class="smart-stats">${smartStat('اجتيازات بلا تلميح',arabic(p.passed))}${smartStat('تحتاج مراجعة إضافية',arabic(p.deferred))}</div>${button('smart-menu','جلسة أخرى','action')}${button('smart-dashboard','عرض بصمة الحفظ')}<div class="teacher-cta-card"><p>أتممتِ المقطع! <strong>أرسلي تسميعك إلى المعلّمة للتصحيح</strong> وضبط أحكام التجويد.</p><button type="button" data-act="circle-info">التسجيل وإرسال التسميع</button></div></section>`);
 }
 function smartListen(){
  if(!smartActive()||smartAttempt.phase!=='study')return;
@@ -1481,7 +1621,7 @@ function smartVerseMap(filter='all'){
  for(const v of V)counts[smartVerseState(v.n)]++;
  const visible=V.filter(v=>verseMapFilter==='all'||smartVerseState(v.n)===verseMapFilter);
  dialog('خريطة التعثّر · ٨٨ آية',`<section class="smart-panel">
- <p class="muted">اختاري أي آية لاختبارها أو تسجيل موضع التعثّر. تعتمد الحالات على تقييمكِ الذاتي.</p>
+ <p class="muted"><strong>ما هي خريطة التعثّر؟</strong> جدول يوضّح أي آية تتقنينها وأي آية تتوقّفين عندها لتراجعيها مباشرةً حسب تقييمكِ الذاتي.</p>
  <div class="smart-stats">${smartStat('تحتاج تدريبًا',arabic(counts.review))}${smartStat('مراجعة مستحقّة',arabic(counts.due))}${smartStat('اجتازت ذاتيًا',arabic(counts.passed))}${smartStat('لم تُختبر',arabic(counts.new))}</div>
  <div class="quickrow">${Object.entries(VERSE_MAP_STATES).map(([k,title])=>button('smart-verse-filter:'+k,title+' ('+arabic(counts[k])+')','compact',pressed(verseMapFilter===k))).join('')}</div>
  ${visible.length?`<div class="verse-map-grid">${visible.map(v=>{const state=smartVerseState(v.n);return button('smart-verse-test:'+v.n,'<b>'+arabic(v.n)+'</b><span>'+VERSE_MAP_STATES[state]+'</span>','verse-map-cell','data-state="'+state+'" aria-label="الآية '+arabic(v.n)+'، '+VERSE_MAP_STATES[state]+'"')}).join('')}</div>`:'<p class="smart-status">لا توجد آيات بهذه الحالة الآن.</p>'}
@@ -1505,7 +1645,7 @@ document.addEventListener('click',e=>{
  switch(act){
   case 'theme':{
    const value=document.documentElement.dataset.theme==='dark'?'light':'dark';
-   theme(value);put('qasas-theme',value);break;
+   theme(value);put('qasas-theme',value);put('qsl-theme',value);break;
   }
   case 'close':$('picker').close();break;
   case 'smart-menu':smartMenu();break;
@@ -1601,9 +1741,80 @@ document.addEventListener('click',e=>{
   case 'rate':rate(k);break;
  }
 });
-theme(get('qasas-theme','light')==='dark'?'dark':'light');
+theme(get('qsl-theme',get('qasas-theme','light'))==='dark'?'dark':'light');
 render();
 
+</script>
+<script>
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const tag=(e.target&&e.target.tagName)||'';
+  if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'||document.querySelector('dialog[open]'))return;
+  if(e.key==='ArrowLeft'){const b=document.querySelector('.toolbar button[data-act="next"]');if(b&&!b.disabled){e.preventDefault();b.click();}}
+  else if(e.key==='ArrowRight'){const b=document.querySelector('.toolbar button[data-act="prev"]');if(b&&!b.disabled){e.preventDefault();b.click();}}
+});
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('./quran-app-sw.js',{scope:'./'}).catch(()=>{});
+}
+(()=>{
+  const bar=document.getElementById('qsl-install-bar');
+  const btn=document.getElementById('qsl-install-btn');
+  const hint=document.getElementById('qsl-install-hint');
+  if(!bar||!btn)return;
+  if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true)return;
+  let deferred;
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;bar.hidden=false;});
+  window.addEventListener('appinstalled',()=>{deferred=undefined;bar.hidden=true;});
+  btn.addEventListener('click',async()=>{
+    if(!deferred){hint.textContent='في Chrome: افتحي القائمة ⋮ واختاري «تثبيت التطبيق».';return;}
+    const p=deferred;deferred=undefined;
+    try{await p.prompt();bar.hidden=true;}catch{hint.textContent='تعذّر فتح نافذة التثبيت.';}
+  });
+})();
+</script>
+<script>
+function openCircleDialog(){
+  dialog('سجّلي في حلقة الحفظ',`<div class="enroll-dialog">
+    <div class="enroll-lead">
+      <strong>الأستاذة غنية بسة</strong>
+      <span>أستاذة لغة عربية ومدربة تحفيظ قرآن كريم ومعلّمة أحكام تجويد</span>
+    </div>
+    <ul class="enroll-list">
+      <li><span aria-hidden="true">📲</span><div><b>نوع الحلقة:</b> جماعية أونلاين على تيليغرام.</div></li>
+      <li><span aria-hidden="true">🕗</span><div><b>الموعد:</b> ساعة يوميًا بعد صلاة العشاء، عدا الجمعة والسبت.</div></li>
+      <li><span aria-hidden="true">💳</span><div><b>طرق الدفع:</b> عبر <b>BaridiMob</b> أو <b>CCP</b>.</div></li>
+    </ul>
+    <div class="enroll-price">
+      <strong>25,000 دينار جزائري / سنة كاملة</strong>
+      <span>سعر الدفعة الأولى التأسيسية · المقاعد محدودة</span>
+    </div>
+    <div class="enroll-comment">
+      <p>للتسجيل أو لإرسال تسميعكِ للتصحيح، اكتبي كلمة <span class="keyword">قصص</span> في تعليقات منشور الإعلان للتسجيل.</p>
+      <div class="enroll-actions">
+        <button type="button" class="copy-kw" id="copyQasasKw">نسخ كلمة «قصص»</button>
+        <button type="button" data-act="circle-close">إغلاق</button>
+      </div>
+    </div>
+  </div>`);
+  const copyBtn=document.getElementById('copyQasasKw');
+  if(copyBtn){
+    copyBtn.addEventListener('click',async()=>{
+      try{
+        await navigator.clipboard.writeText('قصص');
+        copyBtn.textContent='تم نسخ كلمة «قصص» ✓';
+        toast('نُسخت كلمة «قصص» — اكتبيها في تعليقات منشور الإعلان للتسجيل');
+      }catch{
+        toast('اكتبي كلمة «قصص» في تعليقات منشور الإعلان للتسجيل');
+      }
+    });
+  }
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest&&e.target.closest('[data-act="circle-info"],[data-act="circle-close"]');
+  if(!el)return;
+  if(el.dataset.act==='circle-info')openCircleDialog();
+  else if(el.dataset.act==='circle-close'){const d=document.getElementById('picker');if(d&&d.open)d.close();}
+});
 </script>
 </body>
 </html>
