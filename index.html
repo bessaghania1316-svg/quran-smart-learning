@@ -491,6 +491,87 @@
     .open-btn:hover { background: var(--green-hover); }
     .open-btn:active { transform: translateY(1px); }
 
+    
+
+    .full-mushaf-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: linear-gradient(120deg, #104136, #1b604d);
+      color: #fffdf4;
+      border: 1px solid rgba(245, 213, 147, 0.35);
+      border-radius: 20px;
+      padding: 20px 22px;
+      margin: 0 0 24px;
+      box-shadow: var(--shade);
+    }
+    .full-mushaf-banner-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .full-mushaf-secondary {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 8px 16px; border-radius: 13px;
+      border: 1px solid rgba(255,255,255,.32); background: rgba(255,255,255,.08);
+      color: #fffdf4; font-weight: 700; font-size: 14px; white-space: nowrap;
+    }
+    .full-mushaf-secondary:hover { background: rgba(255,255,255,.16); }
+    .all-surahs-section {
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 22px;
+      padding: 22px clamp(14px, 3vw, 26px);
+      box-shadow: var(--shade);
+      margin: 0 0 30px;
+    }
+    .all-controls { display: grid; gap: 10px; margin: 14px 0 16px; }
+    .surah-search-box {
+      width: 100%; padding: 10px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--ink);
+      font: inherit; font-size: 15px;
+    }
+    .surah-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .surah-chips button {
+      min-height: 36px; padding: 4px 12px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--bg); color: var(--soft);
+      font-size: 13px; font-weight: 700;
+    }
+    .surah-chips button.active { background: var(--green); color: #fffdf4; border-color: var(--green); }
+    :root[data-theme="dark"] .surah-chips button.active { color: #092922; }
+    .all-surahs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 9px;
+    }
+    .mini-surah {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 11px; border-radius: 13px;
+      border: 1px solid var(--line); background: var(--bg);
+      transition: border-color .15s ease, transform .15s ease, background .15s ease;
+    }
+    .mini-surah:hover { border-color: var(--green); background: var(--wash); transform: translateY(-1px); }
+    .mini-surah.featured { border-color: var(--edge); background: var(--tint); }
+    .mini-num {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--paper); border: 1px solid var(--line); color: var(--green);
+      display: grid; place-items: center; font-size: 13px; font-weight: 800; flex: none;
+    }
+    .mini-info { min-width: 0; flex: 1; }
+    .mini-info strong { display: block; font-size: 14.5px; line-height: 1.35; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mini-info small { display: block; font-size: 11.5px; color: var(--soft); }
+    .mini-badge { font-size: 10.5px; font-weight: 800; color: var(--gold); }
+    @media (max-width: 560px) {
+      .all-surahs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+      .mini-surah { padding: 8px 9px; gap: 7px; }
+      .mini-num { width: 28px; height: 28px; font-size: 11.5px; border-radius: 8px; }
+      .mini-info strong { font-size: 13.5px; }
+      .mini-info small { font-size: 11px; }
+    }
+
+    .full-mushaf-cta {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 8px 20px; border-radius: 13px; background: #f3d288; color: #133b31; font-weight: 800; font-size: 14.5px; white-space: nowrap; flex: none;
+    }
+    .full-mushaf-cta:hover { background: #fae0a5; }
+
     /* Method section */
     .method-section {
       background: var(--paper);
@@ -652,7 +733,7 @@
           <h1>احفظي القرآن بالمشهد الذهني، خطوةً بخطوة</h1>
           <p>حوّلي الآيات إلى مشاهد ذهنية واضحة ومفاتيح حفظ مترابطة، مع تلاوة الشيخ محمود خليل الحصري، وتنبيه المتشابهات، ونظام مراجعة ذكي يتابع معكِ كل يوم.</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#surahs">
+            <a class="btn-primary" href="#all-surahs">
               <span>اختاري سورتكِ وابدئي</span>
               <svg class="icon"><use href="#i-arrow-left"/></svg>
             </a>
@@ -679,10 +760,10 @@
               <span>مستحقّة اليوم</span>
             </div>
           </div>
-          <div class="meter" role="progressbar" aria-label="نسبة التقدّم الإجمالي" aria-valuemin="0" aria-valuemax="497" aria-valuenow="0" id="totalBarWrap">
+          <div class="meter" role="progressbar" aria-label="نسبة التقدّم الإجمالي" aria-valuemin="0" aria-valuemax="6236" aria-valuenow="0" id="totalBarWrap">
             <div class="meter-fill" id="totalBar"></div>
           </div>
-          <p class="summary-note" id="summaryNote">ابدئي بأوّل آية في إحدى السور الثلاث، وسيُحفظ تقدّمكِ تلقائياً على جهازكِ.</p>
+          <p class="summary-note" id="summaryNote">ابدئي من سورة الفاتحة أو اختاري أي سورة من الـ ١١٤ سورة، وسيُحفظ تقدّمكِ تلقائياً على جهازكِ.</p>
         </aside>
       </div>
     </div>
@@ -694,111 +775,23 @@
       <button type="button" id="closeHint">حسناً</button>
     </div>
 
-    <section id="surahs" aria-labelledby="surahs-title">
-      <div class="section-head">
-        <h2 id="surahs-title">السور المتاحة الآن</h2>
-        <p>٤٩٧ آية مهيّأة بالمشهد الذهني · رواية حفص عن عاصم</p>
+    <section id="all-surahs" class="all-surahs-section" aria-labelledby="all-surahs-title">
+      <div class="section-head" style="margin-bottom:6px">
+        <h2 id="all-surahs-title">القرآن الكريم كاملاً (١١٤ سورة)</h2>
+        <p id="allSurahsCount">بالترتيب من سورة الفاتحة (١) إلى سورة الناس (١١٤) · السور ذات المشاهد المفصّلة مميّزة بالذهبي</p>
       </div>
-
-      <div class="surah-grid">
-        <!-- Al-Baqarah -->
-        <article class="surah-card" data-key="qsl-baqara-v2" data-last="baqara-last" data-total="286">
-          <div class="card-top">
-            <div class="surah-num" aria-hidden="true">٢</div>
-            <div class="card-badges">
-              <span class="tag">مدنية</span>
-              <span class="tag tag-due" data-due-badge hidden></span>
-            </div>
-          </div>
-          <div>
-            <h3>سورة البقرة</h3>
-            <p class="surah-meta">٢٨٦ آية · صفحات المصحف ٢–٤٩</p>
-          </div>
-          <p class="surah-desc">رفيقكِ الكامل لسورة البقرة مع صور صفحات مصحف مجمع الملك فهد، وتلاوة الحصري، وتدريب ذكي على مواضع التعثّر.</p>
-          <ul class="features-list">
-            <li>صفحات المصحف</li>
-            <li>المشهد الذهني</li>
-            <li>تلاوة الحصري</li>
-            <li>المتشابهات</li>
-          </ul>
-          <div class="card-progress">
-            <div class="progress-row">
-              <span data-progress-label>لم تبدئي بعد</span>
-              <b data-progress-num>٠/٢٨٦</b>
-            </div>
-            <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./baqara/" data-open-btn>
-              <span data-open-text>ابدئي سورة البقرة</span>
-              <svg class="icon"><use href="#i-arrow-left"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Al-Qasas -->
-        <article class="surah-card" data-key="qsl-qasas-v2" data-last="qasas-last" data-total="88">
-          <div class="card-top">
-            <div class="surah-num" aria-hidden="true">٢٨</div>
-            <div class="card-badges">
-              <span class="tag">مكية</span>
-              <span class="tag tag-due" data-due-badge hidden></span>
-            </div>
-          </div>
-          <div>
-            <h3>سورة القصص</h3>
-            <p class="surah-meta">٨٨ آية · متدرّجة لكل آية</p>
-          </div>
-          <p class="surah-desc">تسلسل قصصي ماتع يربط كل آية بما بعدها، مع معالجة التعثّر ومقارنة المتشابهات خارج السورة والتسميع الذاتي.</p>
-          <ul class="features-list">
-            <li>الربط بين الآيات</li>
-            <li>مفتاح الحفظ</li>
-            <li>متشابهات خارجية</li>
-            <li>التسميع الذاتي</li>
-          </ul>
-          <div class="card-progress">
-            <div class="progress-row">
-              <span data-progress-label>لم تبدئي بعد</span>
-              <b data-progress-num>٠/٨٨</b>
-            </div>
-            <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./qasas-audio.html" data-open-btn>
-              <span data-open-text>ابدئي سورة القصص</span>
-              <svg class="icon"><use href="#i-arrow-left"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Hud -->
-        <article class="surah-card" data-key="qsl-hud-v2" data-last="hud-last" data-total="123">
-          <div class="card-top">
-            <div class="surah-num" aria-hidden="true">١١</div>
-            <div class="card-badges">
-              <span class="tag">مكية</span>
-              <span class="tag tag-due" data-due-badge hidden></span>
-            </div>
-          </div>
-          <div>
-            <h3>سورة هود</h3>
-            <p class="surah-meta">١٢٣ آية · حفظ ومراجعة ومتشابهات</p>
-          </div>
-          <p class="surah-desc">رحلة واضحة في قصص الأنبياء عليهم السلام، مع إشارات ومفاتيح لتمييز المتشابهات الداخلية وتثبيت الترتيب.</p>
-          <ul class="features-list">
-            <li>المشهد الذهني</li>
-            <li>متشابهات داخلية</li>
-            <li>تلاوة الحصري</li>
-            <li>المراجعة الذكية</li>
-          </ul>
-          <div class="card-progress">
-            <div class="progress-row">
-              <span data-progress-label>لم تبدئي بعد</span>
-              <b data-progress-num>٠/١٢٣</b>
-            </div>
-            <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./hud.html" data-open-btn>
-              <span data-open-text>ابدئي سورة هود</span>
-              <svg class="icon"><use href="#i-arrow-left"/></svg>
-            </a>
-          </div>
-        </article>
+      <div class="all-controls">
+        <input type="search" id="homeSurahSearch" class="surah-search-box" placeholder="ابحثي باسم السورة أو رقمها (مثلاً: الفاتحة، البقرة، هود، القصص، يس)…">
+        <div class="surah-chips" id="homeSurahFilters">
+          <button type="button" data-hf="all" class="active">الكل بالترتيب (١١٤)</button>
+          <button type="button" data-hf="curated">مشاهد مفصّلة (٣)</button>
+          <button type="button" data-hf="amma">جزء عمّ (٣٧)</button>
+          <button type="button" data-hf="مكية">مكية</button>
+          <button type="button" data-hf="مدنية">مدنية</button>
+        </div>
+      </div>
+      <div class="all-surahs-grid" id="homeSurahsGrid">
+        <p style="color:var(--soft)">جارٍ تحميل فهرس الـ ١١٤ سورة…</p>
       </div>
     </section>
 
@@ -842,9 +835,11 @@
         <span>تقدّمكِ محفوظ محلياً على جهازكِ</span>
       </div>
       <div class="footer-links">
-        <a href="./baqara/">البقرة</a>
-        <a href="./qasas-audio.html">القصص</a>
-        <a href="./hud.html">هود</a>
+        <a href="./mushaf.html?s=1&a=1">الفاتحة</a>
+        <a href="./mushaf.html?s=2&a=1">البقرة</a>
+        <a href="./mushaf.html?s=11&a=1">هود</a>
+        <a href="./mushaf.html?s=28&a=1">القصص</a>
+        <a href="./mushaf.html?s=114&a=1">الناس</a>
         <a href="./ikhlas.html" title="النموذج الأولي السابق">نموذج الإخلاص</a>
       </div>
     </div>
@@ -876,57 +871,32 @@
         put('hud-theme', next);
       });
 
-      // Live real progress aggregation from the 3 apps
+      // Unified live progress aggregation across all 114 surahs (6,236 ayahs) without double-counting
       const now = Date.now();
-      let grandDone = 0, grandMastered = 0, grandDue = 0;
-      const GRAND_TOTAL = 497;
-
-      document.querySelectorAll('.surah-card').forEach(card => {
-        const key = card.dataset.key;
-        const lastKey = card.dataset.last;
-        const total = Number(card.dataset.total);
-        let data = {};
+      const GRAND_TOTAL = 6236;
+      const merged = {};
+      try {
+        const mProg = JSON.parse(get('qsl-mushaf-v1', '{}')) || {};
+        if (mProg && typeof mProg === 'object' && !Array.isArray(mProg)) {
+          Object.entries(mProg).forEach(([k, v]) => { if (v && typeof v === 'object') merged[k] = v; });
+        }
+      } catch {}
+      [['qsl-baqara-v2', 2], ['qsl-hud-v2', 11], ['qsl-qasas-v2', 28]].forEach(([lk, sn]) => {
         try {
-          const parsed = JSON.parse(get(key, key === 'qsl-hud-v2' ? get('hd', '{}') : '{}'));
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) data = parsed;
+          const parsed = JSON.parse(get(lk, lk === 'qsl-hud-v2' ? get('hd', '{}') : '{}'));
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            Object.entries(parsed).forEach(([idx, v]) => {
+              const an = Number(idx) + 1;
+              const k = `${sn}:${an}`;
+              if (Number.isInteger(an) && an > 0 && v && typeof v === 'object' && !merged[k]) merged[k] = v;
+            });
+          }
         } catch {}
-
-        const entries = Object.values(data).filter(x => x && typeof x === 'object');
-        const done = Math.min(total, entries.length);
-        const mastered = entries.filter(x => Number(x.b) >= 3).length;
-        const due = entries.filter(x => typeof x.due === 'number' && x.due <= now).length;
-        const lastRaw = Number(get(lastKey, -1));
-        const hasLast = Number.isInteger(lastRaw) && lastRaw >= 0 && lastRaw < total;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-
-        grandDone += done;
-        grandMastered += mastered;
-        grandDue += due;
-
-        card.querySelector('[data-progress-num]').textContent = `${arabic(done)}/${arabic(total)}`;
-        card.querySelector('[data-progress-bar]').style.width = `${pct}%`;
-
-        const label = card.querySelector('[data-progress-label]');
-        if (done === 0) {
-          label.textContent = hasLast && lastRaw > 0 ? `وصلتِ إلى الآية ${arabic(lastRaw + 1)}` : 'لم تبدئي بعد';
-        } else if (done >= total) {
-          label.textContent = `مكتملة · ${arabic(mastered)} بإتقان متقدّم`;
-        } else {
-          label.textContent = `${arabic(pct)}٪ · ${arabic(mastered)} بإتقان متقدّم`;
-        }
-
-        const dueBadge = card.querySelector('[data-due-badge]');
-        if (due > 0) {
-          dueBadge.hidden = false;
-          dueBadge.textContent = `${arabic(due)} للمراجعة`;
-        }
-
-        const openText = card.querySelector('[data-open-text]');
-        if (hasLast && (done > 0 || lastRaw > 0)) {
-          openText.textContent = `تابعي من الآية ${arabic(lastRaw + 1)}`;
-        }
       });
-
+      const allEntries = Object.values(merged);
+      const grandDone = Math.min(GRAND_TOTAL, allEntries.length);
+      const grandMastered = allEntries.filter(x => Number(x.b) >= 3).length;
+      const grandDue = allEntries.filter(x => typeof x.due === 'number' && x.due <= now).length;
       const grandPct = Math.round((grandDone / GRAND_TOTAL) * 100);
       document.getElementById('statDone').textContent = arabic(grandDone);
       document.getElementById('statMastered').textContent = arabic(grandMastered);
@@ -934,13 +904,61 @@
       document.getElementById('totalPercent').textContent = `${arabic(grandPct)}٪`;
       document.getElementById('totalBar').style.width = `${grandPct}%`;
       document.getElementById('totalBarWrap').setAttribute('aria-valuenow', String(grandDone));
-
       if (grandDue > 0) {
         document.getElementById('dueStatBox').classList.add('due-active');
         document.getElementById('summaryNote').textContent = `لديكِ اليوم ${arabic(grandDue)} آية مستحقّة للمراجعة. ابدئي بها لتثبيت الحفظ!`;
       } else if (grandDone > 0) {
-        document.getElementById('summaryNote').textContent = `أحسنتِ! راجعتِ حتى الآن ${arabic(grandDone)} من أصل ٤٩٧ آية. استمري بوتيرتكِ الجميلة.`;
+        document.getElementById('summaryNote').textContent = `أحسنتِ! قيّمتِ حتى الآن ${arabic(grandDone)} من أصل ٦٬٢٣٦ آية. استمري بوتيرتكِ الجميلة.`;
       }
+
+      // Render searchable 114-surah directory on homepage
+      (async () => {
+        const grid = document.getElementById('homeSurahsGrid');
+        const search = document.getElementById('homeSurahSearch');
+        const filterWrap = document.getElementById('homeSurahFilters');
+        if (!grid) return;
+        const norm = s => String(s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
+        try {
+          const resp = await fetch('./data/surahs.json?v=20261231v10');
+          const data = await resp.json();
+          const surahs = data.surahs || [];
+          let activeFilter = 'all';
+          const draw = () => {
+            const q = norm(search.value.trim().toLowerCase());
+            const rows = surahs
+              .filter(s => {
+                if (activeFilter === 'curated' && !s.hasScenes) return false;
+                if (activeFilter === 'amma' && s.n < 78) return false;
+                if (activeFilter === 'مكية' && s.type !== 'مكية') return false;
+                if (activeFilter === 'مدنية' && s.type !== 'مدنية') return false;
+                if (!q) return true;
+                return String(s.n) === q || norm(s.name).includes(q) || s.en.toLowerCase().includes(q);
+              })
+              .sort((a, b) => a.n - b.n);
+            grid.innerHTML = rows.map(s => {
+              const href = `./mushaf.html?s=${s.n}&a=1`;
+              return `<a class="mini-surah ${s.detailedApp ? 'featured' : ''}" href="${href}">
+                <span class="mini-num">${arabic(s.n)}</span>
+                <span class="mini-info">
+                  <strong>${s.name}</strong>
+                  <small>${arabic(s.count)} آية · ${s.type}${s.detailedApp ? ' · <span class="mini-badge">مفصّلة</span>' : ''}</small>
+                </span>
+              </a>`;
+            }).join('') || '<p style="color:var(--soft);grid-column:1/-1;text-align:center">لا توجد سورة مطابقة للبحث.</p>';
+          };
+          search.addEventListener('input', draw);
+          filterWrap.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', () => {
+              activeFilter = btn.dataset.hf;
+              filterWrap.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+              draw();
+            });
+          });
+          draw();
+        } catch {
+          grid.innerHTML = '<a class="full-mushaf-cta" href="./mushaf.html">افتحي قائمة الـ ١١٤ سورة</a>';
+        }
+      })();
 
       // PWA install + Service Worker
       const installBtn = document.getElementById('installBtn');

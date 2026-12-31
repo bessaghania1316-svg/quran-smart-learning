@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'quran-pwa-v3';
+const CACHE = 'quran-pwa-v10';
 const FILES = [
   './',
   'index.html',
@@ -13,7 +13,9 @@ const FILES = [
   'hud.html',
   'hud-app.webmanifest',
   'hud-icon-192.png',
-  'hud-icon-512.png'
+  'hud-icon-512.png',
+  'mushaf.html',
+  'data/surahs.json'
 ];
 
 self.addEventListener('install', event => {
