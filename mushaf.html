@@ -1080,7 +1080,11 @@
       };
 
       // Teacher / circle modal
+      const REGISTRATION_POST_URL = ''; // أضيفي رابط منشور التسجيل هنا عند توفّره
       $('openCircleBtn').onclick = () => {
+        const postBtn = REGISTRATION_POST_URL
+          ? `<a href="${REGISTRATION_POST_URL}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;background:var(--green);color:#fffdf4;text-decoration:none;font-weight:700">افتحي منشور التسجيل</a>`
+          : `<p style="font-size:13px;color:var(--soft);background:var(--tint);border:1px solid var(--edge);border-radius:10px;padding:8px 10px;text-align:center">سيُضاف رابط منشور التسجيل المباشر هنا فور تزويدنا به.</p>`;
         openModal('سجّلي في حلقة الحفظ', `
           <div style="background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
             <strong style="color:var(--green);display:block">الأستاذة غنية بسة</strong>
@@ -1091,9 +1095,10 @@
             <li><b>الموعد:</b> ساعة يوميًا بعد صلاة العشاء، عدا الجمعة والسبت.</li>
             <li><b>السعر التأسيسي:</b> 25,000 دينار جزائري / سنة كاملة (المقاعد محدودة).</li>
             <li><b>طرق الدفع:</b> BaridiMob أو CCP.</li>
-            <li><b>للتسجيل وإرسال التسميع:</b> اكتبي كلمة <b>«قصص»</b> في تعليقات منشور الإعلان للتسجيل.</li>
+            <li><b>للتسجيل في الحلقة:</b> اكتبي كلمة <b>«قصص»</b> في تعليقات منشور الإعلان للتسجيل.</li>
           </ul>
-          <a href="./qasas-audio.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;background:var(--green);color:#fffdf4;text-decoration:none;font-weight:700">افتحي صفحة سورة القصص الكاملة</a>
+          ${postBtn}
+          <a href="./qasas-audio.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;background:var(--wash);color:var(--green);border:1px solid var(--line);text-decoration:none;font-weight:700">افتحي صفحة سورة القصص الكاملة</a>
         `);
       };
 
