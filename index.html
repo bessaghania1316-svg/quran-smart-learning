@@ -783,12 +783,12 @@
 
       <section class="full-mushaf-banner" aria-label="المصحف الكامل 114 سورة">
         <div class="full-mushaf-copy">
-          <h2>المصحف الكامل · ١١٤ سورة (٦٬٢٣٦ آية)</h2>
-          <p id="mushafBannerNote">جميع السور الـ ١١٤ متاحة الآن: تلاوة الشيخ الحصري مع التكرار والانتقال التلقائي، التفسير الميسّر، إخفاء الكلمات للتسميع، وملاحظاتكِ الخاصة لكل آية.</p>
+          <h2>تطبيق الحفظ الذكي الشامل · ١١٤ سورة (٦٬٢٣٦ آية)</h2>
+          <p id="mushafBannerNote">تطبيق واحد يجمع جميع سور القرآن الكريم بما فيها البقرة والقصص وهود — بمشاهدها المفصّلة، التفسير الميسّر، صوت الحصري مع التكرار والانتقال التلقائي، التسميع المتدرّج، والمتشابهات.</p>
         </div>
         <div class="full-mushaf-banner-actions">
           <a class="full-mushaf-cta" href="./mushaf.html" id="mushafBannerLink">
-            <span>افتحي المصحف الكامل</span>
+            <span>افتحي التطبيق الشامل</span>
             <svg class="icon"><use href="#i-arrow-left"/></svg>
           </a>
           <a class="full-mushaf-secondary" href="#all-surahs">تصفّحي قائمة الـ ١١٤ سورة</a>
@@ -822,7 +822,7 @@
               <b data-progress-num>٠/٢٨٦</b>
             </div>
             <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./baqara/" data-open-btn>
+            <a class="open-btn" href="./mushaf.html?s=2&a=1" data-open-btn>
               <span data-open-text>ابدئي سورة البقرة</span>
               <svg class="icon"><use href="#i-arrow-left"/></svg>
             </a>
@@ -855,7 +855,7 @@
               <b data-progress-num>٠/٨٨</b>
             </div>
             <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./qasas-audio.html" data-open-btn>
+            <a class="open-btn" href="./mushaf.html?s=28&a=1" data-open-btn>
               <span data-open-text>ابدئي سورة القصص</span>
               <svg class="icon"><use href="#i-arrow-left"/></svg>
             </a>
@@ -888,7 +888,7 @@
               <b data-progress-num>٠/١٢٣</b>
             </div>
             <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./hud.html" data-open-btn>
+            <a class="open-btn" href="./mushaf.html?s=11&a=1" data-open-btn>
               <span data-open-text>ابدئي سورة هود</span>
               <svg class="icon"><use href="#i-arrow-left"/></svg>
             </a>
@@ -1081,7 +1081,7 @@
               return String(s.n) === q || norm(s.name).includes(q) || s.en.toLowerCase().includes(q);
             });
             grid.innerHTML = rows.map(s => {
-              const href = s.detailedApp ? s.detailedApp : `./mushaf.html?s=${s.n}&a=1`;
+              const href = `./mushaf.html?s=${s.n}&a=1`;
               return `<a class="mini-surah ${s.detailedApp ? 'featured' : ''}" href="${href}">
                 <span class="mini-num">${arabic(s.n)}</span>
                 <span class="mini-info">

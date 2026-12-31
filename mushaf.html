@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#154b3e">
-  <meta name="description" content="المصحف الكامل (114 سورة · 6,236 آية) في منصة المشهد الذهني — تلاوة الشيخ الحصري، التفسير الميسّر، إخفاء الكلمات للتسميع، والمراجعة المتباعدة.">
-  <title>المصحف الكامل • 114 سورة — المشهد الذهني</title>
+  <meta name="description" content="تطبيق المشهد الذهني الشامل للحفظ الذكي لجميع سور القرآن الكريم (114 سورة / 6,236 آية) بما فيها البقرة والقصص وهود.">
+  <title>المشهد الذهني الشامل • 114 سورة للحفظ الذكي</title>
   <link rel="icon" type="image/png" href="app-icon-192.png">
   <link rel="apple-touch-icon" href="app-icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
@@ -14,404 +14,161 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@600;700&display=swap" media="print" onload="this.media='all'">
   <style>
     :root {
-      --bg: #f5f5ee;
-      --paper: #fffefa;
-      --ink: #1e362f;
-      --soft: #546962;
-      --green: #12604b;
-      --green-hover: #0e4c3b;
-      --deep: #154b3e;
-      --line: #d9e1d9;
-      --wash: #e7f2ec;
-      --gold: #8c5f1e;
-      --gold-soft: #f5d593;
-      --tint: #fcf4dd;
-      --edge: #e4d4ab;
-      --shade: 0 5px 20px rgba(18, 61, 50, 0.065);
+      --bg: #f5f5ee; --paper: #fffefa; --ink: #1e362f; --soft: #546962;
+      --green: #12604b; --green-hover: #0e4c3b; --deep: #154b3e;
+      --line: #d9e1d9; --wash: #e7f2ec; --gold: #8c5f1e; --gold-soft: #f5d593;
+      --tint: #fcf4dd; --edge: #e4d4ab; --shade: 0 5px 20px rgba(18, 61, 50, 0.065);
       --q: "Amiri Quran", "Noto Naskh Arabic", "Traditional Arabic", serif;
       --display: "Noto Naskh Arabic", "Amiri Quran", serif;
       color-scheme: light;
     }
     :root[data-theme="dark"] {
-      --bg: #0c1f1b;
-      --paper: #16302a;
-      --ink: #edf6ef;
-      --soft: #b2cbc0;
-      --green: #8ee0ba;
-      --green-hover: #a8ebd0;
-      --deep: #092c24;
-      --line: #2d4d44;
-      --wash: #1f4339;
-      --gold: #f2d38c;
-      --gold-soft: #f5d593;
-      --tint: #353020;
-      --edge: #6a5936;
-      --shade: none;
+      --bg: #0c1f1b; --paper: #16302a; --ink: #edf6ef; --soft: #b2cbc0;
+      --green: #8ee0ba; --green-hover: #a8ebd0; --deep: #092c24;
+      --line: #2d4d44; --wash: #1f4339; --gold: #f2d38c; --gold-soft: #f5d593;
+      --tint: #353020; --edge: #6a5936; --shade: none;
       color-scheme: dark;
     }
-
     * { box-sizing: border-box; }
     html, body { overflow-x: clip; }
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
+      margin: 0; background: var(--bg); color: var(--ink);
       font: 500 16px/1.85 "Cairo", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
       padding-bottom: calc(28px + env(safe-area-inset-bottom));
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
+      min-height: 100svh; display: flex; flex-direction: column;
     }
     h1, h2, h3, p { margin: 0; }
     a { color: var(--green); text-underline-offset: .22em; }
-    button, input, select, textarea {
-      font: inherit;
-      color: inherit;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--paper);
-      min-width: 0;
-    }
+    button, input, select, textarea { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); min-width: 0; }
     button, summary, select { cursor: pointer; touch-action: manipulation; }
-    button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 44px;
-      padding: 7px 14px;
-      font-size: 14.5px;
-      font-weight: 700;
-      transition: background .15s ease, transform .12s ease;
-    }
+    button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 7px 14px; font-size: 14.5px; font-weight: 700; transition: background .15s ease, transform .12s ease; }
     button:disabled { opacity: .4; cursor: default; }
     button:active:not(:disabled) { transform: translateY(1px); }
     :focus-visible { outline: 3px solid #cc9539; outline-offset: 2px; }
     [hidden] { display: none !important; }
-    svg.i {
-      width: 20px;
-      height: 20px;
-      flex: none;
-      stroke: currentColor;
-      fill: none;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      stroke-width: 1.8;
-    }
+    svg.i { width: 20px; height: 20px; flex: none; stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.8; }
     .wrap { max-width: 948px; width: calc(100% - 34px); margin-inline: auto; }
 
     /* Header */
-    header {
-      position: relative;
-      background: linear-gradient(114deg, #0b3930, #195947);
-      color: #fffdf4;
-      overflow: hidden;
-      padding-top: env(safe-area-inset-top);
-    }
-    .weave {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 65%;
-      height: 100%;
-      opacity: .18;
-      mask-image: linear-gradient(to right, black, transparent);
-      -webkit-mask-image: linear-gradient(to right, black, transparent);
-      pointer-events: none;
-    }
-    .banner {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      min-height: 92px;
-      padding: 14px 0;
-    }
-    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
-    .seal {
-      width: 44px;
-      height: 44px;
-      display: grid;
-      place-items: center;
-      position: relative;
-      color: #f5d593;
-      flex: none;
-    }
-    .seal::before, .seal::after {
-      content: "";
-      position: absolute;
-      inset: 2px;
-      border: 1.3px solid;
-      border-radius: 6px;
-    }
+    header { position: relative; background: linear-gradient(114deg, #0b3930, #195947); color: #fffdf4; overflow: hidden; padding-top: env(safe-area-inset-top); }
+    .weave { position: absolute; inset: 0 auto 0 0; width: 65%; height: 100%; opacity: .18; mask-image: linear-gradient(to right, black, transparent); -webkit-mask-image: linear-gradient(to right, black, transparent); pointer-events: none; }
+    .banner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 90px; padding: 13px 0; }
+    .brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .seal { width: 42px; height: 42px; display: grid; place-items: center; position: relative; color: #f5d593; flex: none; }
+    .seal::before, .seal::after { content: ""; position: absolute; inset: 2px; border: 1.3px solid; border-radius: 6px; }
     .seal::after { transform: rotate(45deg); }
-    .seal svg { width: 23px; height: 23px; }
-    h1 { font: 700 clamp(22px, 3.6vw, 31px)/1.35 var(--display); color: #fffdf4; white-space: nowrap; }
+    .seal svg { width: 22px; height: 22px; }
+    h1 { font: 700 clamp(21px, 3.6vw, 30px)/1.35 var(--display); color: #fffdf4; white-space: nowrap; }
     .brand small { display: block; color: #dce9df; font-size: 12.5px; }
-    .tools { display: flex; align-items: center; gap: 7px; flex: none; }
-    .top-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 0 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.28);
-      background: rgba(11,52,43,.62);
-      color: #fffdf4;
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-    .top-pill:hover { background: rgba(9,42,34,.9) !important; color: #ffe0a1 !important; }
+    .tools { display: flex; align-items: center; gap: 6px; flex: none; }
+    .top-pill { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,.28); background: rgba(11,52,43,.62); color: #fffdf4; text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+    .top-pill:hover { background: rgba(9,42,34,.92) !important; color: #ffe0a1 !important; }
     .top-pill b { color: #ffe0a1; font-size: 13px; }
     .icon-only { width: 40px; padding: 0; }
-    .due-dot {
-      display: inline-grid;
-      place-items: center;
-      min-width: 19px;
-      height: 19px;
-      padding: 0 5px;
-      border-radius: 999px;
-      background: #f3d288;
-      color: #123b31;
-      font-size: 11px;
-      font-weight: 800;
-    }
+    .due-dot { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 999px; background: #f3d288; color: #123b31; font-size: 11px; font-weight: 800; }
     .strip { height: 4px; background: rgba(255,255,255,.16); }
     .strip span { display: block; height: 100%; width: 0; background: linear-gradient(90deg,#e5bc66,#fae5b2); transition: width .4s ease; }
 
-    /* Subnav toolbar */
-    .subbar {
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
-      padding: 9px 0;
-    }
-    .subbar .wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .picker-btn {
-      background: var(--wash);
-      border-color: var(--line);
-      color: var(--green);
-      font-size: 14.5px;
-      padding: 6px 14px;
-      min-height: 42px;
-    }
+    /* Unified 3 Tabs */
+    nav.mode-tabs { background: var(--paper); border-bottom: 1px solid var(--line); }
+    nav.mode-tabs .wrap { display: flex; gap: 4px; }
+    nav.mode-tabs button { flex: 1; border: 0; border-radius: 0; background: transparent; color: var(--soft); min-height: 52px; font-size: 15.5px; position: relative; padding: 6px 8px; }
+    nav.mode-tabs button.active { color: var(--green); }
+    nav.mode-tabs button.active::after { content: ""; position: absolute; bottom: -1px; right: 10%; left: 10%; height: 3px; background: currentColor; border-radius: 4px; }
+
+    /* Subbar */
+    .subbar { background: var(--bg); padding: 10px 0 2px; }
+    .subbar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .picker-btn { background: var(--paper); border-color: var(--edge); color: var(--green); font-size: 14px; padding: 6px 13px; min-height: 42px; }
     .pager-row { display: flex; align-items: center; gap: 6px; }
-    .pager-row button { min-height: 42px; padding: 5px 12px; font-size: 14px; color: var(--green); }
-    .ayah-select {
-      width: auto;
-      min-width: 112px;
-      min-height: 42px;
-      padding: 5px 10px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-    }
+    .pager-row button { min-height: 42px; padding: 5px 11px; font-size: 13.5px; color: var(--green); }
+    .ayah-select { width: auto; min-width: 106px; min-height: 42px; padding: 5px 9px; font-size: 14px; font-weight: 700; }
 
-    main { flex: 1; padding: 20px 0 18px; display: grid; gap: 14px; align-content: start; }
+    main { flex: 1; padding: 12px 0 20px; display: grid; gap: 14px; align-content: start; }
 
-    /* Detailed app callout for Surahs 2, 11, 28 */
-    .detailed-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-      background: var(--tint);
-      border: 1px solid var(--edge);
-      border-radius: 16px;
-      padding: 12px 16px;
-      font-size: 14.5px;
-    }
-    .detailed-banner strong { color: var(--green); }
-    .detailed-banner a {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-height: 40px;
-      padding: 6px 16px;
-      border-radius: 11px;
-      background: var(--green);
-      color: #fffdf4;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-    }
-    :root[data-theme="dark"] .detailed-banner a { color: #092922; }
+    /* Session bar */
+    .session-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; background: linear-gradient(115deg,#104136,#1b604d); color: #fffdf4; border-radius: 14px; padding: 10px 14px; font-size: 13.5px; }
+    .session-bar strong { color: #fae0a5; }
+    .session-bar button { min-height: 36px; padding: 3px 12px; border-radius: 10px; background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); color: #fffdf4; font-size: 12.5px; }
 
-    /* Main Verse Paper */
-    .paper {
-      position: relative;
-      background: var(--paper);
-      border: 1px solid var(--edge);
-      border-radius: 20px;
-      padding: 22px clamp(16px, 4vw, 38px) 20px;
-      box-shadow: var(--shade);
-      text-align: center;
-    }
-    .paper::before, .paper::after {
-      content: "";
-      position: absolute;
-      width: 24px;
-      height: 24px;
-      pointer-events: none;
-      opacity: .78;
-    }
+    /* Verse Paper */
+    .paper { position: relative; background: var(--paper); border: 1px solid var(--edge); border-radius: 20px; padding: 20px clamp(15px, 4vw, 36px) 18px; box-shadow: var(--shade); text-align: center; }
+    .paper::before, .paper::after { content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; opacity: .78; }
     .paper::before { top: 8px; right: 8px; border-top: 2px solid var(--edge); border-right: 2px solid var(--edge); border-radius: 0 9px 0 0; }
     .paper::after { bottom: 8px; left: 8px; border-bottom: 2px solid var(--edge); border-left: 2px solid var(--edge); border-radius: 0 0 0 9px; }
-    .bismillah {
-      font: 400 clamp(22px, 3.2vw, 28px)/1.9 var(--q);
-      color: var(--gold);
-      margin-bottom: 10px;
-    }
-    .ayah-meta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--soft);
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 2px 12px;
-      margin-bottom: 14px;
-    }
-    .quran {
-      font: 400 clamp(25px, 4.4vw, 37px)/2.35 var(--q);
-      color: var(--ink);
-      word-spacing: .06em;
-      margin: 6px 0 18px;
-      padding-inline: 4px;
-    }
-    .quran .ayah-num {
-      display: inline-block;
-      margin-inline-start: 8px;
-      font-size: .7em;
-      color: var(--gold);
-      font-family: "Amiri Quran", serif;
-    }
-    .word-hidden {
-      display: inline-block;
-      background: var(--wash);
-      color: transparent;
-      border: 1px dashed var(--green);
-      border-radius: 8px;
-      padding: 0 7px;
-      margin: 2px;
-      cursor: pointer;
-      user-select: none;
-      transition: color .15s ease, background .15s ease;
-    }
+    .paper-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-bottom: 10px; }
+    .bismillah { font: 400 clamp(22px, 3.2vw, 27px)/1.85 var(--q); color: var(--gold); margin-bottom: 8px; }
+    .ayah-meta { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--soft); background: var(--bg); border: 1px solid var(--line); border-radius: 999px; padding: 2px 11px; }
+    .badge-curated { background: var(--tint); color: var(--gold); border: 1px solid var(--edge); font-size: 11.5px; font-weight: 800; padding: 2px 10px; border-radius: 999px; }
+    .quran { font: 400 clamp(24px, 4.3vw, 35px)/2.35 var(--q); color: var(--ink); word-spacing: .05em; margin: 6px 0 16px; padding-inline: 2px; }
+    .quran .ayah-num { display: inline-block; margin-inline-start: 7px; font-size: .7em; color: var(--gold); font-family: "Amiri Quran", serif; }
+    .w-focus { background: var(--tint); border-radius: 6px; padding: 0 3px; box-shadow: inset 0 -2px 0 var(--gold); }
+    .word-hidden { display: inline-block; background: var(--wash); color: transparent; border: 1px dashed var(--green); border-radius: 8px; padding: 0 7px; margin: 2px; cursor: pointer; user-select: none; }
     .word-hidden:hover { background: var(--tint); }
-    .mask-controls {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-    .mask-controls button { min-height: 38px; padding: 4px 13px; font-size: 13.5px; border-radius: 999px; }
-    .mask-controls button.active { background: var(--green); color: #fffdf4; border-color: var(--green); }
-    :root[data-theme="dark"] .mask-controls button.active { color: #092922; }
 
-    /* Audio bar */
-    .audio-card {
-      background: var(--bg);
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      padding: 12px 14px;
-      display: grid;
-      gap: 10px;
-      text-align: start;
-    }
-    .audio-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
+    /* Audio Bar */
+    .audio-card { background: var(--bg); border: 1px solid var(--line); border-radius: 15px; padding: 11px 13px; display: grid; gap: 9px; text-align: start; }
+    .audio-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .audio-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-    .play-btn { background: var(--green); color: #fffdf4; border: 0; min-height: 42px; padding: 6px 16px; }
+    .play-btn { background: var(--green); color: #fffdf4; border: 0; min-height: 40px; padding: 6px 15px; font-size: 14px; }
     :root[data-theme="dark"] .play-btn { color: #092922; }
-    .audio-select { width: auto; min-height: 38px; padding: 3px 9px; font-size: 13px; font-weight: 700; }
-    audio { width: 100%; height: 38px; }
-    .audio-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--soft); }
+    .audio-select { width: auto; min-height: 36px; padding: 2px 8px; font-size: 13px; font-weight: 700; }
+    audio { width: 100%; height: 36px; }
+    .audio-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; font-size: 12px; color: var(--soft); }
 
-    /* Meaning & Personal Scene */
-    .card {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 16px 18px;
-      box-shadow: var(--shade);
-      display: grid;
-      gap: 10px;
-    }
+    /* Cards & Smart Memorization panels */
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 16px 18px; box-shadow: var(--shade); display: grid; gap: 11px; }
     .card-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
     .card-head h2 { font-size: 16.5px; color: var(--green); }
     .chip { font-size: 11.5px; font-weight: 700; color: var(--gold); background: var(--tint); border: 1px solid var(--edge); border-radius: 999px; padding: 2px 10px; }
-    .meaning-text { font-size: 15.5px; line-height: 1.9; color: var(--ink); }
-    .note-box textarea {
-      width: 100%;
-      min-height: 78px;
-      padding: 10px 12px;
-      resize: vertical;
-      line-height: 1.75;
-      font-size: 14.5px;
-      background: var(--bg);
+    .steps-list { display: grid; gap: 8px; }
+    .step-btn {
+      width: 100%; justify-content: flex-start; text-align: start; align-items: flex-start;
+      padding: 10px 12px; border-radius: 13px; background: var(--bg); border: 1px solid var(--line);
+      font-weight: 600; font-size: 14.5px; line-height: 1.7; min-height: 46px;
     }
-    .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12.5px; color: var(--soft); }
-    .save-note-btn { background: var(--wash); color: var(--green); border-color: var(--line); min-height: 38px; padding: 4px 14px; font-size: 13.5px; }
+    .step-btn.active { border-color: var(--gold); background: var(--tint); }
+    .step-num { display: inline-grid; place-items: center; width: 25px; height: 25px; border-radius: 8px; background: var(--wash); color: var(--green); font-size: 12.5px; font-weight: 800; flex: none; margin-top: 2px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-panel { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px 13px; }
+    .mini-panel h3 { font-size: 14px; color: var(--green); margin-bottom: 4px; }
+    .mini-panel p { font-size: 14px; line-height: 1.75; color: var(--ink); }
+    .meaning-text { font-size: 15px; line-height: 1.9; color: var(--ink); }
+    .standalone-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; background: var(--wash); border: 1px solid var(--line); padding: 5px 12px; border-radius: 10px; }
+    .note-box textarea { width: 100%; min-height: 76px; padding: 9px 12px; resize: vertical; line-height: 1.75; font-size: 14px; background: var(--bg); }
+    .note-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: var(--soft); }
+    .save-note-btn { background: var(--wash); color: var(--green); border-color: var(--line); min-height: 36px; padding: 4px 13px; font-size: 13px; }
+
+    /* Recall mask controls */
+    .mask-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .mask-controls button { min-height: 40px; padding: 5px 6px; font-size: 12.5px; border-radius: 11px; line-height: 1.3; }
+    .mask-controls button.active { background: var(--green); color: #fffdf4; border-color: var(--green); }
+    :root[data-theme="dark"] .mask-controls button.active { color: #092922; }
+    .session-cta-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .session-cta-row button { flex: 1; min-width: 150px; background: var(--tint); border-color: var(--edge); color: var(--gold); }
 
     /* Rating box */
     .rate-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .rate-row button.picked { background: var(--green); color: #fffdf4; border-color: var(--green); }
     :root[data-theme="dark"] .rate-row button.picked { color: #092922; }
-    .teacher-cta {
-      background: var(--tint);
-      border: 1px solid var(--edge);
-      border-radius: 14px;
-      padding: 12px 14px;
-      display: grid;
-      gap: 8px;
-    }
+    .teacher-cta { background: var(--tint); border: 1px solid var(--edge); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; }
     .teacher-cta p { font-size: 14px; line-height: 1.75; }
     .teacher-cta button { background: var(--green); color: #fffdf4; border: 0; min-height: 42px; }
     :root[data-theme="dark"] .teacher-cta button { color: #092922; }
 
+    /* Mutashabihat & Transitions */
+    .sim-list { display: grid; gap: 9px; }
+    .sim-card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; display: grid; gap: 6px; }
+    .sim-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sim-top b { font-size: 13.5px; color: var(--green); }
+    .sim-q { font: 400 20px/2 var(--q); color: var(--ink); }
+    .sim-diff { font-size: 13.5px; color: var(--soft); line-height: 1.7; }
+    .next-reveal { background: var(--wash); border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; font: 400 21px/2 var(--q); color: var(--ink); }
+
     /* Dialog */
-    dialog {
-      width: min(680px, calc(100% - 20px));
-      max-height: 86vh;
-      border: 1px solid var(--edge);
-      border-radius: 20px;
-      background: var(--paper);
-      color: var(--ink);
-      padding: 0;
-      box-shadow: 0 18px 50px rgba(0,0,0,.28);
-    }
+    dialog { width: min(680px, calc(100% - 20px)); max-height: 86vh; border: 1px solid var(--edge); border-radius: 20px; background: var(--paper); color: var(--ink); padding: 0; box-shadow: 0 18px 50px rgba(0,0,0,.28); }
     dialog::backdrop { background: rgba(7, 30, 24, .58); backdrop-filter: blur(2px); }
-    .dialog-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      background: var(--paper);
-      z-index: 2;
-    }
+    .dialog-head { display: flex; align-items: center; justify-content: space-between; padding: 13px 16px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 2; }
     .dialog-head h2 { font-size: 18px; color: var(--green); }
     .dialog-head button { width: 38px; min-height: 38px; padding: 0; border-radius: 50%; }
     .dialog-body { padding: 14px 16px 18px; overflow-y: auto; max-height: calc(86vh - 66px); display: grid; gap: 12px; }
@@ -421,39 +178,14 @@
     .filter-row button.active { background: var(--green); color: #fffdf4; border-color: var(--green); }
     :root[data-theme="dark"] .filter-row button.active { color: #092922; }
     .surah-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 8px; }
-    .surah-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 13px;
-      border: 1px solid var(--line);
-      background: var(--bg);
-      text-align: start;
-      width: 100%;
-      justify-content: flex-start;
-      min-height: 54px;
-    }
+    .surah-item { display: flex; align-items: center; gap: 9px; padding: 9px 11px; border-radius: 13px; border: 1px solid var(--line); background: var(--bg); text-align: start; width: 100%; justify-content: flex-start; min-height: 54px; }
     .surah-item.current { border-color: var(--green); background: var(--wash); }
-    .s-badge {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background: var(--paper);
-      border: 1px solid var(--line);
-      color: var(--green);
-      display: grid;
-      place-items: center;
-      font-size: 13px;
-      font-weight: 800;
-      flex: none;
-    }
+    .surah-item.curated { border-color: var(--edge); background: var(--tint); }
+    .s-badge { width: 32px; height: 32px; border-radius: 9px; background: var(--paper); border: 1px solid var(--line); color: var(--green); display: grid; place-items: center; font-size: 13px; font-weight: 800; flex: none; }
     .s-info { min-width: 0; flex: 1; }
-    .s-info strong { display: block; font-size: 14.5px; color: var(--ink); line-height: 1.4; }
+    .s-info strong { display: block; font-size: 14px; color: var(--ink); line-height: 1.4; }
     .s-info small { display: block; font-size: 11.5px; color: var(--soft); }
-    .s-star { font-size: 11px; font-weight: 800; color: var(--gold); background: var(--tint); border: 1px solid var(--edge); padding: 1px 6px; border-radius: 999px; }
-
-    /* Progress & Teacher modal */
+    .s-star { font-size: 10.5px; font-weight: 800; color: var(--gold); background: var(--paper); border: 1px solid var(--edge); padding: 1px 6px; border-radius: 999px; }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-box { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; }
     .stat-box strong { display: block; font-size: 21px; color: var(--green); }
@@ -462,48 +194,24 @@
     .due-chips button { min-height: 36px; padding: 3px 10px; font-size: 13px; background: var(--tint); border-color: var(--edge); color: var(--gold); }
     .enroll-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .enroll-list li { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 9px 12px; font-size: 14px; }
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #103d32;
-      color: #fffdf4;
-      padding: 9px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      z-index: 90;
-      box-shadow: 0 8px 24px rgba(0,0,0,.25);
-      max-width: calc(100% - 28px);
-      text-align: center;
-    }
-    .loading { text-align: center; padding: 48px 16px; color: var(--soft); font-size: 16px; }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 18px 0 8px;
-      text-align: center;
-      color: var(--soft);
-      font-size: 13px;
-    }
+    .toast { position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%); background: #103d32; color: #fffdf4; padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; z-index: 90; box-shadow: 0 8px 24px rgba(0,0,0,.25); max-width: calc(100% - 28px); text-align: center; }
+    .loading { text-align: center; padding: 48px 16px; color: var(--soft); }
+    footer { border-top: 1px solid var(--line); padding: 16px 0 8px; text-align: center; color: var(--soft); font-size: 13px; }
     .footer-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-top: 8px; font-weight: 700; }
     .footer-nav a { text-decoration: none; }
 
     @media (max-width: 720px) {
-      .wrap { width: calc(100% - 24px); }
+      .wrap { width: calc(100% - 22px); }
       .top-pill span { display: none; }
-      .top-pill { padding: 0 9px; min-height: 38px; }
-      .icon-only { width: 38px; padding: 0; }
-      .seal { width: 36px; height: 36px; }
-      .brand { gap: 10px; }
-      .brand small { font-size: 11px; }
-      .rate-row { gap: 6px; }
-      .rate-row button { font-size: 13.5px; padding: 6px 8px; }
-      .surah-list { grid-template-columns: 1fr; }
+      .top-pill { padding: 0 9px; min-height: 37px; }
+      .icon-only { width: 37px; padding: 0; }
+      .seal { width: 34px; height: 34px; }
+      .brand { gap: 9px; }
       .brand small { white-space: nowrap; font-size: 10.5px; }
-      .mask-controls { gap: 5px; }
-      .mask-controls button { padding: 4px 10px; font-size: 12.5px; min-height: 36px; }
+      .two-col { grid-template-columns: 1fr; }
+      .mask-controls { grid-template-columns: repeat(2, 1fr); }
+      .surah-list { grid-template-columns: 1fr; }
+      nav.mode-tabs button { font-size: 14px; min-height: 48px; }
     }
   </style>
 </head>
@@ -523,6 +231,8 @@
       <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2m12-12 2-2"/></symbol>
       <symbol id="i-rate" viewBox="0 0 24 24"><path d="M4 19V5m0 14h16M8 15v-4m4 4V8m4 7v-2"/></symbol>
       <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+      <symbol id="i-voice" viewBox="0 0 24 24"><path d="M4 10v4m4-7v10m4-13v16m4-12v8m4-5v2"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="2"/><rect x="14" y="4" width="7" height="16" rx="2"/></symbol>
       <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5l12 7-12 7V5Z"/></symbol>
       <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5h3v14H8zm5 0h3v14h-3z"/></symbol>
       <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -537,8 +247,8 @@
       <div class="brand">
         <div class="seal" aria-hidden="true"><svg class="i"><use href="#i-book"/></svg></div>
         <div>
-          <h1 id="surahTitle">المصحف الكامل</h1>
-          <small id="surahSub">١١٤ سورة · ٦٢٣٦ آية · رواية حفص عن عاصم</small>
+          <h1 id="surahTitle">المشهد الذهني الشامل</h1>
+          <small id="surahSub">١١٤ سورة · ٦٬٢٣٦ آية · رواية حفص</small>
         </div>
       </div>
       <div class="tools">
@@ -555,6 +265,14 @@
     <div class="strip" aria-hidden="true"><span id="stripFill"></span></div>
   </header>
 
+  <nav class="mode-tabs" aria-label="أقسام الحفظ الذكي">
+    <div class="wrap">
+      <button type="button" data-tab="study" class="active"><svg class="i"><use href="#i-book"/></svg>الحفظ</button>
+      <button type="button" data-tab="recall"><svg class="i"><use href="#i-voice"/></svg>التسميع</button>
+      <button type="button" data-tab="sim"><svg class="i"><use href="#i-compare"/></svg>المتشابهات</button>
+    </div>
+  </nav>
+
   <div class="subbar">
     <div class="wrap">
       <button type="button" class="picker-btn" id="openSurahsBtn">
@@ -569,29 +287,26 @@
     </div>
   </div>
 
-  <main class="wrap" id="appMain">
-    <div class="loading" id="loadingMsg">جارٍ تحميل السورة…</div>
-
-    <div id="detailedBanner" class="detailed-banner" hidden>
-      <div><strong>تتوفر نسخة مفصّلة لهذه السورة</strong> بالمشاهد الذهنية والإشارات ومفاتيح الحفظ والمتشابهات.</div>
-      <a id="detailedLink" href="#">افتحي النسخة المفصّلة</a>
+  <main class="wrap">
+    <div id="sessionBar" class="session-bar" hidden>
+      <span id="sessionText"></span>
+      <button type="button" id="endSessionBtn">إنهاء الجلسة</button>
     </div>
 
-    <article class="paper" id="verseCard" hidden>
-      <div id="bismillahEl" class="bismillah" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
-      <div class="ayah-meta" id="ayahMeta"></div>
-      <div class="quran" id="ayahText"></div>
+    <div class="loading" id="loadingMsg">جارٍ تحميل السورة…</div>
 
-      <div class="mask-controls" role="group" aria-label="طريقة عرض الآية للتسميع">
-        <button type="button" data-mask="full" class="active">إظهار الآية</button>
-        <button type="button" data-mask="first">أوّل كلمة فقط</button>
-        <button type="button" data-mask="hide">إخفاء الكلمات</button>
+    <article class="paper" id="verseCard" hidden>
+      <div class="paper-top">
+        <span class="ayah-meta" id="ayahMeta"></span>
+        <span class="badge-curated" id="curatedBadge" hidden>مشهد ذهني مفصّل مُعدّ</span>
       </div>
+      <div id="bismillahEl" class="bismillah" hidden>بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      <div class="quran" id="ayahText"></div>
 
       <div class="audio-card" aria-label="تلاوة الشيخ محمود خليل الحصري">
         <div class="audio-controls">
           <div class="audio-group">
-            <button type="button" class="play-btn" id="playBtn"><svg class="i"><use href="#i-play"/></svg><span id="playLabel">استمعي بصوت الحصري</span></button>
+            <button type="button" class="play-btn" id="playBtn"><svg class="i"><use href="#i-play"/></svg><span>استمعي بصوت الحصري</span></button>
             <label style="font-size:12.5px;color:var(--soft)">التكرار
               <select id="repeatSel" class="audio-select">
                 <option value="1">1×</option>
@@ -621,25 +336,97 @@
       </div>
     </article>
 
-    <section class="card" id="meaningCard" hidden>
-      <div class="card-head">
-        <h2>معنى الآية الميسّر (مرجع لبناء المشهد)</h2>
-        <span class="chip">التفسير الميسّر</span>
-      </div>
-      <p class="meaning-text" id="meaningText"></p>
-      <div class="note-box">
-        <label for="noteInput" style="display:block;font-size:13.5px;font-weight:700;color:var(--green);margin-bottom:5px">مشهدكِ الذهني ومفتاح الحفظ لهذه الآية (ملاحظة شخصية)</label>
-        <textarea id="noteInput" placeholder="اكتبي المشهد الذهني أو الكلمة المفتاحية التي تذكّركِ بهذه الآية…"></textarea>
-        <div class="note-foot">
-          <span id="noteStatus">تُحفظ ملاحظتكِ محلياً على جهازكِ. المشاهد المفصّلة المعتمدة متاحة حالياً في البقرة والقصص وهود.</span>
-          <button type="button" class="save-note-btn" id="saveNoteBtn">حفظ الملاحظة</button>
+    <!-- Tab 1: Smart Study & Mental Scene -->
+    <div id="tabStudy" style="display:grid;gap:14px" hidden>
+      <section class="card" id="sceneCard">
+        <div class="card-head">
+          <h2 id="sceneTitle">خطوات الحفظ والمشهد الذهني</h2>
+          <span class="chip" id="sceneChip">التفسير الميسّر</span>
         </div>
-      </div>
-    </section>
+        <div id="curatedBlock" hidden style="display:grid;gap:10px">
+          <div class="steps-list" id="stepsList"></div>
+          <div class="two-col">
+            <div class="mini-panel"><h3>الإشارة</h3><p id="signText"></p></div>
+            <div class="mini-panel"><h3>مفتاح الحفظ</h3><p id="keyText"></p></div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:4px">
+            <small style="color:var(--soft)">المشاهد المعتمدة مدمجة بالكامل هنا داخل التطبيق الشامل.</small>
+            <a id="standaloneAppLink" class="standalone-link" href="#">فتح النسخة الكلاسيكية المنفصلة</a>
+          </div>
+        </div>
+        <div id="autoBlock" hidden style="display:grid;gap:10px">
+          <p class="meaning-text" id="meaningText"></p>
+          <div>
+            <small style="display:block;color:var(--soft);margin-bottom:6px;font-weight:700">تقسيم الآية التلقائي للتدريب (اضغطي على أي مقطع لتظليله في الآية):</small>
+            <div class="steps-list" id="autoStepsList"></div>
+          </div>
+        </div>
+        <div class="note-box">
+          <label for="noteInput" style="display:block;font-size:13.5px;font-weight:700;color:var(--green);margin-bottom:4px">ملاحظتكِ أو مشهدكِ الذهني الخاص لهذه الآية</label>
+          <textarea id="noteInput" placeholder="اكتبي رابطاً ذهنياً أو كلمة مفتاحية تساعدكِ على تثبيت الآية…"></textarea>
+          <div class="note-foot">
+            <span id="noteStatus">تُحفظ ملاحظتكِ محلياً على جهازكِ.</span>
+            <button type="button" class="save-note-btn" id="saveNoteBtn">حفظ الملاحظة</button>
+          </div>
+        </div>
+      </section>
+    </div>
 
+    <!-- Tab 2: Recall & Gradual Masking -->
+    <div id="tabRecall" style="display:grid;gap:14px" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>اختبار التسميع المتدرّج</h2>
+          <span class="chip">اضغطي الكلمة لإظهارها</span>
+        </div>
+        <div class="mask-controls" role="group" aria-label="مستويات إخفاء الكلمات">
+          <button type="button" data-mask="full" class="active">إظهار كامل</button>
+          <button type="button" data-mask="half">إخفاء النصف الأخير</button>
+          <button type="button" data-mask="first">أوّل كلمة فقط</button>
+          <button type="button" data-mask="hide">إخفاء كامل</button>
+        </div>
+        <div class="session-cta-row">
+          <button type="button" id="openSessionBtn">ابدئي جلسة حفظ ذكي (٣–١٠ آيات)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- Tab 3: Mutashabihat & Next-Ayah Connection -->
+    <div id="tabSim" style="display:grid;gap:14px" hidden>
+      <section class="card">
+        <div class="card-head">
+          <h2>الربط بالآية التالية</h2>
+          <span class="chip">مفتاح الانتقال</span>
+        </div>
+        <p id="nextHintText" style="font-size:14.5px;color:var(--ink);line-height:1.75"></p>
+        <div id="nextRevealBox" class="next-reveal" hidden></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button type="button" id="revealNextBtn" style="flex:1">أظهري مطلع الآية التالية</button>
+          <button type="button" id="jumpNextBtn" style="flex:1;background:var(--wash);color:var(--green)">انتقلي إلى الآية التالية</button>
+        </div>
+      </section>
+
+      <section class="card" id="outsideCard" hidden>
+        <div class="card-head">
+          <h2>متشابهات مفصّلة خارج السورة</h2>
+          <span class="chip">مراجعة معتمدة</span>
+        </div>
+        <div class="sim-list" id="outsideList"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>متشابهات لفظية في القرآن الكريم</h2>
+          <span class="chip">مطابقة نصية دقيقة</span>
+        </div>
+        <div class="sim-list" id="simList"></div>
+      </section>
+    </div>
+
+    <!-- Rating card visible in Study & Recall -->
     <section class="card" id="ratingCard" hidden>
       <div class="card-head">
-        <h2 id="rateHeading">كيف كان تسميعكِ لهذه الآية؟</h2>
+        <h2 id="rateHeading">كيف كان حفظكِ وتسميعكِ لهذه الآية؟</h2>
         <span class="chip" id="nextReviewChip">مراجعة متباعدة</span>
       </div>
       <div class="rate-row">
@@ -656,13 +443,13 @@
 
   <footer>
     <div class="wrap">
-      <div><strong>المشهد الذهني</strong> · الأستاذة غنية بسة · المصحف الكامل (114 سورة / 6,236 آية)</div>
-      <small>النص العثماني (حفص) والتفسير الميسّر عبر AlQuran Cloud · التلاوة: محمود خليل الحصري (EveryAyah) · حفظكِ وملاحظاتكِ محفوظة على جهازكِ.</small>
+      <div><strong>المشهد الذهني الشامل</strong> · الأستاذة غنية بسة · جميع سور القرآن (١١٤ سورة / ٦٬٢٣٦ آية)</div>
+      <small>النص العثماني (حفص) والتفسير الميسّر عبر AlQuran Cloud · تلاوة الشيخ الحصري (EveryAyah) · المشاهد المفصّلة مدمجة للبقرة والقصص وهود، وتقسيم تلقائي ومطابقات نصية دقيقة لباقي السور.</small>
       <div class="footer-nav">
         <a href="./index.html">الرئيسية</a>
-        <a href="./baqara/">البقرة (مفصّلة)</a>
-        <a href="./qasas-audio.html">القصص (مفصّلة)</a>
-        <a href="./hud.html">هود (مفصّلة)</a>
+        <a href="./mushaf.html?s=2&a=1">البقرة</a>
+        <a href="./mushaf.html?s=28&a=1">القصص</a>
+        <a href="./mushaf.html?s=11&a=1">هود</a>
       </div>
     </div>
   </footer>
@@ -691,15 +478,36 @@
       const getJSON = (k, alt) => { try { const x = JSON.parse(get(k, '')); return (x && typeof x === 'object' && !Array.isArray(x)) ? x : alt; } catch { return alt; } };
       const $ = id => document.getElementById(id);
 
+      const WHATSAPP_NUMBER_DISPLAY = '00213554640213';
+      const WHATSAPP_URL = 'https://wa.me/213554640213?text=' + encodeURIComponent('السلام عليكم أستاذة غنية بسة، أرغب في التسجيل في حلقة تحفيظ القرآن الكريم.');
+
       let indexData = null;
       let curSurah = null;
       let curAyah = 1;
+      let curTab = 'study';
       let maskMode = 'full';
+      let focusRange = null; // [startIdx, endIdx] 1-based inclusive
+      let session = null; // { s, start, end }
       let prog = getJSON(STORAGE_PROG, {});
       let notes = getJSON(STORAGE_NOTES, {});
       let playsLeft = 0;
 
-      // Toast helper
+      // One-time gentle import of existing ratings from legacy Baqara/Qasas/Hud apps (never deletes legacy keys!)
+      [['qsl-baqara-v2', 2], ['qsl-hud-v2', 11], ['qsl-qasas-v2', 28]].forEach(([legacyKey, sn]) => {
+        const leg = getJSON(legacyKey, null);
+        if (!leg) return;
+        let changed = false;
+        Object.entries(leg).forEach(([idx, rec]) => {
+          const an = Number(idx) + 1;
+          const k = `${sn}:${an}`;
+          if (Number.isInteger(an) && an > 0 && rec && typeof rec === 'object' && !prog[k]) {
+            prog[k] = { b: rec.b || 0, q: rec.q ?? 1, due: rec.due || Date.now() + DAY };
+            changed = true;
+          }
+        });
+        if (changed) put(STORAGE_PROG, JSON.stringify(prog));
+      });
+
       let toastTimer;
       function toast(msg) {
         const el = $('toast');
@@ -721,7 +529,6 @@
         put('qsl-theme', next); put('baqara-theme', next); put('qasas-theme', next); put('hud-theme', next);
       };
 
-      // Modal helpers
       function openModal(title, html) {
         $('modalTitle').textContent = title;
         $('modalBody').innerHTML = html;
@@ -731,9 +538,10 @@
       $('modalClose').onclick = () => $('modal').close();
       $('modal').addEventListener('click', e => { if (e.target === $('modal')) $('modal').close(); });
 
-      // Progress helpers
       const keyOf = (s, a) => `${s}:${a}`;
-      function isDue(rec) { return rec && typeof rec.due === 'number' && rec.due <= Date.now(); }
+      const isDue = rec => rec && typeof rec.due === 'number' && rec.due <= Date.now();
+      const surahName = n => (indexData && indexData.surahs[n - 1] ? indexData.surahs[n - 1].name : `سورة ${ar(n)}`);
+
       function updateHeaderStats() {
         const allKeys = Object.keys(prog);
         const dueCount = Object.values(prog).filter(isDue).length;
@@ -747,40 +555,37 @@
         }
       }
 
-      // Render current ayah
-      function renderAyah() {
-        if (!curSurah) return;
-        const ayahObj = curSurah.ayahs[curAyah - 1];
-        if (!ayahObj) return;
-
-        $('surahTitle').textContent = curSurah.name;
-        $('surahSub').textContent = `${ar(curSurah.count)} آية · ${curSurah.type} · ج ${ar(ayahObj.j)} · ص ${ar(ayahObj.p)}`;
-        $('pickerLabel').textContent = `${curSurah.name} (${ar(curSurah.n)}/١١٤)`;
-        $('ayahSelect').value = String(curAyah);
-        $('prevBtn').disabled = curAyah <= 1;
-        $('nextBtn').disabled = curAyah >= curSurah.count;
-
-        // Detailed app banner for Surahs 2, 11, 28
-        if (curSurah.detailedApp) {
-          $('detailedBanner').hidden = false;
-          $('detailedLink').href = curSurah.detailedApp;
-        } else {
-          $('detailedBanner').hidden = true;
+      // Automatic segmenting along Quranic pause marks (for the 111 surahs without curated steps)
+      function autoChunks(text) {
+        const words = text.split(/\s+/).filter(Boolean);
+        if (words.length <= 6) return [[words.length, words.join(' ')]];
+        const pauseRe = /[\u06D6-\u06DC]/;
+        const chunks = [];
+        let start = 0;
+        for (let i = 0; i < words.length; i++) {
+          const isPause = pauseRe.test(words[i]) || (i + 1 - start >= 7);
+          if (isPause && i < words.length - 1 && (words.length - 1 - i) >= 2) {
+            chunks.push([i + 1, words.slice(start, i + 1).join(' ')]);
+            start = i + 1;
+          }
         }
+        chunks.push([words.length, words.slice(start).join(' ')]);
+        return chunks;
+      }
 
-        // Bismillah header: shown ONLY on ayah 1 of surahs other than 1 and 9
-        $('bismillahEl').hidden = !(curSurah.bismillah && curAyah === 1);
-        $('ayahMeta').textContent = `الآية ${ar(curAyah)} من ${ar(curSurah.count)} · الجزء ${ar(ayahObj.j)}`;
-
-        // Word masking
-        const words = ayahObj.t.split(/\s+/).filter(Boolean);
+      function renderAyahText(words) {
+        const effectiveMask = curTab === 'recall' ? maskMode : 'full';
         let html = '';
         words.forEach((w, idx) => {
-          const hide = maskMode === 'hide' || (maskMode === 'first' && idx > 0);
+          const i1 = idx + 1;
+          const hide = effectiveMask === 'hide'
+            || (effectiveMask === 'first' && idx > 0)
+            || (effectiveMask === 'half' && idx >= Math.ceil(words.length / 2));
+          const focused = focusRange && i1 >= focusRange[0] && i1 <= focusRange[1];
           if (hide) {
             html += `<span class="word-hidden" tabindex="0" role="button" aria-label="اضغطي لإظهار الكلمة">${w}</span> `;
           } else {
-            html += `${w} `;
+            html += focused ? `<span class="w-focus">${w}</span> ` : `${w} `;
           }
         });
         html += `<span class="ayah-num">﴿${ar(curAyah)}﴾</span>`;
@@ -790,8 +595,50 @@
           el.onclick = reveal;
           el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); reveal(); } };
         });
+      }
 
-        // Audio URL (Husary 128kbps on EveryAyah)
+      function paintTabs() {
+        document.querySelectorAll('nav.mode-tabs button').forEach(b => {
+          b.classList.toggle('active', b.dataset.tab === curTab);
+        });
+        $('tabStudy').hidden = curTab !== 'study';
+        $('tabRecall').hidden = curTab !== 'recall';
+        $('tabSim').hidden = curTab !== 'sim';
+        $('ratingCard').hidden = !curSurah || curTab === 'sim';
+      }
+
+      function renderAyah() {
+        if (!curSurah) return;
+        const ayahObj = curSurah.ayahs[curAyah - 1];
+        if (!ayahObj) return;
+        focusRange = null;
+
+        $('surahTitle').textContent = curSurah.name;
+        $('surahSub').textContent = `${ar(curSurah.count)} آية · ${curSurah.type} · ج ${ar(ayahObj.j)} · ص ${ar(ayahObj.p)}`;
+        $('pickerLabel').textContent = `${curSurah.name} (${ar(curSurah.n)}/١١٤)`;
+        $('ayahSelect').value = String(curAyah);
+        $('prevBtn').disabled = curAyah <= 1;
+        $('nextBtn').disabled = curAyah >= curSurah.count;
+
+        // Session bar
+        if (session && session.s === curSurah.n) {
+          const total = session.end - session.start + 1;
+          const pos = Math.max(1, Math.min(total, curAyah - session.start + 1));
+          $('sessionBar').hidden = false;
+          $('sessionText').innerHTML = `<strong>جلسة حفظ ذكي:</strong> ${curSurah.name} · آية ${ar(pos)} من ${ar(total)} (المدى ${ar(session.start)}–${ar(session.end)})`;
+        } else {
+          $('sessionBar').hidden = true;
+        }
+
+        const scene = ayahObj.scene || null;
+        $('curatedBadge').hidden = !scene;
+        $('bismillahEl').hidden = !(curSurah.bismillah && curAyah === 1);
+        $('ayahMeta').textContent = `الآية ${ar(curAyah)} من ${ar(curSurah.count)} · الجزء ${ar(ayahObj.j)}`;
+
+        const words = ayahObj.t.split(/\s+/).filter(Boolean);
+        renderAyahText(words);
+
+        // Husary audio
         const audioUrl = `https://everyayah.com/data/Husary_128kbps/${pad3(curSurah.n)}${pad3(curAyah)}.mp3`;
         const audio = $('audioEl');
         if (audio.dataset.src !== audioUrl) {
@@ -799,30 +646,123 @@
           audio.src = audioUrl;
           audio.dataset.src = audioUrl;
           audio.playbackRate = Number($('speedSel').value) || 1;
-          $('playBtn').innerHTML = '<svg class="i"><use href="#i-play"/></svg><span id="playLabel">استمعي بصوت الحصري</span>';
+          $('playBtn').innerHTML = '<svg class="i"><use href="#i-play"/></svg><span>استمعي بصوت الحصري</span>';
         }
         $('audioDirect').href = audioUrl;
         $('audioStatus').textContent = `الشيخ محمود خليل الحصري · سورة ${curSurah.n} آية ${curAyah}`;
 
-        // Meaning & personal note
-        $('meaningText').textContent = ayahObj.m;
+        // Study tab: Curated scenes (2, 11, 28) vs Auto-segmented + Muyassar (111 others)
+        if (scene) {
+          $('sceneTitle').textContent = scene.title || `مشهد الآية ${ar(curAyah)}`;
+          $('sceneChip').textContent = 'مشاهد ومفاتيح مفصّلة';
+          $('curatedBlock').hidden = false;
+          $('autoBlock').hidden = true;
+          let prev = 1;
+          $('stepsList').innerHTML = (scene.steps || []).map(([endW, txt], i) => {
+            const s1 = prev; prev = endW + 1;
+            return `<button type="button" class="step-btn" data-range="${s1}:${endW}"><span class="step-num">${ar(i + 1)}</span><span>${txt}</span></button>`;
+          }).join('');
+          $('signText').textContent = scene.sign || '—';
+          $('keyText').textContent = scene.key || '—';
+          if (curSurah.detailedApp) {
+            $('standaloneAppLink').hidden = false;
+            $('standaloneAppLink').href = curSurah.detailedApp;
+          } else {
+            $('standaloneAppLink').hidden = true;
+          }
+          $('stepsList').querySelectorAll('.step-btn').forEach(btn => {
+            btn.onclick = () => {
+              const [a, b] = btn.dataset.range.split(':').map(Number);
+              const isSame = focusRange && focusRange[0] === a && focusRange[1] === b;
+              focusRange = isSame ? null : [a, b];
+              $('stepsList').querySelectorAll('.step-btn').forEach(x => x.classList.toggle('active', x === btn && !isSame));
+              renderAyahText(words);
+            };
+          });
+        } else {
+          $('sceneTitle').textContent = 'معنى الآية وتقسيم الحفظ الذكي';
+          $('sceneChip').textContent = 'التفسير الميسّر · تقسيم تلقائي';
+          $('curatedBlock').hidden = true;
+          $('autoBlock').hidden = false;
+          $('meaningText').textContent = ayahObj.m;
+          const chunks = autoChunks(ayahObj.t);
+          let prev = 1;
+          $('autoStepsList').innerHTML = chunks.map(([endW, txt], i) => {
+            const s1 = prev; prev = endW + 1;
+            return `<button type="button" class="step-btn" data-range="${s1}:${endW}"><span class="step-num">${ar(i + 1)}</span><span style="font-family:var(--q);font-size:19px">${txt}</span></button>`;
+          }).join('');
+          $('autoStepsList').querySelectorAll('.step-btn').forEach(btn => {
+            btn.onclick = () => {
+              const [a, b] = btn.dataset.range.split(':').map(Number);
+              const isSame = focusRange && focusRange[0] === a && focusRange[1] === b;
+              focusRange = isSame ? null : [a, b];
+              $('autoStepsList').querySelectorAll('.step-btn').forEach(x => x.classList.toggle('active', x === btn && !isSame));
+              renderAyahText(words);
+            };
+          });
+        }
+
+        // Personal note
         const nk = keyOf(curSurah.n, curAyah);
         $('noteInput').value = notes[nk] || '';
-        $('noteStatus').textContent = notes[nk]
-          ? 'تم تحميل ملاحظتكِ المحفوظة محلياً.'
-          : 'تُحفظ ملاحظتكِ محلياً على جهازكِ. المشاهد المفصّلة المعتمدة متاحة حالياً في البقرة والقصص وهود.';
+        $('noteStatus').textContent = notes[nk] ? 'تم تحميل ملاحظتكِ المحفوظة محلياً.' : 'تُحفظ ملاحظتكِ محلياً على جهازكِ.';
+
+        // Mutashabihat tab: next-ayah connection + curated outside + exact lexical matches
+        const nextObj = curSurah.ayahs[curAyah] || null;
+        $('nextRevealBox').hidden = true;
+        if (nextObj) {
+          $('nextHintText').textContent = (scene && scene.next)
+            ? scene.next
+            : `استحضري أول كلمات الآية ${ar(curAyah + 1)} من ذاكرتكِ قبل إظهارها.`;
+          const nFirst = nextObj.t.split(/\s+/).slice(0, 6).join(' ');
+          $('nextRevealBox').textContent = nFirst + (nextObj.t.split(/\s+/).length > 6 ? ' …' : '');
+          $('revealNextBtn').hidden = false;
+          $('jumpNextBtn').hidden = false;
+        } else {
+          $('nextHintText').textContent = `هذه خاتمة ${curSurah.name}. يمكنكِ اختيار السورة التالية من القائمة.`;
+          $('revealNextBtn').hidden = true;
+          $('jumpNextBtn').hidden = true;
+        }
+
+        if (scene && scene.outside && scene.outside.length) {
+          $('outsideCard').hidden = false;
+          $('outsideList').innerHTML = scene.outside.map(o => `
+            <div class="sim-card">
+              <div class="sim-top"><b>${o.name} (${o.ref})</b></div>
+              <div class="sim-q">${o.text}</div>
+              <div class="sim-diff">${o.diff || ''}</div>
+            </div>
+          `).join('');
+        } else {
+          $('outsideCard').hidden = true;
+        }
+
+        const sims = ayahObj.sim || [];
+        $('simList').innerHTML = sims.length
+          ? sims.map(m => `
+              <div class="sim-card">
+                <div class="sim-top">
+                  <b>${surahName(m.s)} · آية ${ar(m.a)} (${m.k})</b>
+                  <button type="button" data-jump="${m.s}:${m.a}" style="min-height:34px;padding:2px 10px;font-size:12.5px">افتحي الآية</button>
+                </div>
+                <div class="sim-q">${m.t}</div>
+              </div>
+            `).join('')
+          : '<p style="color:var(--soft);font-size:14px">لا توجد مطابقة مطلع/خاتمة من ٣ كلمات أو أكثر لهذه الآية في فهرس المطابقة النصية.</p>';
+        $('simList').querySelectorAll('[data-jump]').forEach(btn => {
+          btn.onclick = () => {
+            const [s, a] = btn.dataset.jump.split(':').map(Number);
+            loadSurah(s, a);
+          };
+        });
 
         // Rating state
         const rec = prog[nk];
-        $('rateHeading').textContent = `كيف كان تسميعكِ للآية ${ar(curAyah)}؟`;
-        document.querySelectorAll('[data-rate]').forEach(b => {
-          b.classList.toggle('picked', rec && Number(b.dataset.rate) === rec.q);
-        });
+        $('rateHeading').textContent = `كيف كان حفظكِ للآية ${ar(curAyah)}؟`;
+        document.querySelectorAll('[data-rate]').forEach(b => b.classList.toggle('picked', rec && Number(b.dataset.rate) === rec.q));
         if (rec) {
           const days = Math.max(1, Math.ceil((rec.due - Date.now()) / DAY));
-          $('nextReviewChip').textContent = isDue(rec)
-            ? 'حان موعد المراجعة'
-            : (days === 1 ? 'المراجعة غدًا' : days === 2 ? 'بعد يومين' : `بعد ${ar(days)} أيام`);
+          $('nextReviewChip').textContent = isDue(rec) ? 'حان موعد المراجعة' : (days === 1 ? 'المراجعة غدًا' : days === 2 ? 'بعد يومين' : `بعد ${ar(days)} أيام`);
         } else {
           $('nextReviewChip').textContent = 'مراجعة متباعدة';
         }
@@ -835,59 +775,64 @@
           $('teacherCta').hidden = true;
         }
 
-        // Persist last visited
+        paintTabs();
         put(STORAGE_LAST, JSON.stringify({ s: curSurah.n, a: curAyah }));
         const url = new URL(location.href);
         url.searchParams.set('s', curSurah.n);
         url.searchParams.set('a', curAyah);
-        history.replaceState(null, '', url);
+        try { history.replaceState(null, '', url); } catch {}
         updateHeaderStats();
       }
 
-      // Load a surah JSON dynamically
       async function loadSurah(sn, ayah = 1) {
         const n = Math.min(114, Math.max(1, Number(sn) || 1));
         $('loadingMsg').hidden = false;
-        $('loadingMsg').textContent = 'جارٍ تحميل السورة…';
         $('verseCard').hidden = true;
-        $('meaningCard').hidden = true;
+        $('tabStudy').hidden = true;
+        $('tabRecall').hidden = true;
+        $('tabSim').hidden = true;
         $('ratingCard').hidden = true;
-        $('detailedBanner').hidden = true;
-
         try {
           const resp = await fetch(`./data/surahs/${pad3(n)}.json`);
           if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
           curSurah = await resp.json();
           curAyah = Math.min(curSurah.count, Math.max(1, Number(ayah) || 1));
-
-          const sel = $('ayahSelect');
-          sel.innerHTML = Array.from({ length: curSurah.count }, (_, i) => `<option value="${i + 1}">آية ${ar(i + 1)}</option>`).join('');
-
+          $('ayahSelect').innerHTML = Array.from({ length: curSurah.count }, (_, i) => `<option value="${i + 1}">آية ${ar(i + 1)}</option>`).join('');
           $('loadingMsg').hidden = true;
           $('verseCard').hidden = false;
-          $('meaningCard').hidden = false;
-          $('ratingCard').hidden = false;
           renderAyah();
-          document.title = `${curSurah.name} • المشهد الذهني`;
-        } catch (err) {
+          document.title = `${curSurah.name} • المشهد الذهني الشامل`;
+        } catch {
           $('loadingMsg').textContent = 'تعذّر تحميل بيانات السورة. تأكّدي من الاتصال وحاولي مجدداً.';
         }
       }
+
+      // Tab switching
+      document.querySelectorAll('nav.mode-tabs button').forEach(btn => {
+        btn.onclick = () => {
+          curTab = btn.dataset.tab;
+          paintTabs();
+          if (curSurah) renderAyahText(curSurah.ayahs[curAyah - 1].t.split(/\s+/).filter(Boolean));
+        };
+      });
 
       // Controls
       $('prevBtn').onclick = () => { if (curSurah && curAyah > 1) { curAyah--; renderAyah(); } };
       $('nextBtn').onclick = () => { if (curSurah && curAyah < curSurah.count) { curAyah++; renderAyah(); } };
       $('ayahSelect').onchange = e => { curAyah = Number(e.target.value); renderAyah(); };
+      $('revealNextBtn').onclick = () => { $('nextRevealBox').hidden = false; };
+      $('jumpNextBtn').onclick = () => { if (curSurah && curAyah < curSurah.count) { curAyah++; renderAyah(); } };
+      $('endSessionBtn').onclick = () => { session = null; renderAyah(); toast('تم إنهاء الجلسة'); };
 
       document.querySelectorAll('[data-mask]').forEach(btn => {
         btn.onclick = () => {
           maskMode = btn.dataset.mask;
           document.querySelectorAll('[data-mask]').forEach(b => b.classList.toggle('active', b === btn));
-          renderAyah();
+          if (curSurah) renderAyahText(curSurah.ayahs[curAyah - 1].t.split(/\s+/).filter(Boolean));
         };
       });
 
-      // Audio controls
+      // Husary audio with full repeat & auto-next support
       const audio = $('audioEl');
       const syncPlaysForAyah = () => {
         const rep = Number($('repeatSel').value);
@@ -899,17 +844,14 @@
       $('repeatSel').onchange = () => {
         playsLeft = Number($('repeatSel').value);
         audio.dataset.playedFor = audio.dataset.src;
-        const label = playsLeft === 0 ? 'مستمر' : `${ar(playsLeft)}×`;
-        $('audioStatus').textContent = `تم ضبط التكرار: ${label}`;
+        $('audioStatus').textContent = `تم ضبط التكرار: ${playsLeft === 0 ? 'مستمر' : ar(playsLeft) + '×'}`;
       };
       $('playBtn').onclick = () => {
         if (audio.paused) {
           syncPlaysForAyah();
           audio.playbackRate = Number($('speedSel').value) || 1;
           audio.play().catch(() => { $('audioStatus').textContent = 'تعذّر التشغيل المباشر؛ اضغطي زر التشغيل في المشغّل أو رابط الملف الصوتي.'; });
-        } else {
-          audio.pause();
-        }
+        } else audio.pause();
       };
       audio.onplay = () => {
         syncPlaysForAyah();
@@ -926,30 +868,17 @@
       };
       audio.onended = () => {
         const rep = Number($('repeatSel').value);
-        if (rep === 0) {
-          audio.currentTime = 0;
-          audio.play().catch(() => { $('audioStatus').textContent = 'اضغطي زر التشغيل لإعادة الاستماع.'; });
-          return;
-        }
-        if (playsLeft > 1) {
-          playsLeft--;
-          audio.currentTime = 0;
-          audio.play().catch(() => { $('audioStatus').textContent = 'اضغطي زر التشغيل لإكمال التكرار.'; });
-          return;
-        }
+        if (rep === 0) { audio.currentTime = 0; audio.play().catch(() => {}); return; }
+        if (playsLeft > 1) { playsLeft--; audio.currentTime = 0; audio.play().catch(() => {}); return; }
         if ($('autoNextChk').checked && curSurah && curAyah < curSurah.count) {
-          curAyah++;
-          renderAyah();
-          playsLeft = rep;
-          audio.dataset.playedFor = audio.dataset.src;
+          curAyah++; renderAyah();
+          playsLeft = rep; audio.dataset.playedFor = audio.dataset.src;
           audio.play().catch(() => { $('audioStatus').textContent = `انتقلتِ إلى الآية ${ar(curAyah)}؛ اضغطي زر التشغيل للاستماع.`; });
-        } else {
-          playsLeft = rep;
-        }
+        } else playsLeft = rep;
       };
       $('speedSel').onchange = () => { audio.playbackRate = Number($('speedSel').value) || 1; };
 
-      // Save personal note/scene
+      // Save note
       $('saveNoteBtn').onclick = () => {
         if (!curSurah) return;
         const nk = keyOf(curSurah.n, curAyah);
@@ -957,10 +886,10 @@
         if (val) notes[nk] = val; else delete notes[nk];
         const ok = put(STORAGE_NOTES, JSON.stringify(notes));
         $('noteStatus').textContent = ok ? 'حُفظت ملاحظتكِ على هذا الجهاز.' : 'تعذّر الحفظ المحلي.';
-        toast(ok ? 'تم حفظ المشهد/الملاحظة الشخصية' : 'تعذّر الحفظ');
+        toast(ok ? 'تم حفظ الملاحظة' : 'تعذّر الحفظ');
       };
 
-      // Self-rating & spaced repetition
+      // Self-rating
       document.querySelectorAll('[data-rate]').forEach(btn => {
         btn.onclick = () => {
           if (!curSurah) return;
@@ -974,18 +903,49 @@
         };
       });
 
-      // Surah Picker dialog
+      // Smart Session Launcher
+      $('openSessionBtn').onclick = () => {
+        if (!curSurah) return;
+        openModal('ابدئي جلسة حفظ ذكي', `
+          <p style="font-size:14px;color:var(--soft)">حدّدي بداية المقطع وعدد الآيات في <b>${curSurah.name}</b>:</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label style="font-size:13.5px;font-weight:700">ابدئي من الآية
+              <input type="number" id="sesStart" min="1" max="${curSurah.count}" value="${curAyah}" style="width:100%;padding:8px 10px;margin-top:4px">
+            </label>
+            <label style="font-size:13.5px;font-weight:700">عدد الآيات
+              <select id="sesCount" style="width:100%;padding:8px 10px;margin-top:4px">
+                <option value="3">٣ آيات</option>
+                <option value="5" selected>٥ آيات</option>
+                <option value="10">١٠ آيات</option>
+              </select>
+            </label>
+          </div>
+          <button type="button" id="startSesBtn" style="background:var(--green);color:#fffdf4;border:0;min-height:46px">بدء الجلسة الآن</button>
+        `);
+        $('startSesBtn').onclick = () => {
+          const st = Math.max(1, Math.min(curSurah.count, Number($('sesStart').value) || 1));
+          const cnt = Number($('sesCount').value) || 5;
+          session = { s: curSurah.n, start: st, end: Math.min(curSurah.count, st + cnt - 1) };
+          curAyah = st;
+          curTab = 'study';
+          $('modal').close();
+          renderAyah();
+          toast('بدأت جلسة الحفظ الذكي');
+        };
+      };
+
+      // All-114 Surah Picker
       $('openSurahsBtn').onclick = () => {
         if (!indexData) return;
         let filter = 'all';
-        openModal('اختاري سورة من المصحف (114 سورة)', `
-          <input type="search" id="surahSearch" class="search-input" placeholder="ابحثي باسم السورة أو رقمها (مثلاً: يس، 36، الكهف)…">
+        openModal('اختاري سورة من القرآن الكريم (١١٤ سورة)', `
+          <input type="search" id="surahSearch" class="search-input" placeholder="ابحثي باسم السورة أو رقمها (مثلاً: البقرة، القصص، يس، 36)…">
           <div class="filter-row">
-            <button type="button" data-sf="all" class="active">الكل (114)</button>
-            <button type="button" data-sf="detailed">مفصّلة بالمشهد (3)</button>
+            <button type="button" data-sf="all" class="active">الكل (١١٤)</button>
+            <button type="button" data-sf="curated">مشاهد مفصّلة (٣)</button>
+            <button type="button" data-sf="amma">جزء عمّ (٣٧)</button>
             <button type="button" data-sf="مكية">مكية</button>
             <button type="button" data-sf="مدنية">مدنية</button>
-            <button type="button" data-sf="amma">جزء عمّ</button>
           </div>
           <div class="surah-list" id="surahList"></div>
         `);
@@ -993,25 +953,22 @@
         const draw = () => {
           const q = stripDiac($('surahSearch').value.trim().toLowerCase());
           const rows = indexData.surahs.filter(s => {
-            if (filter === 'detailed' && !s.detailedApp) return false;
+            if (filter === 'curated' && !s.hasScenes) return false;
+            if (filter === 'amma' && s.n < 78) return false;
             if (filter === 'مكية' && s.type !== 'مكية') return false;
             if (filter === 'مدنية' && s.type !== 'مدنية') return false;
-            if (filter === 'amma' && s.n < 78) return false;
             if (!q) return true;
             return String(s.n) === q || stripDiac(s.name).includes(q) || s.en.toLowerCase().includes(q);
           });
           listEl.innerHTML = rows.map(s => `
-            <button type="button" class="surah-item ${curSurah && curSurah.n === s.n ? 'current' : ''}" data-pick="${s.n}">
+            <button type="button" class="surah-item ${s.hasScenes ? 'curated' : ''} ${curSurah && curSurah.n === s.n ? 'current' : ''}" data-pick="${s.n}">
               <span class="s-badge">${ar(s.n)}</span>
-              <span class="s-info">
-                <strong>${s.name}</strong>
-                <small>${ar(s.count)} آية · ${s.type}</small>
-              </span>
-              ${s.detailedApp ? '<span class="s-star">مشاهد مفصّلة</span>' : ''}
+              <span class="s-info"><strong>${s.name}</strong><small>${ar(s.count)} آية · ${s.type}</small></span>
+              ${s.hasScenes ? '<span class="s-star">مشاهد مفصّلة</span>' : ''}
             </button>
           `).join('') || '<p style="color:var(--soft);text-align:center">لا توجد سورة مطابقة للبحث.</p>';
           listEl.querySelectorAll('[data-pick]').forEach(btn => {
-            btn.onclick = () => { $('modal').close(); loadSurah(Number(btn.dataset.pick), 1); };
+            btn.onclick = () => { $('modal').close(); session = null; loadSurah(Number(btn.dataset.pick), 1); };
           });
         };
         $('surahSearch').oninput = draw;
@@ -1032,11 +989,11 @@
         const dueEntries = entries.filter(([, r]) => isDue(r));
         const dueHtml = dueEntries.slice(0, 30).map(([k]) => {
           const [s, a] = k.split(':').map(Number);
-          return `<button type="button" data-go="${s}:${a}">${ar(s)}:${ar(a)}</button>`;
+          return `<button type="button" data-go="${s}:${a}">${surahName(s)} · ${ar(a)}</button>`;
         }).join('');
-        openModal('تقدّمي في المصحف الكامل', `
+        openModal('تقدّمي في جميع سور القرآن (١١٤ سورة)', `
           <div class="stats-grid">
-            <div class="stat-box"><strong>${ar(entries.length)}</strong><span>من ٦٢٣٦ آية</span></div>
+            <div class="stat-box"><strong>${ar(entries.length)}</strong><span>من ٦٬٢٣٦ آية</span></div>
             <div class="stat-box"><strong>${ar(mastered)}</strong><span>إتقان متقدّم</span></div>
             <div class="stat-box"><strong>${ar(dueEntries.length)}</strong><span>مستحقّة اليوم</span></div>
           </div>
@@ -1050,38 +1007,29 @@
         $('modalBody').querySelectorAll('[data-go]').forEach(btn => {
           btn.onclick = () => {
             const [s, a] = btn.dataset.go.split(':').map(Number);
-            $('modal').close();
-            loadSurah(s, a);
+            $('modal').close(); loadSurah(s, a);
           };
         });
         $('exportBtn').onclick = () => {
           const blob = new Blob([JSON.stringify({ app: 'qsl-mushaf', prog, notes }, null, 2)], { type: 'application/json' });
           const a = document.createElement('a');
-          a.href = URL.createObjectURL(blob);
-          a.download = 'mashhad-mushaf-backup.json';
-          a.click();
-          URL.revokeObjectURL(a.href);
+          a.href = URL.createObjectURL(blob); a.download = 'mashhad-mushaf-backup.json'; a.click(); URL.revokeObjectURL(a.href);
         };
         $('importBtn').onclick = () => $('importInput').click();
       };
 
       $('importInput').onchange = async e => {
-        const f = e.target.files[0];
-        if (!f) return;
+        const f = e.target.files[0]; if (!f) return;
         try {
           const obj = JSON.parse(await f.text());
           if (obj.prog && typeof obj.prog === 'object') { prog = obj.prog; put(STORAGE_PROG, JSON.stringify(prog)); }
           if (obj.notes && typeof obj.notes === 'object') { notes = obj.notes; put(STORAGE_NOTES, JSON.stringify(notes)); }
-          renderAyah();
-          toast('تمت استعادة النسخة بنجاح');
-          $('modal').close();
+          renderAyah(); toast('تمت استعادة النسخة بنجاح'); $('modal').close();
         } catch { toast('الملف غير صالح للاستعادة'); }
         e.target.value = '';
       };
 
-      // Teacher / circle modal
-      const WHATSAPP_NUMBER_DISPLAY = '00213554640213';
-      const WHATSAPP_URL = 'https://wa.me/213554640213?text=' + encodeURIComponent('السلام عليكم أستاذة غنية بسة، أرغب في التسجيل في حلقة تحفيظ القرآن الكريم.');
+      // Teacher / Circle modal
       $('openCircleBtn').onclick = () => {
         openModal('سجّلي في حلقة الحفظ', `
           <div style="background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
@@ -1096,7 +1044,6 @@
             <li><b>للتسجيل في الحلقة:</b> اتصلوا بالواتساب على الرقم: <b dir="ltr" style="unicode-bidi:isolate">${WHATSAPP_NUMBER_DISPLAY}</b></li>
           </ul>
           <a href="${WHATSAPP_URL}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;background:var(--green);color:#fffdf4;text-decoration:none;font-weight:700">تواصلي عبر واتساب للتسجيل</a>
-          <a href="./qasas-audio.html" style="display:inline-flex;align-items:center;justify-content:center;min-height:42px;border-radius:12px;background:var(--wash);color:var(--green);border:1px solid var(--line);text-decoration:none;font-weight:700">افتحي صفحة سورة القصص الكاملة</a>
         `);
       };
 
@@ -1109,7 +1056,6 @@
         else if (e.key === 'ArrowRight' && curSurah && curAyah > 1) { e.preventDefault(); curAyah--; renderAyah(); }
       });
 
-      // Boot
       async function boot() {
         try {
           const resp = await fetch('./data/surahs.json');
