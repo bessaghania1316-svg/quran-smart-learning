@@ -491,6 +491,39 @@
     .open-btn:hover { background: var(--green-hover); }
     .open-btn:active { transform: translateY(1px); }
 
+    
+    .full-mushaf-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      background: linear-gradient(120deg, #104136, #1b604d);
+      color: #fffdf4;
+      border: 1px solid rgba(245, 213, 147, 0.35);
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin: -18px 0 32px;
+      box-shadow: var(--shade);
+    }
+    .full-mushaf-copy h2 { font: 700 22px/1.4 var(--display); color: #fae0a5; margin-bottom: 4px; }
+    .full-mushaf-copy p { font-size: 14.5px; color: #e2eee6; max-width: 58ch; line-height: 1.75; }
+    .full-mushaf-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 8px 22px;
+      border-radius: 13px;
+      background: #f3d288;
+      color: #133b31;
+      font-weight: 800;
+      font-size: 15px;
+      white-space: nowrap;
+      flex: none;
+    }
+    .full-mushaf-cta:hover { background: #fae0a5; }
+
     /* Method section */
     .method-section {
       background: var(--paper);
@@ -802,6 +835,17 @@
       </div>
     </section>
 
+    <section class="full-mushaf-banner" aria-label="المصحف الكامل 114 سورة">
+      <div class="full-mushaf-copy">
+        <h2>المصحف الكامل · ١١٤ سورة (٦٬٢٣٦ آية)</h2>
+        <p id="mushafBannerNote">تصفّحي أي سورة بالرسم العثماني (حفص) مع التفسير الميسّر، تلاوة الشيخ الحصري، إخفاء الكلمات للتسميع، وملاحظاتكِ الخاصة لكل آية.</p>
+      </div>
+      <a class="full-mushaf-cta" href="./mushaf.html" id="mushafBannerLink">
+        <span>افتحي المصحف الكامل</span>
+        <svg class="icon"><use href="#i-arrow-left"/></svg>
+      </a>
+    </section>
+
     <section id="method" class="method-section" aria-labelledby="method-title">
       <div class="section-head" style="margin-bottom:4px">
         <h2 id="method-title">كيف تعمل طريقة المشهد الذهني؟</h2>
@@ -845,6 +889,7 @@
         <a href="./baqara/">البقرة</a>
         <a href="./qasas-audio.html">القصص</a>
         <a href="./hud.html">هود</a>
+        <a href="./mushaf.html">المصحف (١١٤)</a>
         <a href="./ikhlas.html" title="النموذج الأولي السابق">نموذج الإخلاص</a>
       </div>
     </div>
@@ -941,6 +986,21 @@
       } else if (grandDone > 0) {
         document.getElementById('summaryNote').textContent = `أحسنتِ! راجعتِ حتى الآن ${arabic(grandDone)} من أصل ٤٩٧ آية. استمري بوتيرتكِ الجميلة.`;
       }
+
+      // Optional live count from full 114-surah app
+      try {
+        const mProg = JSON.parse(get('qsl-mushaf-v1', '{}')) || {};
+        const mDone = Object.keys(mProg).length;
+        const mLast = JSON.parse(get('qsl-mushaf-last', 'null'));
+        if (mDone > 0) {
+          document.getElementById('mushafBannerNote').textContent =
+            `قيّمتِ حتى الآن ${arabic(mDone)} آية في المصحف الكامل (من أصل ٦٬٢٣٦ آية). تابعي من حيث توقّفتِ أو اختاري سورة جديدة.`;
+        }
+        if (mLast && mLast.s && mLast.a && (mDone > 0 || mLast.s > 1 || mLast.a > 1)) {
+          document.getElementById('mushafBannerLink').querySelector('span').textContent =
+            `تابعي سورة ${arabic(mLast.s)} · آية ${arabic(mLast.a)}`;
+        }
+      } catch {}
 
       // PWA install + Service Worker
       const installBtn = document.getElementById('installBtn');
