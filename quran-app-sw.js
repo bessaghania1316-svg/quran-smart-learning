@@ -1,5 +1,5 @@
 'use strict';
-const CACHE = 'quran-pwa-v6';
+const CACHE = 'quran-pwa-v7';
 const FILES = [
   './',
   'index.html',

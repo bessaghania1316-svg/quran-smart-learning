@@ -448,8 +448,8 @@
       <div class="footer-nav">
         <a href="./index.html">الرئيسية</a>
         <a href="./mushaf.html?s=2&a=1">البقرة</a>
-        <a href="./mushaf.html?s=28&a=1">القصص</a>
         <a href="./mushaf.html?s=11&a=1">هود</a>
+        <a href="./mushaf.html?s=28&a=1">القصص</a>
       </div>
     </div>
   </footer>
@@ -941,7 +941,8 @@
         openModal('اختاري سورة من القرآن الكريم (١١٤ سورة)', `
           <input type="search" id="surahSearch" class="search-input" placeholder="ابحثي باسم السورة أو رقمها (مثلاً: البقرة، القصص، يس، 36)…">
           <div class="filter-row">
-            <button type="button" data-sf="all" class="active">الكل (١١٤)</button>
+            <button type="button" data-sf="all" class="active">البقرة ← الناس (١١٣)</button>
+            <button type="button" data-sf="fatiha">الفاتحة (١)</button>
             <button type="button" data-sf="curated">مشاهد مفصّلة (٣)</button>
             <button type="button" data-sf="amma">جزء عمّ (٣٧)</button>
             <button type="button" data-sf="مكية">مكية</button>
@@ -952,14 +953,18 @@
         const listEl = $('surahList');
         const draw = () => {
           const q = stripDiac($('surahSearch').value.trim().toLowerCase());
-          const rows = indexData.surahs.filter(s => {
-            if (filter === 'curated' && !s.hasScenes) return false;
-            if (filter === 'amma' && s.n < 78) return false;
-            if (filter === 'مكية' && s.type !== 'مكية') return false;
-            if (filter === 'مدنية' && s.type !== 'مدنية') return false;
-            if (!q) return true;
-            return String(s.n) === q || stripDiac(s.name).includes(q) || s.en.toLowerCase().includes(q);
-          });
+          const rows = indexData.surahs
+            .filter(s => {
+              if (filter === 'fatiha') return s.n === 1;
+              if (!q && s.n === 1) return false;
+              if (filter === 'curated' && !s.hasScenes) return false;
+              if (filter === 'amma' && s.n < 78) return false;
+              if (filter === 'مكية' && s.type !== 'مكية') return false;
+              if (filter === 'مدنية' && s.type !== 'مدنية') return false;
+              if (!q) return true;
+              return String(s.n) === q || stripDiac(s.name).includes(q) || s.en.toLowerCase().includes(q);
+            })
+            .sort((a, b) => a.n - b.n);
           listEl.innerHTML = rows.map(s => `
             <button type="button" class="surah-item ${s.hasScenes ? 'curated' : ''} ${curSurah && curSurah.n === s.n ? 'current' : ''}" data-pick="${s.n}">
               <span class="s-badge">${ar(s.n)}</span>
@@ -1065,7 +1070,7 @@
           return;
         }
         const params = new URLSearchParams(location.search);
-        const saved = getJSON(STORAGE_LAST, { s: 1, a: 1 });
+        const saved = getJSON(STORAGE_LAST, { s: 2, a: 1 });
         const startS = Number(params.get('s')) || saved.s || 1;
         const startA = Number(params.get('a')) || (params.get('s') ? 1 : saved.a) || 1;
         await loadSurah(startS, startA);
