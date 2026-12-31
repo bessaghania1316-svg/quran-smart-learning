@@ -899,15 +899,14 @@
 
     <section id="all-surahs" class="all-surahs-section" aria-labelledby="all-surahs-title">
       <div class="section-head" style="margin-bottom:4px">
-        <h2 id="all-surahs-title">السور بالترتيب: من سورة البقرة إلى سورة الناس</h2>
+        <h2 id="all-surahs-title">السور بالترتيب: من سورة الفاتحة إلى سورة الناس (١١٤ سورة)</h2>
         <p id="allSurahsCount">السور الثلاث المفصّلة مميّزة بالذهبي · باقي الـ ١١١ سورة تفتح مباشرةً في المصحف الذكي</p>
       </div>
       <div class="all-controls">
         <input type="search" id="homeSurahSearch" class="surah-search-box" placeholder="ابحثي باسم السورة أو رقمها (مثلاً: الكهف، يس، الملك، 36)…">
         <div class="surah-chips" id="homeSurahFilters">
-          <button type="button" data-hf="all" class="active">البقرة ← الناس (١١٣)</button>
-          <button type="button" data-hf="rest">باقي السور (١١٠)</button>
-          <button type="button" data-hf="fatiha">سورة الفاتحة (١)</button>
+          <button type="button" data-hf="all" class="active">الكل بالترتيب (١١٤)</button>
+          <button type="button" data-hf="rest">باقي السور (١١١)</button>
           <button type="button" data-hf="amma">جزء عمّ (٣٧)</button>
           <button type="button" data-hf="مكية">مكية</button>
           <button type="button" data-hf="مدنية">مدنية</button>
@@ -1075,8 +1074,6 @@
             const q = norm(search.value.trim().toLowerCase());
             const rows = surahs
               .filter(s => {
-                if (activeFilter === 'fatiha') return s.n === 1;
-                if (!q && s.n === 1) return false;
                 if (activeFilter === 'rest' && s.detailedApp) return false;
                 if (activeFilter === 'amma' && s.n < 78) return false;
                 if (activeFilter === 'مكية' && s.type !== 'مكية') return false;
