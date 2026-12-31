@@ -622,6 +622,29 @@
       const isDue = rec => rec && typeof rec.due === 'number' && rec.due <= Date.now();
       const surahName = n => (indexData && indexData.surahs[n - 1] ? indexData.surahs[n - 1].name : `سورة ${ar(n)}`);
 
+      const DATA_VER = '20261231v8';
+      const escHtml = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      function expandQuotes(text, ayahObj, surah) {
+        if (!text) return '';
+        const safe = escHtml(text);
+        return safe.replace(/@(\d+)(?:\.(\d+))?(?:-(\d+))?/g, (_, p1, p2, p3) => {
+          let target = ayahObj, aIdx, bIdx;
+          if (p2 !== undefined) {
+            const vNum = Number(p1);
+            target = (surah && surah.ayahs && surah.ayahs[vNum - 1]) ? surah.ayahs[vNum - 1] : null;
+            aIdx = Number(p2);
+            bIdx = p3 !== undefined ? Number(p3) : aIdx;
+          } else {
+            aIdx = Number(p1);
+            bIdx = p3 !== undefined ? Number(p3) : aIdx;
+          }
+          if (!target) return _;
+          const ws = target.t.split(/\s+/).filter(Boolean);
+          const slice = ws.slice(Math.max(0, aIdx - 1), Math.min(ws.length, bIdx)).join(' ');
+          return slice ? `<span style="font-family:var(--q);color:var(--gold);font-size:1.1em">«${slice}»</span>` : _;
+        });
+      }
+
       function autoChunks(text) {
         const words = text.split(/\s+/).filter(Boolean);
         if (words.length <= 6) return [[words.length, words.join(' ')]];
@@ -751,10 +774,10 @@
           let prev = 1;
           $('stepsList').innerHTML = scene.steps.map(([endW, txt], i) => {
             const s1 = prev; prev = endW + 1;
-            return `<button type="button" class="tl-item" data-range="${s1}:${endW}"><span class="tl-num">${ar(i + 1)}</span><span>${txt}</span></button>`;
+            return `<button type="button" class="tl-item" data-range="${s1}:${endW}"><span class="tl-num">${ar(i + 1)}</span><span>${expandQuotes(txt, ayahObj, curSurah)}</span></button>`;
           }).join('');
-          $('signText').textContent = scene.sign || 'استحضري معنى الآية مع حركة يد بسيطة تذكّركِ بترتيب ألفاظها.';
-          $('keyText').textContent = scene.key || ayahObj.m;
+          $('signText').innerHTML = scene.sign ? expandQuotes(scene.sign, ayahObj, curSurah) : 'استحضري معنى الآية مع حركة يد بسيطة تذكّركِ بترتيب ألفاظها.';
+          $('keyText').innerHTML = expandQuotes(scene.key || ayahObj.m, ayahObj, curSurah);
           if (curSurah.detailedApp) {
             $('standaloneWrap').hidden = false;
             $('standaloneLink').href = curSurah.detailedApp;
@@ -791,7 +814,7 @@
         const nextObj = curSurah.ayahs[curAyah] || null;
         $('nextRevealBox').hidden = true;
         if (nextObj) {
-          $('nextHintText').textContent = (scene && scene.next) ? scene.next : `استحضري أوّل كلمات الآية ${ar(curAyah + 1)} من ذاكرتكِ قبل إظهارها.`;
+          $('nextHintText').innerHTML = (scene && scene.next) ? expandQuotes(scene.next, ayahObj, curSurah) : `استحضري أوّل كلمات الآية ${ar(curAyah + 1)} من ذاكرتكِ قبل إظهارها.`;
           const nf = nextObj.t.split(/\s+/).slice(0, 6).join(' ');
           $('nextRevealBox').textContent = nf + (nextObj.t.split(/\s+/).length > 6 ? ' …' : '');
           $('revealNextBtn').hidden = false; $('jumpNextBtn').hidden = false;
@@ -848,7 +871,7 @@
         $('nextAndCompareWrap').hidden = true; $('ratingCard').hidden = true;
         $('topPager').hidden = true; $('botPager').hidden = true; $('recallPanel').hidden = true;
         try {
-          const resp = await fetch(`./data/surahs/${pad3(n)}.json`);
+          const resp = await fetch(`./data/surahs/${pad3(n)}.json?v=${DATA_VER}`);
           if (!resp.ok) throw new Error('HTTP ' + resp.status);
           curSurah = await resp.json();
           curAyah = Math.min(curSurah.count, Math.max(1, Number(ayah) || 1));
@@ -1181,7 +1204,7 @@
       });
 
       async function boot() {
-        try { indexData = await (await fetch('./data/surahs.json')).json(); }
+        try { indexData = await (await fetch(`./data/surahs.json?v=${DATA_VER}`)).json(); }
         catch { $('loadingMsg').textContent = 'تعذّر تحميل فهرس السور.'; return; }
         const params = new URLSearchParams(location.search);
         const saved = getJSON(STORAGE_LAST, { s: 1, a: 1 });
