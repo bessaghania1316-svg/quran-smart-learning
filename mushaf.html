@@ -649,7 +649,7 @@
       </div>
       <div id="teacherCta" class="teacher-cta" hidden>
         <p id="teacherCtaMsg"></p>
-        <button type="button" id="openCircleBtn">أرسلي تسميعك إلى المعلّمة للتصحيح</button>
+        <button type="button" id="openCircleBtn">تعرّفي على حلقة الحفظ</button>
       </div>
     </section>
   </main>
@@ -829,8 +829,8 @@
         if (rec && (rec.q === 0 || rec.q === 2)) {
           $('teacherCta').hidden = false;
           $('teacherCtaMsg').innerHTML = rec.q === 0
-            ? 'لا بأس بالتعثّر؛ التصحيح المباشر يختصر عليكِ الكثير. <strong>أرسلي تسميعك إلى المعلّمة للتصحيح</strong>.'
-            : 'أحسنتِ في التسميع! لتثبيت الحفظ وأحكام التجويد: <strong>أرسلي تسميعك إلى المعلّمة للتصحيح</strong>.';
+            ? 'لا بأس بالتعثّر؛ المتابعة مع معلّمة متقنة تساعدكِ على تثبيت الآية أسرع. <strong>تعرّفي على تفاصيل حلقة الحفظ</strong> مع الأستاذة غنية بسة.'
+            : 'أحسنتِ في التسميع! إن أردتِ المواصلة بانتظام وتصحيح أحكام التجويد مباشرةً، <strong>تعرّفي على حلقة الحفظ</strong>.';
         } else {
           $('teacherCta').hidden = true;
         }
@@ -889,29 +889,62 @@
 
       // Audio controls
       const audio = $('audioEl');
+      const syncPlaysForAyah = () => {
+        const rep = Number($('repeatSel').value);
+        if (audio.dataset.playedFor !== audio.dataset.src || (rep > 0 && playsLeft <= 0)) {
+          playsLeft = rep;
+          audio.dataset.playedFor = audio.dataset.src;
+        }
+      };
+      $('repeatSel').onchange = () => {
+        playsLeft = Number($('repeatSel').value);
+        audio.dataset.playedFor = audio.dataset.src;
+        const label = playsLeft === 0 ? 'مستمر' : `${ar(playsLeft)}×`;
+        $('audioStatus').textContent = `تم ضبط التكرار: ${label}`;
+      };
       $('playBtn').onclick = () => {
         if (audio.paused) {
-          playsLeft = Number($('repeatSel').value);
+          syncPlaysForAyah();
           audio.playbackRate = Number($('speedSel').value) || 1;
-          audio.play().catch(() => { $('audioStatus').textContent = 'تعذّر التشغيل المباشر؛ يمكنكِ استخدام رابط الملف الصوتي.'; });
+          audio.play().catch(() => { $('audioStatus').textContent = 'تعذّر التشغيل المباشر؛ اضغطي زر التشغيل في المشغّل أو رابط الملف الصوتي.'; });
         } else {
           audio.pause();
         }
       };
-      audio.onplay = () => { $('playBtn').innerHTML = '<svg class="i"><use href="#i-pause"/></svg><span>إيقاف مؤقت</span>'; };
+      audio.onplay = () => {
+        syncPlaysForAyah();
+        $('playBtn').innerHTML = '<svg class="i"><use href="#i-pause"/></svg><span>إيقاف مؤقت</span>';
+        const rep = Number($('repeatSel').value);
+        const done = rep > 0 ? (rep - playsLeft + 1) : 0;
+        const repNote = rep === 0 ? ' · تكرار مستمر' : (rep > 1 ? ` · تكرار ${ar(done)} من ${ar(rep)}` : '');
+        $('audioStatus').textContent = `الشيخ محمود خليل الحصري · سورة ${curSurah.n} آية ${curAyah}${repNote}`;
+      };
       audio.onpause = () => { $('playBtn').innerHTML = '<svg class="i"><use href="#i-play"/></svg><span>استمعي بصوت الحصري</span>'; };
+      audio.onerror = () => {
+        $('playBtn').innerHTML = '<svg class="i"><use href="#i-play"/></svg><span>استمعي بصوت الحصري</span>';
+        $('audioStatus').textContent = 'تعذّر تحميل ملف التلاوة. تحقّقي من الاتصال أو افتحي رابط الملف الصوتي.';
+      };
       audio.onended = () => {
         const rep = Number($('repeatSel').value);
         if (rep === 0) {
-          audio.currentTime = 0; audio.play().catch(() => {}); return;
+          audio.currentTime = 0;
+          audio.play().catch(() => { $('audioStatus').textContent = 'اضغطي زر التشغيل لإعادة الاستماع.'; });
+          return;
         }
         if (playsLeft > 1) {
-          playsLeft--; audio.currentTime = 0; audio.play().catch(() => {}); return;
+          playsLeft--;
+          audio.currentTime = 0;
+          audio.play().catch(() => { $('audioStatus').textContent = 'اضغطي زر التشغيل لإكمال التكرار.'; });
+          return;
         }
         if ($('autoNextChk').checked && curSurah && curAyah < curSurah.count) {
-          curAyah++; renderAyah();
+          curAyah++;
+          renderAyah();
           playsLeft = rep;
-          audio.play().catch(() => {});
+          audio.dataset.playedFor = audio.dataset.src;
+          audio.play().catch(() => { $('audioStatus').textContent = `انتقلتِ إلى الآية ${ar(curAyah)}؛ اضغطي زر التشغيل للاستماع.`; });
+        } else {
+          playsLeft = rep;
         }
       };
       $('speedSel').onchange = () => { audio.playbackRate = Number($('speedSel').value) || 1; };
