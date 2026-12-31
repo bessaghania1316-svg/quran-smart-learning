@@ -733,7 +733,7 @@
           <h1>احفظي القرآن بالمشهد الذهني، خطوةً بخطوة</h1>
           <p>حوّلي الآيات إلى مشاهد ذهنية واضحة ومفاتيح حفظ مترابطة، مع تلاوة الشيخ محمود خليل الحصري، وتنبيه المتشابهات، ونظام مراجعة ذكي يتابع معكِ كل يوم.</p>
           <div class="hero-actions">
-            <a class="btn-primary" href="#surahs">
+            <a class="btn-primary" href="#all-surahs">
               <span>اختاري سورتكِ وابدئي</span>
               <svg class="icon"><use href="#i-arrow-left"/></svg>
             </a>
@@ -760,10 +760,10 @@
               <span>مستحقّة اليوم</span>
             </div>
           </div>
-          <div class="meter" role="progressbar" aria-label="نسبة التقدّم الإجمالي" aria-valuemin="0" aria-valuemax="497" aria-valuenow="0" id="totalBarWrap">
+          <div class="meter" role="progressbar" aria-label="نسبة التقدّم الإجمالي" aria-valuemin="0" aria-valuemax="6236" aria-valuenow="0" id="totalBarWrap">
             <div class="meter-fill" id="totalBar"></div>
           </div>
-          <p class="summary-note" id="summaryNote">ابدئي بأوّل آية في إحدى السور الثلاث، وسيُحفظ تقدّمكِ تلقائياً على جهازكِ.</p>
+          <p class="summary-note" id="summaryNote">ابدئي من سورة الفاتحة أو اختاري أي سورة من الـ ١١٤ سورة، وسيُحفظ تقدّمكِ تلقائياً على جهازكِ.</p>
         </aside>
       </div>
     </div>
@@ -775,138 +775,16 @@
       <button type="button" id="closeHint">حسناً</button>
     </div>
 
-    <section id="surahs" aria-labelledby="surahs-title">
-      <div class="section-head">
-        <h2 id="surahs-title">القرآن الكريم كاملاً · ١١٤ سورة</h2>
-        <p>٦٬٢٣٦ آية برواية حفص مع تلاوة الحصري والتفسير الميسّر · منها ٣ سور بمشاهد مفصّلة</p>
-      </div>
-
-      <section class="full-mushaf-banner" aria-label="المصحف الكامل 114 سورة">
-        <div class="full-mushaf-copy">
-          <h2>تطبيق الحفظ الذكي الشامل · ١١٤ سورة (٦٬٢٣٦ آية)</h2>
-          <p id="mushafBannerNote">تطبيق واحد يجمع جميع سور القرآن الكريم بما فيها البقرة والقصص وهود — بمشاهدها المفصّلة، التفسير الميسّر، صوت الحصري مع التكرار والانتقال التلقائي، التسميع المتدرّج، والمتشابهات.</p>
-        </div>
-        <div class="full-mushaf-banner-actions">
-          <a class="full-mushaf-cta" href="./mushaf.html" id="mushafBannerLink">
-            <span>افتحي التطبيق الشامل</span>
-            <svg class="icon"><use href="#i-arrow-left"/></svg>
-          </a>
-          <a class="full-mushaf-secondary" href="#all-surahs">تصفّحي قائمة الـ ١١٤ سورة</a>
-        </div>
-      </section>
-
-      <div class="surah-grid">
-        <!-- Al-Baqarah -->
-        <article class="surah-card" data-key="qsl-baqara-v2" data-last="baqara-last" data-total="286">
-          <div class="card-top">
-            <div class="surah-num" aria-hidden="true">٢</div>
-            <div class="card-badges">
-              <span class="tag">مدنية</span>
-              <span class="tag tag-due" data-due-badge hidden></span>
-            </div>
-          </div>
-          <div>
-            <h3>سورة البقرة</h3>
-            <p class="surah-meta">٢٨٦ آية · صفحات المصحف ٢–٤٩</p>
-          </div>
-          <p class="surah-desc">رفيقكِ الكامل لسورة البقرة مع صور صفحات مصحف مجمع الملك فهد، وتلاوة الحصري، وتدريب ذكي على مواضع التعثّر.</p>
-          <ul class="features-list">
-            <li>صفحات المصحف</li>
-            <li>المشهد الذهني</li>
-            <li>تلاوة الحصري</li>
-            <li>المتشابهات</li>
-          </ul>
-          <div class="card-progress">
-            <div class="progress-row">
-              <span data-progress-label>لم تبدئي بعد</span>
-              <b data-progress-num>٠/٢٨٦</b>
-            </div>
-            <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./mushaf.html?s=2&a=1" data-open-btn>
-              <span data-open-text>ابدئي سورة البقرة</span>
-              <svg class="icon"><use href="#i-arrow-left"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Hud -->
-        <article class="surah-card" data-key="qsl-hud-v2" data-last="hud-last" data-total="123">
-          <div class="card-top">
-            <div class="surah-num" aria-hidden="true">١١</div>
-            <div class="card-badges">
-              <span class="tag">مكية</span>
-              <span class="tag tag-due" data-due-badge hidden></span>
-            </div>
-          </div>
-          <div>
-            <h3>سورة هود</h3>
-            <p class="surah-meta">١٢٣ آية · حفظ ومراجعة ومتشابهات</p>
-          </div>
-          <p class="surah-desc">رحلة واضحة في قصص الأنبياء عليهم السلام، مع إشارات ومفاتيح لتمييز المتشابهات الداخلية وتثبيت الترتيب.</p>
-          <ul class="features-list">
-            <li>المشهد الذهني</li>
-            <li>متشابهات داخلية</li>
-            <li>تلاوة الحصري</li>
-            <li>المراجعة الذكية</li>
-          </ul>
-          <div class="card-progress">
-            <div class="progress-row">
-              <span data-progress-label>لم تبدئي بعد</span>
-              <b data-progress-num>٠/١٢٣</b>
-            </div>
-            <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./mushaf.html?s=11&a=1" data-open-btn>
-              <span data-open-text>ابدئي سورة هود</span>
-              <svg class="icon"><use href="#i-arrow-left"/></svg>
-            </a>
-          </div>
-        </article>
-
-        <!-- Al-Qasas -->
-        <article class="surah-card" data-key="qsl-qasas-v2" data-last="qasas-last" data-total="88">
-          <div class="card-top">
-            <div class="surah-num" aria-hidden="true">٢٨</div>
-            <div class="card-badges">
-              <span class="tag">مكية</span>
-              <span class="tag tag-due" data-due-badge hidden></span>
-            </div>
-          </div>
-          <div>
-            <h3>سورة القصص</h3>
-            <p class="surah-meta">٨٨ آية · متدرّجة لكل آية</p>
-          </div>
-          <p class="surah-desc">تسلسل قصصي ماتع يربط كل آية بما بعدها، مع معالجة التعثّر ومقارنة المتشابهات خارج السورة والتسميع الذاتي.</p>
-          <ul class="features-list">
-            <li>الربط بين الآيات</li>
-            <li>مفتاح الحفظ</li>
-            <li>متشابهات خارجية</li>
-            <li>التسميع الذاتي</li>
-          </ul>
-          <div class="card-progress">
-            <div class="progress-row">
-              <span data-progress-label>لم تبدئي بعد</span>
-              <b data-progress-num>٠/٨٨</b>
-            </div>
-            <div class="card-meter"><span data-progress-bar></span></div>
-            <a class="open-btn" href="./mushaf.html?s=28&a=1" data-open-btn>
-              <span data-open-text>ابدئي سورة القصص</span>
-              <svg class="icon"><use href="#i-arrow-left"/></svg>
-            </a>
-          </div>
-        </article>
-      </div>
-    </section>
-
     <section id="all-surahs" class="all-surahs-section" aria-labelledby="all-surahs-title">
-      <div class="section-head" style="margin-bottom:4px">
-        <h2 id="all-surahs-title">السور بالترتيب: من سورة الفاتحة إلى سورة الناس (١١٤ سورة)</h2>
-        <p id="allSurahsCount">السور الثلاث المفصّلة مميّزة بالذهبي · باقي الـ ١١١ سورة تفتح مباشرةً في المصحف الذكي</p>
+      <div class="section-head" style="margin-bottom:6px">
+        <h2 id="all-surahs-title">القرآن الكريم كاملاً (١١٤ سورة)</h2>
+        <p id="allSurahsCount">بالترتيب من سورة الفاتحة (١) إلى سورة الناس (١١٤) · السور ذات المشاهد المفصّلة مميّزة بالذهبي</p>
       </div>
       <div class="all-controls">
-        <input type="search" id="homeSurahSearch" class="surah-search-box" placeholder="ابحثي باسم السورة أو رقمها (مثلاً: الكهف، يس، الملك، 36)…">
+        <input type="search" id="homeSurahSearch" class="surah-search-box" placeholder="ابحثي باسم السورة أو رقمها (مثلاً: الفاتحة، البقرة، هود، القصص، يس)…">
         <div class="surah-chips" id="homeSurahFilters">
           <button type="button" data-hf="all" class="active">الكل بالترتيب (١١٤)</button>
-          <button type="button" data-hf="rest">باقي السور (١١١)</button>
+          <button type="button" data-hf="curated">مشاهد مفصّلة (٣)</button>
           <button type="button" data-hf="amma">جزء عمّ (٣٧)</button>
           <button type="button" data-hf="مكية">مكية</button>
           <button type="button" data-hf="مدنية">مدنية</button>
@@ -957,10 +835,11 @@
         <span>تقدّمكِ محفوظ محلياً على جهازكِ</span>
       </div>
       <div class="footer-links">
+        <a href="./mushaf.html?s=1&a=1">الفاتحة</a>
         <a href="./mushaf.html?s=2&a=1">البقرة</a>
         <a href="./mushaf.html?s=11&a=1">هود</a>
         <a href="./mushaf.html?s=28&a=1">القصص</a>
-        <a href="./mushaf.html">المصحف (١١٤)</a>
+        <a href="./mushaf.html?s=114&a=1">الناس</a>
         <a href="./ikhlas.html" title="النموذج الأولي السابق">نموذج الإخلاص</a>
       </div>
     </div>
@@ -992,57 +871,32 @@
         put('hud-theme', next);
       });
 
-      // Live real progress aggregation from the 3 apps
+      // Unified live progress aggregation across all 114 surahs (6,236 ayahs) without double-counting
       const now = Date.now();
-      let grandDone = 0, grandMastered = 0, grandDue = 0;
-      const GRAND_TOTAL = 497;
-
-      document.querySelectorAll('.surah-card').forEach(card => {
-        const key = card.dataset.key;
-        const lastKey = card.dataset.last;
-        const total = Number(card.dataset.total);
-        let data = {};
+      const GRAND_TOTAL = 6236;
+      const merged = {};
+      try {
+        const mProg = JSON.parse(get('qsl-mushaf-v1', '{}')) || {};
+        if (mProg && typeof mProg === 'object' && !Array.isArray(mProg)) {
+          Object.entries(mProg).forEach(([k, v]) => { if (v && typeof v === 'object') merged[k] = v; });
+        }
+      } catch {}
+      [['qsl-baqara-v2', 2], ['qsl-hud-v2', 11], ['qsl-qasas-v2', 28]].forEach(([lk, sn]) => {
         try {
-          const parsed = JSON.parse(get(key, key === 'qsl-hud-v2' ? get('hd', '{}') : '{}'));
-          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) data = parsed;
+          const parsed = JSON.parse(get(lk, lk === 'qsl-hud-v2' ? get('hd', '{}') : '{}'));
+          if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+            Object.entries(parsed).forEach(([idx, v]) => {
+              const an = Number(idx) + 1;
+              const k = `${sn}:${an}`;
+              if (Number.isInteger(an) && an > 0 && v && typeof v === 'object' && !merged[k]) merged[k] = v;
+            });
+          }
         } catch {}
-
-        const entries = Object.values(data).filter(x => x && typeof x === 'object');
-        const done = Math.min(total, entries.length);
-        const mastered = entries.filter(x => Number(x.b) >= 3).length;
-        const due = entries.filter(x => typeof x.due === 'number' && x.due <= now).length;
-        const lastRaw = Number(get(lastKey, -1));
-        const hasLast = Number.isInteger(lastRaw) && lastRaw >= 0 && lastRaw < total;
-        const pct = total ? Math.round((done / total) * 100) : 0;
-
-        grandDone += done;
-        grandMastered += mastered;
-        grandDue += due;
-
-        card.querySelector('[data-progress-num]').textContent = `${arabic(done)}/${arabic(total)}`;
-        card.querySelector('[data-progress-bar]').style.width = `${pct}%`;
-
-        const label = card.querySelector('[data-progress-label]');
-        if (done === 0) {
-          label.textContent = hasLast && lastRaw > 0 ? `وصلتِ إلى الآية ${arabic(lastRaw + 1)}` : 'لم تبدئي بعد';
-        } else if (done >= total) {
-          label.textContent = `مكتملة · ${arabic(mastered)} بإتقان متقدّم`;
-        } else {
-          label.textContent = `${arabic(pct)}٪ · ${arabic(mastered)} بإتقان متقدّم`;
-        }
-
-        const dueBadge = card.querySelector('[data-due-badge]');
-        if (due > 0) {
-          dueBadge.hidden = false;
-          dueBadge.textContent = `${arabic(due)} للمراجعة`;
-        }
-
-        const openText = card.querySelector('[data-open-text]');
-        if (hasLast && (done > 0 || lastRaw > 0)) {
-          openText.textContent = `تابعي من الآية ${arabic(lastRaw + 1)}`;
-        }
       });
-
+      const allEntries = Object.values(merged);
+      const grandDone = Math.min(GRAND_TOTAL, allEntries.length);
+      const grandMastered = allEntries.filter(x => Number(x.b) >= 3).length;
+      const grandDue = allEntries.filter(x => typeof x.due === 'number' && x.due <= now).length;
       const grandPct = Math.round((grandDone / GRAND_TOTAL) * 100);
       document.getElementById('statDone').textContent = arabic(grandDone);
       document.getElementById('statMastered').textContent = arabic(grandMastered);
@@ -1050,12 +904,11 @@
       document.getElementById('totalPercent').textContent = `${arabic(grandPct)}٪`;
       document.getElementById('totalBar').style.width = `${grandPct}%`;
       document.getElementById('totalBarWrap').setAttribute('aria-valuenow', String(grandDone));
-
       if (grandDue > 0) {
         document.getElementById('dueStatBox').classList.add('due-active');
         document.getElementById('summaryNote').textContent = `لديكِ اليوم ${arabic(grandDue)} آية مستحقّة للمراجعة. ابدئي بها لتثبيت الحفظ!`;
       } else if (grandDone > 0) {
-        document.getElementById('summaryNote').textContent = `أحسنتِ! راجعتِ حتى الآن ${arabic(grandDone)} من أصل ٤٩٧ آية. استمري بوتيرتكِ الجميلة.`;
+        document.getElementById('summaryNote').textContent = `أحسنتِ! قيّمتِ حتى الآن ${arabic(grandDone)} من أصل ٦٬٢٣٦ آية. استمري بوتيرتكِ الجميلة.`;
       }
 
       // Render searchable 114-surah directory on homepage
@@ -1066,7 +919,7 @@
         if (!grid) return;
         const norm = s => String(s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي');
         try {
-          const resp = await fetch('./data/surahs.json');
+          const resp = await fetch('./data/surahs.json?v=20261231v10');
           const data = await resp.json();
           const surahs = data.surahs || [];
           let activeFilter = 'all';
@@ -1074,7 +927,7 @@
             const q = norm(search.value.trim().toLowerCase());
             const rows = surahs
               .filter(s => {
-                if (activeFilter === 'rest' && s.detailedApp) return false;
+                if (activeFilter === 'curated' && !s.hasScenes) return false;
                 if (activeFilter === 'amma' && s.n < 78) return false;
                 if (activeFilter === 'مكية' && s.type !== 'مكية') return false;
                 if (activeFilter === 'مدنية' && s.type !== 'مدنية') return false;
@@ -1106,21 +959,6 @@
           grid.innerHTML = '<a class="full-mushaf-cta" href="./mushaf.html">افتحي قائمة الـ ١١٤ سورة</a>';
         }
       })();
-
-      // Optional live count from full 114-surah app
-      try {
-        const mProg = JSON.parse(get('qsl-mushaf-v1', '{}')) || {};
-        const mDone = Object.keys(mProg).length;
-        const mLast = JSON.parse(get('qsl-mushaf-last', 'null'));
-        if (mDone > 0) {
-          document.getElementById('mushafBannerNote').textContent =
-            `قيّمتِ حتى الآن ${arabic(mDone)} آية في المصحف الكامل (من أصل ٦٬٢٣٦ آية). تابعي من حيث توقّفتِ أو اختاري سورة جديدة.`;
-        }
-        if (mLast && mLast.s && mLast.a && (mDone > 0 || mLast.s > 1 || mLast.a > 1)) {
-          document.getElementById('mushafBannerLink').querySelector('span').textContent =
-            `تابعي سورة ${arabic(mLast.s)} · آية ${arabic(mLast.a)}`;
-        }
-      } catch {}
 
       // PWA install + Service Worker
       const installBtn = document.getElementById('installBtn');
